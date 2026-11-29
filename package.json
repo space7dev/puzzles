@@ -1,0 +1,35 @@
+{
+  "name": "picture-match",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "tsx --test \"src/**/*.test.ts\"",
+    "check:slide": "node scripts/browser-check.mjs && node scripts/improvements-check.mjs",
+    "check:sudoku": "node scripts/sudoku-check.mjs",
+    "check:mines": "node scripts/mines-check.mjs",
+    "check:nonogram": "node scripts/nonogram-check.mjs",
+    "check:all": "npm run check:slide && npm run check:sudoku && npm run check:mines && npm run check:nonogram && npm run check:pipes && npm run check:words && npm run check:daily",
+    "check:pipes": "node scripts/pipes-check.mjs",
+    "check:words": "node scripts/words-check.mjs",
+    "check:daily": "node scripts/daily-check.mjs"
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "lucide-react": "^0.468.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "typescript": "~5.8.3",
+    "vite": "^6.3.5",
+    "playwright": "^1.51.1",
+    "tsx": "^4.19.3",
+    "@types/node": "^22.15.0"
+  }
+}

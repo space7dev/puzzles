@@ -1,0 +1,134 @@
+import { lazy } from "react";
+import { Flag, Grid2x2Check, Grid3X3, Puzzle, TextSearch, Waypoints } from "lucide-react";
+import { SlideHelp } from "./slide/Help";
+import { SudokuHelp } from "./sudoku/Help";
+import { MinesHelp } from "./mines/Help";
+import { NonogramHelp } from "./nonogram/Help";
+import { PipesHelp } from "./pipes/Help";
+import { WordsHelp } from "./words/Help";
+import type {
+  GameDefinition,
+  GameId,
+  GameProgress,
+  Route,
+} from "../types/game";
+
+const playingOrSolved = (status: unknown): GameProgress =>
+  status === "playing" || status === "solved" ? status : undefined;
+
+/**
+ * The puzzle collection. To add a game: create src/games/<id>/ with a
+ * default-exported component taking GameProps, then add an entry here.
+ */
+export const games: readonly GameDefinition[] = [
+  {
+    id: "slide",
+    name: "Sliding Picture",
+    category: "Pictures",
+    tagline: "Slide the tiles back into place to reveal your photo.",
+    details: "3×3 to 6×6 · Your own pictures",
+    icon: Puzzle,
+    saveKeys: ["game:slide", "game"],
+    progress: (saved) =>
+      playingOrSolved(
+        (saved as { puzzle?: { status?: unknown } } | undefined)?.puzzle
+          ?.status,
+      ),
+    Component: lazy(() => import("./slide/SlideGame")),
+    Help: SlideHelp,
+  },
+  {
+    id: "sudoku",
+    name: "Sudoku",
+    category: "Logic",
+    tagline: "Fill the grid so every row, column and box holds 1 to 9.",
+    details: "Easy to hard · No guessing needed",
+    icon: Grid3X3,
+    saveKeys: ["game:sudoku"],
+    progress: (saved) =>
+      playingOrSolved(
+        (saved as { game?: { status?: unknown } } | undefined)?.game?.status,
+      ),
+    Component: lazy(() => import("./sudoku/SudokuGame")),
+    Help: SudokuHelp,
+  },
+  {
+    id: "mines",
+    name: "Mine Finder",
+    category: "Logic",
+    tagline: "Use the numbers to find every hidden mine without setting one off.",
+    details: "First tap safe · No guessing needed",
+    icon: Flag,
+    saveKeys: ["game:mines"],
+    progress: (saved) => {
+      const status = (saved as { game?: { status?: unknown } } | undefined)?.game
+        ?.status;
+      return status === "won"
+        ? "solved"
+        : status === "playing" || status === "lost"
+          ? "playing"
+          : undefined;
+    },
+    Component: lazy(() => import("./mines/MinesGame")),
+    Help: MinesHelp,
+  },
+  {
+    id: "nonogram",
+    name: "Nonogram",
+    category: "Pictures",
+    tagline: "Fill cells to match the number clues and uncover a hidden picture.",
+    details: "5×5 to 15×15 · From your photos too",
+    icon: Grid2x2Check,
+    saveKeys: ["game:nonogram"],
+    progress: (saved) =>
+      playingOrSolved(
+        (saved as { game?: { status?: unknown } } | undefined)?.game?.status,
+      ),
+    Component: lazy(() => import("./nonogram/NonogramGame")),
+    Help: NonogramHelp,
+  },
+  {
+    id: "pipes",
+    name: "Pipe Connect",
+    category: "Spatial",
+    tagline: "Turn the tiles until water flows from the spring to every pipe.",
+    details: "5×5 to 9×9 · Any connection counts",
+    icon: Waypoints,
+    saveKeys: ["game:pipes"],
+    progress: (saved) =>
+      playingOrSolved(
+        (saved as { game?: { status?: unknown } } | undefined)?.game?.status,
+      ),
+    Component: lazy(() => import("./pipes/PipesGame")),
+    Help: PipesHelp,
+  },
+  {
+    id: "words",
+    name: "Word Search",
+    category: "Words",
+    tagline: "Find the themed words hidden across, down and diagonally.",
+    details: "8 themes · Each word hidden once",
+    icon: TextSearch,
+    saveKeys: ["game:words"],
+    progress: (saved) =>
+      playingOrSolved(
+        (saved as { game?: { status?: unknown } } | undefined)?.game?.status,
+      ),
+    Component: lazy(() => import("./words/WordsGame")),
+    Help: WordsHelp,
+  },
+];
+
+export const findGame = (id: GameId) => games.find((game) => game.id === id);
+
+export function parseRoute(hash: string): Route {
+  const [id, mode, ...rest] = hash.replace(/^#\/?/, "").split("/");
+  if (id === "stats" && mode === undefined) return { page: "stats" };
+  const daily = mode === "daily";
+  if (rest.length || (mode !== undefined && !daily) || !games.some((game) => game.id === id))
+    return { page: "home" };
+  return { page: "game", id: id as GameId, daily };
+}
+
+export const gameHref = (id: GameId, daily = false) =>
+  daily ? `#/${id}/daily` : `#/${id}`;

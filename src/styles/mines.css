@@ -1,0 +1,120 @@
+/* Mine Finder board. Loaded with the game. */
+.mines-board {
+  position: relative;
+  display: grid;
+  aspect-ratio: 1;
+  container-type: inline-size;
+  gap: 2px;
+  padding: 2px;
+  background: var(--theme-inset, #e8eddf);
+  border-radius: 6px;
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.mines-cell {
+  --n1: #3f6fa8;
+  --n2: #4d7f2f;
+  --n3: #b44a33;
+  --n4: #6a4b9e;
+  --n5: #8e5428;
+  --n6: #237b7b;
+  --n7: #3c3c3c;
+  --n8: #7a7a7a;
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  font-family: "Manrope", sans-serif;
+  font-weight: 750;
+  font-size: 4.6cqi;
+  line-height: 1;
+}
+.mines-cell.hidden {
+  background: var(--theme-surface, #fdfdf9);
+  box-shadow:
+    inset 0 -2px 0 #3e4d2c14,
+    0 1px 2px #3e4d2c10;
+  color: var(--theme-accent, #5e783e);
+}
+.mines-cell.hidden:hover {
+  background: var(--theme-hover, #f0f4e8);
+}
+.mines-cell.open {
+  background: transparent;
+  cursor: default;
+}
+.mines-board.won .mines-cell.hidden,
+.mines-board.lost .mines-cell.hidden {
+  cursor: default;
+}
+.mines-cell.n1 { color: var(--n1); }
+.mines-cell.n2 { color: var(--n2); }
+.mines-cell.n3 { color: var(--n3); }
+.mines-cell.n4 { color: var(--n4); }
+.mines-cell.n5 { color: var(--n5); }
+.mines-cell.n6 { color: var(--n6); }
+.mines-cell.n7 { color: var(--n7); }
+.mines-cell.n8 { color: var(--n8); }
+:root[data-theme="dark"] .mines-cell {
+  --n1: #8fb8ea;
+  --n2: #a9d17f;
+  --n3: #f2a08b;
+  --n4: #c3a9f0;
+  --n5: #e0b07f;
+  --n6: #7fd6d6;
+  --n7: #e8eddf;
+  --n8: #adb9a3;
+}
+.mines-cell.selected {
+  outline: 2px solid var(--theme-accent, #789651);
+  outline-offset: -2px;
+  z-index: 1;
+}
+.mines-cell:focus-visible {
+  outline: 3px solid #8bae59;
+  outline-offset: -3px;
+  z-index: 1;
+}
+.mine-dot {
+  width: 42%;
+  height: 42%;
+  border-radius: 50%;
+  background: var(--theme-text, #29352e);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--theme-text, #29352e) 18%, transparent);
+}
+.mines-cell.exploded {
+  background: color-mix(in srgb, var(--theme-error, #b5452f) 30%, transparent);
+}
+.mines-cell.exploded .mine-dot {
+  background: var(--theme-error, #b5452f);
+}
+.wrong-flag {
+  position: absolute;
+  color: var(--theme-error, #b5452f);
+}
+.mines-board .celebration {
+  bottom: 50%;
+  transform: translate(-50%, 50%);
+}
+.mines-workspace .mode-switch {
+  display: grid;
+  margin-top: 14px;
+}
+@media (max-width: 760px) {
+  .mines-board {
+    gap: 1px;
+    padding: 1px;
+  }
+  .mines-cell {
+    border-radius: 3px;
+    font-size: 5cqi;
+  }
+}

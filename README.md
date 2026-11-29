@@ -1,0 +1,104 @@
+# Piece by Piece
+
+A small collection of calm puzzle games built with React and TypeScript. Everything runs in the browser and saves locally; nothing is uploaded.
+
+## Games
+
+- **Sliding Picture**: slide tiles back into place to reveal a picture (your own photos or the samples).
+- **Sudoku**: easy, medium and hard puzzles, generated in the browser.
+- **Mine Finder**: find the hidden mines from the number clues; every field can be cleared without guessing.
+- **Nonogram**: fill cells to match row and column clues and uncover a picture, either a random pattern or one made from your own photos.
+- **Pipe Connect**: turn tiles until water flows from the spring to every pipe.
+- **Word Search**: find themed words hidden in a letter grid.
+
+## Run locally
+
+```sh
+npm install
+npm run dev
+```
+
+Open the local URL printed by Vite. The home screen shows today's daily puzzles and lists the games; each game has its own address (`/#/slide`, `/#/sudoku`, `/#/mines`, `/#/nonogram`, `/#/pipes`, `/#/words`), its daily puzzle adds `/daily` (`/#/sudoku/daily`), and your stats are at `/#/stats`.
+
+| Command | What it does |
+| --- | --- |
+| `npm run build` | Type-check and build for production |
+| `npm run preview` | Preview the production build |
+| `npm test` | Unit tests (every game's rules, generators and save validation; RNG; routing) |
+| `npm run check:slide` | Browser checks for the sliding puzzle (needs `npm run dev` running) |
+| `npm run check:sudoku` | Browser checks for the home screen and Sudoku (needs `npm run dev` running) |
+| `npm run check:mines` | Browser checks for Mine Finder, including touch long-press (needs `npm run dev`) |
+| `npm run check:nonogram` | Browser checks for Nonogram, including picture puzzles (needs `npm run dev`) |
+| `npm run check:pipes` | Browser checks for Pipe Connect, including touch long-press (needs `npm run dev`) |
+| `npm run check:words` | Browser checks for Word Search, including touch drag (needs `npm run dev`) |
+| `npm run check:daily` | Browser checks for daily puzzles, streaks and the stats page (needs `npm run dev`) |
+| `npm run check:all` | All browser checks in turn |
+
+The browser checks use `http://localhost:5173` by default; set `APP_URL` to point them elsewhere.
+
+## Sliding Picture
+
+Choose a sample or upload multiple pictures, choose a 3×3 through 6×6 grid, and click **Shuffle & play**. Click a tile next to the empty space, swipe it toward the gap, or use the arrow keys. Complete the picture to reveal the missing piece. Tile numbers, picture preview, undo, and fullscreen (F / Escape) are available.
+
+All shuffles are solvable. Easy, Medium, or Hard applies to the next shuffle. Optional synthesized sound effects start muted. After solving, enjoy the animated reveal and fireworks, then choose Play again or Next picture.
+
+Uploads are center-cropped initially, with a crop editor for position and zoom. Originals are resized to at most 1800 pixels for local storage; puzzle crops are at most 1200 pixels. Applying a crop resets the current puzzle. Changing the picture or grid resets the current game. Restart creates a fresh shuffle; undo counts as a move.
+
+## Sudoku
+
+Select a cell, then tap a number or type 1–9. Arrow keys move the selection, Delete/Backspace clears a cell, **N** toggles notes mode (pencil marks), and Ctrl/Cmd+Z undoes. Placing a digit removes it from the notes in the same row, column and box. **Hint** fills the selected cell (or the most useful cell) with the correct digit. **Show conflicts** highlights repeated digits.
+
+Every puzzle has exactly one solution and can be solved by logic alone, with no guessing:
+
+- **Easy**: at least 36 clues; only "singles" are needed.
+- **Medium**: as few clues as possible while still needing only singles.
+- **Hard**: needs pointing/claiming and naked pairs as well.
+
+A clue is only removed if the puzzle stays solvable by a human-style solver using that difficulty's techniques. That also proves the solution is unique. Puzzles come from a seeded random number generator, so a seed always produces the same puzzle. The timer only counts while the page is visible.
+
+## Mine Finder
+
+Tap any cell to begin; the first tap is always safe and opens an area. Each number shows how many mines touch that cell. Flag a mine with a right-click, a long press, **Flag** mode or the F key. Tapping a number whose mines are all flagged opens its other neighbours. Open every safe cell to win.
+
+Mines are placed after the first tap. A layout is only used if a solver can clear the whole field without guessing, using the counting rules a person would: a number whose mines are all found, a number with exactly as many hidden neighbours as missing mines, comparing two overlapping numbers, and the total mine count. Because no guessing is ever needed, a loss is always a slip: **Undo mistake** takes it back (the count is shown). Easy is 9×9 with 10 mines, Medium 12×12 with 24, Hard 14×14 with 38.
+
+## Nonogram
+
+Each number is a run of filled cells in that row or column, in order, with at least one gap between runs. Tap or drag along a row or column to fill cells; **Cross** mode (or a right-drag) marks cells you know are empty. A clue turns pale when its line matches. Keyboard: arrows move, F fills, X crosses, Delete clears, Ctrl/Cmd+Z undoes. Hints fix a wrong mark first, otherwise they reveal a cell that line-by-line logic can deduce.
+
+Sizes are 5×5, 10×10 and 15×15. Choose **From a picture** to turn a photo from the Sliding Picture library into a puzzle: the photo is sampled per cell, local contrast is kept (so you get shapes and edges, not just "sky above, sea below"), and about half the cells are filled. The photo fades in when you solve it. Every puzzle is checked with a line-by-line solver; if logic alone can't finish it, a few cells are shown from the start, so there is always exactly one solution and no guessing. 15×15 is tight on very narrow phones.
+
+## Pipe Connect
+
+Tap a tile to turn it a quarter turn clockwise. Water flows from the spring in the middle through every pipe that lines up; connect them all, with no open ends, to finish. Lock a tile you're sure of with a right-click, a long press or the L key. Keyboard: arrows move, Enter or R turns clockwise, Shift+R turns back, Ctrl/Cmd+Z undoes. A hint turns one tile to its solution orientation (preferring tiles next to the water) and locks it.
+
+Each network is a random spanning tree (randomized Prim's, which gives lots of short branches) grown from the spring, then every tile is turned randomly. A board is solved when every cell has water and nothing leaks, so any arrangement that does that counts, not only the generated one. Sizes are 5×5, 7×7 and 9×9.
+
+## Word Search
+
+Drag from a word's first letter to its last, or tap the first letter and then the last (either way round). Keyboard: arrows move, Enter marks each end, Escape cancels. A hint highlights the first letter of a word. Choose one of eight themes or "Surprise me".
+
+Easy is 8×8 with 6 words running across or down; Medium is 11×11 with 9 words, adding diagonals; Hard is 14×14 with 12 words in any direction, including backwards. Words come from hand-written theme lists, so no dictionary is needed. The generator never picks two words where one contains the other (like RAIN and RAINBOW), checks that every word appears exactly once, and refills the filler letters if they accidentally spell a rude word in any direction. Filler letters are drawn mostly from the hidden words themselves so they blend in.
+
+## Daily puzzles and stats
+
+Every game has a **daily puzzle**: switch between **Free play** and **Today's puzzle** at the top of any game, or start from the **Today** section on the home screen. The puzzle comes from a seed made from the game and the date, so everyone gets the same one on the same (local) date, with no server, and a new one arrives at midnight. Daily puzzles use fixed settings: Sudoku medium, Mine Finder medium (the middle cell starts open), Nonogram 10×10, Pipe Connect 7×7, Word Search medium with a theme chosen by the date, and Sliding Picture 4×4 with one of the sample photos. The daily puzzle is saved separately from free play, so you can switch back and forth without losing either one.
+
+**Your stats** (`/#/stats`) counts every puzzle you finish: totals, solves, and best and average times per game and difficulty or size. It also shows your **streak** (days in a row with at least one daily puzzle solved; today not being done yet doesn't break it) and a five-week calendar of daily puzzles. Best times only count puzzles finished without hints or undone mistakes. A solve is never counted twice, even after a reload or with two tabs open. Stats can be reset from the stats page (it asks for a second tap).
+
+## Saving
+
+Pictures, settings, stats and each game's current puzzle and today's daily puzzle (including the last 200 undo steps) are saved in IndexedDB on this browser and device. Each game has its own save, so switching games never loses progress. Refreshing restores the current game; time away is not counted. Clearing browser data removes saved progress. If storage is unavailable or full, the app shows a notice and remains playable in the current tab. Pictures saved from two open tabs are merged, so one tab can't remove pictures added in another.
+
+## Adding a game
+
+1. Create `src/games/<id>/` with a default-exported component that takes `GameProps` (`src/types/game.ts`). Keep the rules in plain TypeScript files with their own `*.test.ts`.
+2. Add an entry to `src/games/registry.ts` (name, category, icon, save keys, progress function, help content, and a `lazy()` import of the component).
+3. For daily puzzles and stats: accept the `daily` prop, keep today's puzzle in a `daily: { date, game }` field of the save (`lib/daily.ts` has `dailySeed`, `parseDaily` and `dailyFor`), show `DailyPanel` in place of the new-puzzle controls, and report finished puzzles with `useRecordSolve(solveOf(...))`.
+4. Reuse the shared pieces: `useLoadedSave` and `useAutosave` for saving, `useGameTimer` for the clock, `useLongPress` for touch long-press, `PlayPreferences`/`Dropdown` for settings, the `.mode-switch` and `.tool-button` styles, `CompletionCelebration` for the finish, `usePuzzleSound` for sound, `lib/pictures.ts` for the picture library, and `lib/rng.ts` for seeded randomness.
+
+Each game is loaded only when it is opened, so adding games doesn't slow down the home screen.
+
+## Credits
+
+Sample photographs are served locally and sourced from Unsplash. Google Fonts are optional; system fonts are used if unavailable.

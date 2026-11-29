@@ -1,0 +1,413 @@
+/* Daily puzzles, streaks and the stats page. */
+
+/* Free play / Today's puzzle switch in the game header. */
+.game-nav {
+  gap: 8px;
+}
+.game-nav a {
+  white-space: nowrap;
+}
+.game-nav .play-mode a {
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--theme-muted, #6f7c61);
+}
+.game-nav .play-mode a[aria-current="page"] {
+  background: var(--theme-surface, #fdfdf9);
+  color: var(--theme-accent, #5e783e);
+  font-weight: 650;
+  box-shadow: 0 1px 4px #2a3a1f1a;
+}
+
+/* Shown in a game's control panel while playing the daily puzzle. */
+.daily-panel {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 6px;
+  padding: 16px;
+  border: 1px solid var(--theme-border, #e4e7dd);
+  border-radius: 14px;
+  background: var(--theme-inset, #f3f6ec);
+}
+.daily-panel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--theme-muted, #6f7c61);
+}
+.daily-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  color: var(--theme-accent, #5e783e);
+}
+.daily-panel > strong {
+  font-family: "Manrope", sans-serif;
+  font-size: 17px;
+  letter-spacing: -0.3px;
+}
+.daily-panel p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--theme-muted, #6f7c61);
+}
+.daily-panel .daily-done {
+  display: flex;
+  gap: 6px;
+  color: var(--theme-text, #29352e);
+  font-weight: 600;
+}
+.daily-done svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--theme-accent, #5e783e);
+}
+.daily-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+.daily-links .primary-button {
+  width: auto;
+  margin: 0;
+  padding: 10px 16px;
+  text-decoration: none;
+}
+.daily-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--theme-accent, #5e783e);
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+.daily-link:hover {
+  background: var(--theme-hover, #eaf0df);
+}
+
+/* Home screen: today's daily puzzles. */
+.today {
+  max-width: 860px;
+  margin: 0 auto 28px;
+  padding: 22px 24px;
+  border: 1px solid var(--theme-border, #e4e7dd);
+  border-radius: 18px;
+  background: var(--theme-surface, #fdfdf9);
+}
+.today-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.today-head .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.today-head h2 {
+  font-family: "Manrope", sans-serif;
+  font-size: 22px;
+  letter-spacing: -0.6px;
+  margin: 6px 0 4px;
+}
+.today-head p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--theme-muted, #6f7c61);
+}
+.today-side {
+  display: grid;
+  justify-items: end;
+  gap: 6px;
+}
+.today-streak {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--theme-success, #dcebc8);
+  font-size: 12px;
+  color: var(--theme-text, #29352e);
+}
+.today-streak svg {
+  color: var(--theme-accent, #5e783e);
+}
+.today-streak strong {
+  font-family: "Manrope", sans-serif;
+  font-size: 16px;
+}
+.today-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.today-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--theme-border, #e4e7dd);
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--theme-text, #29352e);
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.today-item:hover {
+  border-color: var(--theme-border-strong, #9cb777);
+}
+.today-item small {
+  grid-column: 2;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--theme-muted, #6f7c61);
+}
+.today-icon {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--theme-inset, #f3f6ec);
+  color: var(--theme-accent, #5e783e);
+}
+.today-item.solved {
+  background: var(--theme-inset, #f3f6ec);
+}
+.today-item.solved .today-icon {
+  background: var(--theme-accent, #5e783e);
+  color: var(--theme-surface, #fdfdf9);
+}
+.today-item.playing small {
+  color: var(--theme-accent, #5e783e);
+}
+
+/* Stats page. */
+.stats-page {
+  max-width: 860px;
+  margin: 0 auto;
+}
+.stats-notice {
+  text-align: center;
+  color: var(--theme-error, #a54c39);
+  font-size: 13px;
+}
+.stat-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.stat-tile {
+  display: grid;
+  gap: 4px;
+  padding: 18px;
+  border: 1px solid var(--theme-border, #e4e7dd);
+  border-radius: 16px;
+  background: var(--theme-surface, #fdfdf9);
+}
+.stat-tile svg {
+  color: var(--theme-accent, #5e783e);
+}
+.stat-tile strong {
+  font-family: "Manrope", sans-serif;
+  font-size: 30px;
+  letter-spacing: -1px;
+  line-height: 1.1;
+}
+.stat-tile span {
+  font-size: 12px;
+  color: var(--theme-muted, #6f7c61);
+}
+.stats-calendar,
+.stats-game {
+  padding: 20px 22px;
+  border: 1px solid var(--theme-border, #e4e7dd);
+  border-radius: 16px;
+  background: var(--theme-surface, #fdfdf9);
+}
+.stats-calendar {
+  margin-bottom: 22px;
+}
+.calendar-weekdays,
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  max-width: 340px;
+}
+.calendar-weekdays {
+  margin: 16px 0 6px;
+  font-size: 10px;
+  text-align: center;
+  color: var(--theme-muted, #6f7c61);
+}
+.calendar-day {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  background: var(--theme-inset, #eef1e7);
+  border: 2px solid transparent;
+}
+/* One hue, light to dark, for 0 to 6 daily puzzles. */
+.calendar-day.l1 {
+  background: color-mix(in srgb, var(--theme-accent, #5e783e) 30%, var(--theme-surface, #fdfdf9));
+}
+.calendar-day.l2 {
+  background: color-mix(in srgb, var(--theme-accent, #5e783e) 52%, var(--theme-surface, #fdfdf9));
+}
+.calendar-day.l3 {
+  background: color-mix(in srgb, var(--theme-accent, #5e783e) 76%, var(--theme-surface, #fdfdf9));
+}
+.calendar-day.l4 {
+  background: var(--theme-accent, #5e783e);
+}
+.calendar-day.is-today {
+  border-color: var(--theme-text, #29352e);
+}
+.calendar-day.is-future {
+  background: transparent;
+  border: 1px dashed var(--theme-border, #e4e7dd);
+}
+.calendar-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--theme-muted, #6f7c61);
+}
+.calendar-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+}
+.calendar-legend .calendar-day {
+  width: 12px;
+  border-radius: 3px;
+  border-width: 0;
+}
+.stats-games {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.stats-game-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.stats-game h3 {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  font-size: 15px;
+}
+.stats-game-head span {
+  font-size: 12px;
+  color: var(--theme-muted, #6f7c61);
+}
+.stats-game table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.stats-game th,
+.stats-game td {
+  padding: 7px 4px;
+  text-align: right;
+  border-top: 1px solid var(--theme-border, #e4e7dd);
+}
+.stats-game thead th {
+  border-top: 0;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--theme-muted, #6f7c61);
+}
+.stats-game th:first-child {
+  text-align: left;
+}
+.stats-game tbody th {
+  font-weight: 600;
+}
+.stats-empty {
+  margin: 0;
+  font-size: 12px;
+  color: var(--theme-muted, #6f7c61);
+}
+.stats-empty a {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 650;
+  color: var(--theme-accent, #5e783e);
+}
+.stats-footnote {
+  margin: 16px 0 10px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--theme-muted, #6f7c61);
+}
+.stats-reset {
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 760px) {
+  .today {
+    padding: 18px 16px;
+  }
+  .today-head {
+    flex-direction: column;
+  }
+  .today-side {
+    grid-auto-flow: column;
+    align-items: center;
+    justify-items: start;
+  }
+  .today-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stat-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stats-games {
+    grid-template-columns: 1fr;
+  }
+  .game-nav .play-mode a {
+    gap: 4px;
+    padding: 7px 8px;
+  }
+  .game-nav > a {
+    padding-right: 0;
+  }
+}

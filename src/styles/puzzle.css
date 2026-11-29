@@ -1,0 +1,383 @@
+.play-panel {
+  background: var(--theme-panel, #eef1e7);
+  border: 1px solid var(--theme-border, #e4e8da);
+  border-radius: 18px;
+  padding: 25px 28px 17px;
+  min-width: 0;
+}
+.puzzle-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 10px;
+}
+.puzzle-heading .eyebrow {
+  font-size: 8px;
+  letter-spacing: 1.6px;
+}
+.puzzle-heading h2 {
+  font-family: "Manrope", sans-serif;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.6px;
+  margin: 8px 0 5px;
+}
+.puzzle-heading p {
+  font-size: 10px;
+  color: var(--theme-muted, #979e89);
+  margin: 0;
+}
+.status-pill {
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--theme-selected, #e4eadb);
+  border: 1px solid var(--theme-border, #dde5d0);
+  border-radius: 20px;
+  padding: 7px 10px;
+  font-size: 8px;
+  color: var(--theme-muted, #84946e);
+}
+.status-pill > span {
+  height: 5px;
+  width: 5px;
+  background: #97ad7a;
+  border-radius: 50%;
+}
+.status-pill.playing {
+  color: var(--theme-accent, #657c47);
+}
+.status-pill.solved {
+  background: var(--theme-success, #dcebc8);
+  color: var(--theme-accent, #506d33);
+}
+.game-area {
+  display: flex;
+  align-items: stretch;
+  gap: 19px;
+}
+.board-column {
+  min-width: 0;
+  flex: 1;
+}
+.board-frame {
+  padding: 8px;
+  background: var(--theme-frame, #fbfcf7);
+  border: 1px solid var(--theme-border, #e1e6d7);
+  border-radius: 12px;
+  box-shadow: 0 8px 22px #3e4d2c0b;
+  transition: box-shadow 0.7s;
+}
+.board-frame.complete {
+  box-shadow:
+    0 0 0 3px #a7bf7f50,
+    0 8px 35px #718b4c20;
+}
+.board {
+  position: relative;
+  aspect-ratio: 1;
+  background: var(--theme-inset, #e8eddf);
+  border-radius: 6px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.tile {
+  position: absolute;
+  border: 2px solid var(--theme-frame, #fbfcf7);
+  border-radius: 5px;
+  background-repeat: no-repeat;
+  z-index: 2;
+  padding: 0;
+  transition:
+    left 0.22s cubic-bezier(0.22, 0.8, 0.3, 1),
+    top 0.22s cubic-bezier(0.22, 0.8, 0.3, 1),
+    filter 0.2s,
+    box-shadow 0.2s;
+  cursor: default;
+}
+.tile.movable {
+  cursor: pointer;
+}
+.tile.movable:hover {
+  filter: brightness(1.08);
+  box-shadow: inset 0 0 0 2px #ffffff90;
+}
+.tile:focus-visible {
+  outline: 3px solid #d7e9ad;
+  outline-offset: -6px;
+  z-index: 3;
+}
+.tile-number {
+  position: absolute;
+  left: 9px;
+  top: 9px;
+  background: #25391c77;
+  backdrop-filter: blur(6px);
+  color: #fff;
+  min-width: 23px;
+  height: 23px;
+  padding: 4px;
+  font-size: 10px;
+  line-height: 15px;
+  border-radius: 6px;
+}
+.gap {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  color: var(--theme-muted, #bcc9aa);
+  z-index: 0;
+  transition:
+    top 0.22s,
+    left 0.22s;
+}
+.gap svg {
+  opacity: 0.6;
+}
+.whole-picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+  transition:
+    opacity 0.6s ease,
+    transform 0.8s;
+  transform: scale(1.025);
+}
+.whole-picture.visible {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+.celebration {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--theme-reveal, #f9fff0ed);
+  box-shadow: 0 6px 22px #1f341b33;
+  color: var(--theme-accent, #59703e);
+  padding: 13px 18px;
+  border-radius: 30px;
+  white-space: nowrap;
+  font-size: 12px;
+  animation: celebrate 0.7s both;
+}
+.board-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  color: var(--theme-muted, #929c82);
+  gap: 8px;
+}
+.board-toolbar button {
+  border: 0;
+  background: none;
+  color: var(--theme-muted, #7e8a6e);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  padding: 3px;
+}
+.board-toolbar button:hover,
+.board-toolbar button.pressed {
+  color: var(--theme-accent-strong, #4c662f);
+}
+.board-toolbar > span {
+  font-size: 9px;
+  margin-left: auto;
+  margin-right: 10px;
+}
+.dot-separator {
+  margin: 0 7px;
+}
+.stats {
+  width: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 23px 0 40px;
+  gap: 27px;
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--theme-muted, #a1ad90);
+}
+.stat strong {
+  font-family: "Manrope", sans-serif;
+  font-size: 23px;
+  letter-spacing: -1px;
+  line-height: 1;
+  color: var(--theme-muted, #5c6c4c);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.stat > span {
+  font-size: 7px;
+  letter-spacing: 1.4px;
+  color: var(--theme-muted, #a1aa94);
+}
+.stat-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: auto;
+}
+.stat-buttons button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 0;
+  color: var(--theme-muted, #81916c);
+  font-size: 8px;
+}
+.stat-buttons button:hover:not(:disabled) {
+  color: var(--theme-accent-strong, #4e6831);
+}
+.play-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-top: 1px solid var(--theme-border, #dfe5d5);
+  padding-top: 16px;
+  margin-top: 18px;
+  color: var(--theme-muted, #97a186);
+  font-size: 10px;
+  text-align: center;
+}
+.play-hint svg {
+  flex-shrink: 0;
+}
+@keyframes celebrate {
+  from {
+    opacity: 0;
+    translate: 0 15px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@media (max-width: 1100px) and (min-width: 761px) {
+  .play-panel {
+    padding: 23px 18px;
+  }
+  .game-area {
+    gap: 10px;
+  }
+  .stats {
+    width: 48px;
+  }
+  .puzzle-heading {
+    align-items: start;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .status-pill {
+    font-size: 8px;
+  }
+  .board-toolbar > span {
+    font-size: 8px;
+    margin-right: 0;
+  }
+  .board-toolbar button {
+    font-size: 9px;
+  }
+  .stat strong {
+    font-size: 20px;
+  }
+  .play-hint {
+    line-height: 1.5;
+  }
+}
+@media (max-width: 760px) {
+  .play-panel {
+    padding: 20px 16px 16px;
+  }
+  .puzzle-heading {
+    margin-bottom: 18px;
+  }
+  .puzzle-heading h2 {
+    font-size: 20px;
+  }
+  .status-pill {
+    font-size: 7px;
+    padding: 6px 8px;
+  }
+  .game-area {
+    display: block;
+  }
+  .board-frame {
+    padding: 6px;
+  }
+  .stats {
+    flex-direction: row;
+    width: 100%;
+    padding: 17px 10px 0;
+    gap: 28px;
+    justify-content: center;
+  }
+  .stat {
+    gap: 5px;
+    position: relative;
+    padding-left: 24px;
+  }
+  .stat > svg {
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 15px;
+  }
+  .stat strong {
+    font-size: 18px;
+  }
+  .stat > span {
+    font-size: 6px;
+  }
+  .stat-buttons {
+    margin: 0 0 0 auto;
+    flex-direction: row;
+    gap: 18px;
+  }
+  .stat-buttons button {
+    font-size: 7px;
+  }
+  .play-hint {
+    font-size: 9px;
+    line-height: 1.5;
+    margin-top: 17px;
+  }
+  .board-toolbar {
+    margin-top: 12px;
+  }
+  .tile {
+    border-width: 1.5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,170 @@
+/* Nonogram board. Loaded with the game. */
+.nonogram-wrap {
+  container-type: inline-size;
+}
+.nonogram-board {
+  --line: var(--theme-border, #dde3d2);
+  --line-strong: var(--theme-border-strong, #8fa572);
+  position: relative;
+  display: grid;
+  width: 100%;
+  font-size: calc(var(--cell) * 0.46);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition: opacity 0.25s;
+}
+.nonogram-board.preparing {
+  opacity: 0.45;
+}
+.nonogram-clue {
+  display: flex;
+  gap: 0.35em;
+  color: var(--theme-text, #29352e);
+  font-family: "Manrope", sans-serif;
+  font-weight: 650;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  border-radius: 4px;
+}
+.nonogram-clue.col {
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.1em;
+  padding-bottom: 0.35em;
+}
+.nonogram-clue.row {
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 0.5em;
+}
+.nonogram-clue.done {
+  color: var(--theme-muted, #a9b19c);
+  font-weight: 450;
+}
+.nonogram-clue.active {
+  background: var(--theme-selected, #e2ebd4);
+}
+.nonogram-cell {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--theme-surface, #fdfdf9);
+  cursor: pointer;
+}
+.nonogram-cell.related {
+  background: var(--theme-inset, #f3f6ec);
+}
+.nonogram-cell.filled {
+  background: var(--theme-text, #2f3d2a);
+}
+.nonogram-cell.filled.given {
+  background: color-mix(in srgb, var(--theme-text, #2f3d2a) 72%, var(--theme-accent, #789651));
+}
+.nonogram-cell.crossed .nonogram-x {
+  position: absolute;
+  inset: 18%;
+  width: 64%;
+  height: 64%;
+  color: var(--theme-muted, #9aa28b);
+}
+.nonogram-cell.given.crossed .nonogram-x {
+  color: var(--theme-accent, #789651);
+}
+.nonogram-cell.selected {
+  box-shadow: inset 0 0 0 2px var(--theme-accent, #789651);
+  z-index: 1;
+}
+.nonogram-cell.filled.selected {
+  box-shadow: inset 0 0 0 2px var(--theme-accent-strong, #b6cf90);
+}
+.nonogram-cell:focus-visible {
+  outline: 3px solid #8bae59;
+  outline-offset: -3px;
+  z-index: 2;
+}
+.nonogram-cell.group-right {
+  border-right: 2px solid var(--line-strong);
+}
+.nonogram-cell.group-bottom {
+  border-bottom: 2px solid var(--line-strong);
+}
+/* A strong frame around the cell area. */
+.nonogram-cell.edge-top { border-top: 2px solid var(--line-strong); }
+.nonogram-cell.edge-left { border-left: 2px solid var(--line-strong); }
+.nonogram-cell.edge-right { border-right: 2px solid var(--line-strong); }
+.nonogram-cell.edge-bottom { border-bottom: 2px solid var(--line-strong); }
+.nonogram-picture {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 3px;
+  animation: nonogram-reveal 1.6s 0.25s ease both;
+}
+.nonogram-celebration {
+  position: relative;
+  z-index: 4;
+  pointer-events: none;
+}
+.nonogram-celebration .celebration {
+  bottom: 50%;
+  transform: translate(-50%, 50%);
+}
+.nonogram-placeholder {
+  aspect-ratio: 1;
+}
+.nonogram-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.nonogram-tools .mode-switch {
+  flex: 1 1 180px;
+}
+.nonogram-tools .tool-button {
+  flex: 0 1 auto;
+}
+.source-switch {
+  display: grid;
+  width: 100%;
+  margin: 16px 0 4px;
+}
+.nonogram-workspace .image-options {
+  margin-bottom: 18px;
+}
+@keyframes nonogram-reveal {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+  }
+}
+@media (max-width: 760px) {
+  .nonogram-tools .tool-button {
+    flex: 1 1 0;
+  }
+}
+/* Phones: give large boards as much width as possible. */
+@media (max-width: 760px) {
+  .nonogram-workspace .play-panel {
+    padding-inline: 10px;
+  }
+  .nonogram-workspace .board-frame {
+    padding: 4px;
+  }
+  .nonogram-board {
+    font-size: calc(var(--cell) * 0.5);
+  }
+}
