@@ -4,6 +4,7 @@ import { GameHub } from "./components/GameHub";
 import { StatsPage } from "./components/StatsPage";
 import { HelpModal } from "./components/HelpModal";
 import { HubHelp } from "./components/HubHelp";
+import { InstallButton } from "./components/InstallButton";
 import { ThemeToggle } from "./components/ThemeToggle";
 import { findGame, gameHref } from "./games/registry";
 import { useHashRoute } from "./hooks/useHashRoute";
@@ -38,6 +39,7 @@ export default function App() {
         </a>
         <div className="header-right">
           <span>A small pause. A satisfying puzzle.</span>
+          <InstallButton />
           <ThemeToggle />
           <button className="help-button" onClick={() => setHelp(true)}>
             How to play <span>?</span>

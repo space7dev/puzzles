@@ -23,6 +23,11 @@ export function HubHelp() {
           <strong>Your stats</strong>.
         </li>
       </ol>
+      <p>
+        Want it on your home screen? Choose <strong>Install</strong> at the top
+        (or <strong>Add to Home Screen</strong> in your browser's menu). Once
+        it has been opened, every puzzle works offline too.
+      </p>
       <p>Nothing is uploaded. No accounts, no rush, no pressure.</p>
     </>
   );

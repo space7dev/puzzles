@@ -23,7 +23,7 @@ Open the local URL printed by Vite. The home screen shows today's daily puzzles 
 | Command | What it does |
 | --- | --- |
 | `npm run build` | Type-check and build for production |
-| `npm run preview` | Preview the production build |
+| `npm run preview` | Serve the production build at http://127.0.0.1:4173 (installable, works offline) |
 | `npm test` | Unit tests (every game's rules, generators and save validation; RNG; routing) |
 | `npm run check:slide` | Browser checks for the sliding puzzle, including uploads on plain-http pages and removing pictures (needs `npm run dev` running) |
 | `npm run check:sudoku` | Browser checks for the home screen and Sudoku (needs `npm run dev` running) |
@@ -32,7 +32,8 @@ Open the local URL printed by Vite. The home screen shows today's daily puzzles 
 | `npm run check:pipes` | Browser checks for Pipe Connect, including touch long-press (needs `npm run dev`) |
 | `npm run check:words` | Browser checks for Word Search, including touch drag (needs `npm run dev`) |
 | `npm run check:daily` | Browser checks for daily puzzles, streaks and the stats page (needs `npm run dev`) |
-| `npm run check:all` | All browser checks in turn |
+| `npm run check:all` | All browser checks in turn (dev server) |
+| `npm run check:offline` | Install and offline checks against the production build (needs `npm run build` and `npm run preview`) |
 
 The browser checks use `http://localhost:5173` by default; set `APP_URL` to point them elsewhere.
 
@@ -86,9 +87,17 @@ Every game has a **daily puzzle**: switch between **Free play** and **Today's pu
 
 **Your stats** (`/#/stats`) counts every puzzle you finish: totals, solves, and best and average times per game and difficulty or size. It also shows your **streak** (days in a row with at least one daily puzzle solved; today not being done yet doesn't break it) and a five-week calendar of daily puzzles. Best times only count puzzles finished without hints or undone mistakes. A solve is never counted twice, even after a reload or with two tabs open. Stats can be reset from the stats page (it asks for a second tap).
 
+## Install and offline
+
+The production build is an installable web app. Open it once and every game, the sample pictures and the fonts are kept on the device, so it opens and plays with no connection. Chrome and Edge show an **Install** button in the header (and an install icon in the address bar); on iPhone and iPad use **Share → Add to Home Screen**. When a new version is published, an open app keeps the version it started with; the update applies the next time the app is opened.
+
+Try it locally with `npm run build` and `npm run preview`, then open http://127.0.0.1:4173. Browsers only allow installing and offline mode on secure pages: `localhost`/`127.0.0.1` on this computer, or a site served over **HTTPS**. Opening the dev server from a phone over your Wi-Fi (plain http) works for playing, but can't install or go offline; to install on phones, publish the `dist` folder to any static host with HTTPS. Sample pictures use paths from the site root, so host it at the root of a domain or subdomain.
+
+The service worker (`src/pwa/service-worker.js`) is only registered in production builds. The build step in `vite.config.ts` writes `sw.js` with the list of every built file. Icons are drawn by `node scripts/make-icons.mjs` from the header's puzzle glyph.
+
 ## Saving
 
-Pictures, settings, stats and each game's current puzzle and today's daily puzzle (including the last 200 undo steps) are saved in IndexedDB on this browser and device. Each game has its own save, so switching games never loses progress. Refreshing restores the current game; time away is not counted. Clearing browser data removes saved progress. If storage is unavailable or full, the app shows a notice and remains playable in the current tab. Pictures saved from two open tabs are merged, so one tab can't remove pictures added in another.
+Pictures, settings, stats and each game's current puzzle and today's daily puzzle (including the last 200 undo steps) are saved in IndexedDB on this browser and device. When the app is installed, it asks the browser to keep this data even when storage runs low. Each game has its own save, so switching games never loses progress. Refreshing restores the current game; time away is not counted. Clearing browser data removes saved progress. If storage is unavailable or full, the app shows a notice and remains playable in the current tab. Pictures saved from two open tabs are merged, so one tab can't remove pictures added in another.
 
 ## Adding a game
 
