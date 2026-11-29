@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from "react";
-import { ArrowRight, Check, Crop, Shuffle } from "lucide-react";
+import { ArrowRight, Check, Crop, Shuffle, Trash2 } from "lucide-react";
 import { PlayPreferences } from "../../components/PlayPreferences";
 import { ImageCropper } from "./ImageCropper";
 import { ImageLibrary } from "./ImageLibrary";
@@ -13,7 +13,7 @@ import { solveOf, useRecordSolve } from "../../hooks/useRecordSolve";
 import { useAutosave } from "../../hooks/useAutosave";
 import { useLoadedSave } from "../../hooks/useLoadedSave";
 import { usePuzzleSound } from "../../hooks/usePuzzleSound";
-import { saveImages, saveRecord } from "../../lib/storage";
+import { removeImage, saveImages, saveRecord } from "../../lib/storage";
 import type { GameProps } from "../../types/game";
 import type { PuzzleImage } from "../../types/puzzle";
 import type {
@@ -65,6 +65,7 @@ function SlidePuzzle({
   );
   const [sound, setSound] = useState(saved.game?.sound ?? false);
   const [cropping, setCropping] = useState(false);
+  const [confirmRemove, setConfirmRemove] = useState(false);
   const [preview, setPreview] = useState(false);
   const image = images.find((image) => image.id === selected)!;
   const puzzle = usePuzzle(
@@ -134,6 +135,22 @@ function SlidePuzzle({
     setPreview(false);
     puzzle.shuffle();
   }
+  /** Removes the selected upload (sample pictures stay). Asks twice. */
+  function remove() {
+    if (!confirmRemove) {
+      setConfirmRemove(true);
+      return;
+    }
+    setConfirmRemove(false);
+    const index = images.findIndex((item) => item.id === selected);
+    const rest = images.filter((item) => item.id !== selected);
+    if (!image.custom || !rest.length) return;
+    // Started before the library re-saves, so the removal lands first.
+    if (storageAvailable) removeImage(selected).catch(() => {});
+    setImages(rest);
+    setSelected(rest[Math.min(index, rest.length - 1)].id);
+    setPreview(false);
+  }
   return (
     <div className="workspace">
       <aside className="control-panel">
@@ -143,12 +160,25 @@ function SlidePuzzle({
           onSelect={(id) => {
             setSelected(id);
             setPreview(false);
+            setConfirmRemove(false);
           }}
           onUpload={addImages}
         />
-        <button className="crop-button" onClick={() => setCropping(true)}>
-          <Crop size={15} /> Crop picture
-        </button>
+        <div className="picture-actions">
+          <button className="crop-button" onClick={() => setCropping(true)}>
+            <Crop size={15} /> Crop picture
+          </button>
+          {image.custom && images.length > 1 && (
+            <button
+              className={`crop-button remove-picture ${confirmRemove ? "confirming" : ""}`}
+              onClick={remove}
+              onBlur={() => setConfirmRemove(false)}
+            >
+              <Trash2 size={15} />
+              {confirmRemove ? "Really remove?" : "Remove picture"}
+            </button>
+          )}
+        </div>
         <PuzzleSettings
           size={size}
           setSize={(value) => {

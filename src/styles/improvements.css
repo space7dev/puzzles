@@ -31,6 +31,18 @@
 .crop-button {
   margin-top: 15px;
   width: 100%;
+  color: var(--theme-text, #29352e);
+}
+.picture-actions {
+  display: flex;
+  gap: 8px;
+}
+.remove-picture {
+  color: var(--theme-muted, #6f7c61);
+}
+.remove-picture.confirming {
+  color: var(--theme-error, #a54c39);
+  border-color: currentColor;
 }
 .completion-actions {
   display: flex;

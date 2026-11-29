@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { Check, ImagePlus, Plus } from "lucide-react";
 import type { ImageLibraryProps } from "../../types/components";
 import { prepareUpload } from "./imageCrop";
+import { newId } from "../../lib/rng";
 export function ImageLibrary({
   images,
   selected,
@@ -21,7 +22,7 @@ export function ImageLibrary({
         try {
           const prepared = await prepareUpload(file);
           return {
-            id: crypto.randomUUID(),
+            id: newId(),
             name: file.name.replace(/\.[^.]+$/, ""),
             location: "Your own little masterpiece",
             ...prepared,

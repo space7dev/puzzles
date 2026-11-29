@@ -32,29 +32,65 @@ export async function saveRecord(key: string, value: unknown) {
   });
 }
 
+/** Ids of removed pictures, so a stale tab can't add them back. */
+const REMOVED_KEY = "images:removed";
+const idOf = (item: unknown) => (item as PuzzleImage | null)?.id;
+
 /**
  * Saves pictures by merging with what is already stored, in one transaction.
- * Pictures can't be deleted, so a stale tab must never drop pictures that
- * another tab added; the latest version of each picture (by id) wins.
+ * A stale tab must never drop pictures that another tab added, so the latest
+ * version of each picture (by id) wins and nothing is dropped, except
+ * pictures that were removed on purpose.
  */
 export async function saveImages(images: PuzzleImage[]) {
   const db = await openDatabase();
   await new Promise<void>((resolve, reject) => {
     const transaction = db.transaction("session", "readwrite");
     const store = transaction.objectStore("session");
+    const removedRequest = store.get(REMOVED_KEY);
     const request = store.get("images");
     request.onsuccess = () => {
+      const removed = new Set<unknown>(
+        Array.isArray(removedRequest.result) ? removedRequest.result : [],
+      );
       const stored: unknown[] = Array.isArray(request.result)
         ? request.result
         : [];
-      const latest = new Map(images.map((image) => [image.id, image]));
-      const merged: unknown[] = stored.map((item) => {
-        const id = (item as PuzzleImage | null)?.id;
-        const replacement = typeof id === "string" && latest.get(id);
-        if (replacement) latest.delete(id);
-        return replacement || item;
-      });
+      const latest = new Map(
+        images.filter((image) => !removed.has(image.id)).map((image) => [image.id, image]),
+      );
+      const merged: unknown[] = stored
+        .filter((item) => !removed.has(idOf(item)))
+        .map((item) => {
+          const id = idOf(item);
+          const replacement = typeof id === "string" && latest.get(id);
+          if (replacement) latest.delete(id);
+          return replacement || item;
+        });
       store.put([...merged, ...latest.values()], "images");
+    };
+    transaction.oncomplete = () => resolve();
+    transaction.onerror = () => reject(transaction.error);
+    transaction.onabort = () => reject(transaction.error);
+  });
+}
+
+/** Removes a picture for good, in every tab. */
+export async function removeImage(id: string) {
+  const db = await openDatabase();
+  await new Promise<void>((resolve, reject) => {
+    const transaction = db.transaction("session", "readwrite");
+    const store = transaction.objectStore("session");
+    const removedRequest = store.get(REMOVED_KEY);
+    const request = store.get("images");
+    request.onsuccess = () => {
+      const removed = Array.isArray(removedRequest.result) ? removedRequest.result : [];
+      if (!removed.includes(id)) store.put([...removed, id], REMOVED_KEY);
+      if (Array.isArray(request.result))
+        store.put(
+          request.result.filter((item: unknown) => idOf(item) !== id),
+          "images",
+        );
     };
     transaction.oncomplete = () => resolve();
     transaction.onerror = () => reject(transaction.error);

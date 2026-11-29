@@ -25,7 +25,7 @@ Open the local URL printed by Vite. The home screen shows today's daily puzzles 
 | `npm run build` | Type-check and build for production |
 | `npm run preview` | Preview the production build |
 | `npm test` | Unit tests (every game's rules, generators and save validation; RNG; routing) |
-| `npm run check:slide` | Browser checks for the sliding puzzle (needs `npm run dev` running) |
+| `npm run check:slide` | Browser checks for the sliding puzzle, including uploads on plain-http pages and removing pictures (needs `npm run dev` running) |
 | `npm run check:sudoku` | Browser checks for the home screen and Sudoku (needs `npm run dev` running) |
 | `npm run check:mines` | Browser checks for Mine Finder, including touch long-press (needs `npm run dev`) |
 | `npm run check:nonogram` | Browser checks for Nonogram, including picture puzzles (needs `npm run dev`) |
@@ -38,11 +38,11 @@ The browser checks use `http://localhost:5173` by default; set `APP_URL` to poin
 
 ## Sliding Picture
 
-Choose a sample or upload multiple pictures, choose a 3×3 through 6×6 grid, and click **Shuffle & play**. Click a tile next to the empty space, swipe it toward the gap, or use the arrow keys. Complete the picture to reveal the missing piece. Tile numbers, picture preview, undo, and fullscreen (F / Escape) are available.
+Choose a sample or upload multiple pictures, choose a 3×3 through 6×6 grid, and click **Shuffle & play**. Click a tile next to the empty space, swipe it toward the gap, or use the arrow keys (only while a puzzle is in play; otherwise they scroll the page as usual). Complete the picture to reveal the missing piece. Tile numbers, picture preview, undo, and fullscreen (F / Escape) are available.
 
 All shuffles are solvable. Easy, Medium, or Hard applies to the next shuffle. Optional synthesized sound effects start muted. After solving, enjoy the animated reveal and fireworks, then choose Play again or Next picture.
 
-Uploads are center-cropped initially, with a crop editor for position and zoom. Originals are resized to at most 1800 pixels for local storage; puzzle crops are at most 1200 pixels. Applying a crop resets the current puzzle. Changing the picture or grid resets the current game. Restart creates a fresh shuffle; undo counts as a move.
+Uploads are center-cropped initially, with a crop editor for position and zoom. **Remove picture** (tap twice) deletes one of your own uploads; the sample pictures stay. Removed pictures stay removed even if another tab still had them open. Originals are resized to at most 1800 pixels for local storage; puzzle crops are at most 1200 pixels. Applying a crop resets the current puzzle. Changing the picture or grid resets the current game. Restart creates a fresh shuffle; undo counts as a move.
 
 ## Sudoku
 

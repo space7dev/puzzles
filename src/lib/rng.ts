@@ -19,6 +19,24 @@ export function randomSeed(): number {
   return Math.floor(Math.random() * 2 ** 32);
 }
 
+/**
+ * A random id. crypto.randomUUID only exists on secure pages (https or
+ * localhost), so phones opening the dev server over the LAN fall back to
+ * getRandomValues, which works everywhere.
+ */
+export function newId(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function")
+    try {
+      return crypto.randomUUID();
+    } catch {
+      /* not a secure context */
+    }
+  const bytes = new Uint8Array(16);
+  if (typeof crypto !== "undefined" && "getRandomValues" in crypto) crypto.getRandomValues(bytes);
+  else for (let i = 0; i < 16; i++) bytes[i] = Math.floor(Math.random() * 256);
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
 export function shuffled<T>(items: readonly T[], rng: Rng): T[] {
   const result = [...items];
   for (let i = result.length - 1; i > 0; i--) {

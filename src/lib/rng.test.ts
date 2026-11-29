@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { createRng, randomSeed, shuffled } from "./rng";
+import { createRng, newId, randomSeed, shuffled } from "./rng";
 import { parseRoute } from "../games/registry";
 
 test("seeded RNG is deterministic and in range", () => {
@@ -12,6 +12,21 @@ test("seeded RNG is deterministic and in range", () => {
   assert.notEqual(createRng(124)(), createRng(123)());
   const seed = randomSeed();
   assert.ok(Number.isInteger(seed) && seed >= 0 && seed < 2 ** 32);
+});
+
+test("ids are unique, with or without crypto.randomUUID", () => {
+  const ids = new Set(Array.from({ length: 200 }, newId));
+  assert.equal(ids.size, 200);
+  const original = Object.getOwnPropertyDescriptor(globalThis.crypto, "randomUUID");
+  Object.defineProperty(globalThis.crypto, "randomUUID", { value: undefined, configurable: true });
+  try {
+    const id = newId();
+    assert.match(id, /^[0-9a-f]{32}$/);
+    assert.notEqual(id, newId());
+  } finally {
+    if (original) Object.defineProperty(globalThis.crypto, "randomUUID", original);
+    else delete (globalThis.crypto as { randomUUID?: unknown }).randomUUID;
+  }
 });
 
 test("shuffle keeps every item", () => {

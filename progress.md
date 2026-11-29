@@ -52,3 +52,14 @@ Original prompt: Make a picture matching project: upload one or more pictures, s
 - The home screen now has a **Today** section: the date, Daily #N, how many dailies are done, the streak, and the status of each game's daily. The new **Your stats** page (`#/stats`) shows totals, a 5-week calendar shaded by dailies done, a table per game (solved, best, average) and a two-tap reset.
 - Sliding Picture: shuffles take a seed (stored in the save, so its solves can be identified), and its timer now uses `useGameTimer` (counts only while the page is visible), like the other games.
 - Tests: 53 unit tests (dates, seeds, the same daily puzzle every time for each game, stats totals and best times, never counting a solve twice, streaks, damaged stats). New `scripts/daily-check.mjs` checks: today's list, the dated seed for every game, the same board in a fresh browser profile, daily and free play kept apart, solves counted once, streak, the stats page, reset, and phone layout. Updated the home-screen locators in three older checks; all eight browser checks pass. Screenshots inspected in light, dark and mobile; fixed two class-name clashes on the stats page and wrapping in the game header on phones.
+
+## 2026-11-29: Version control and Sliding Picture fixes
+
+- Started a git repository (`main`) with an initial commit; `.gitattributes` keeps LF line endings.
+- Fixed the four Sliding Picture issues left open since the first review:
+  - **Uploads on phones over the LAN** failed: `crypto.randomUUID` only exists on secure pages, and `npm run dev` serves plain http to the network. Ids now come from `newId()` in `lib/rng.ts`, which falls back to `getRandomValues`.
+  - **Ctrl+F** toggled fullscreen instead of opening the browser's find. Shortcuts with Ctrl, Cmd or Alt are now ignored.
+  - **Arrow keys** blocked page scrolling even when no puzzle was in play. They now move tiles only while playing.
+  - **Removing pictures**: a two-tap "Remove picture" for your own uploads (sample pictures stay, since daily puzzles use them). Removed ids are recorded under `images:removed` and the picture merge skips them, so a stale tab can't bring a removed picture back.
+- Also: the Crop picture button's text used the browser's default blue on mobile; it now uses the theme's text colour.
+- Tests: 54 unit tests (new: ids with and without `randomUUID`). New `scripts/slide-extras-check.mjs` (part of `check:slide`) covers arrows before and during play, Ctrl shortcuts, upload with `randomUUID` removed, two-tap removal, and a stale tab saving after a removal. All nine browser checks pass; build passes.

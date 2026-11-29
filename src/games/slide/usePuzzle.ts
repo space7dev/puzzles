@@ -71,7 +71,12 @@ export function usePuzzle(
     const onKey = (event: KeyboardEvent) => {
       if (
         keyboardBlocked ||
-        (event.target as HTMLElement).closest("input, select, textarea")
+        event.ctrlKey ||
+        event.metaKey ||
+        event.altKey ||
+        (event.target as HTMLElement).closest?.(
+          "input, select, textarea, [contenteditable]",
+        )
       )
         return;
       const gap = state.tiles.indexOf(0);
@@ -81,7 +86,8 @@ export function usePuzzle(
         ArrowLeft: 1,
         ArrowRight: -1,
       };
-      if (event.key in offsets) {
+      // Arrows scroll the page as usual unless a puzzle is in play.
+      if (event.key in offsets && state.status === "playing") {
         event.preventDefault();
         move(gap + offsets[event.key]);
       }
