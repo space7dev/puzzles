@@ -1,0 +1,120 @@
+/* Math Cages board. Loaded with the game; the number pad has its own file. */
+.cages-workspace .settings {
+  margin-top: 4px;
+}
+.cages-board {
+  --line: var(--theme-border, #e3e8da);
+  /* Cage outlines: dark ink in light mode, a softer light ink in dark mode. */
+  --cage: var(--theme-muted, #3d4a35);
+  position: relative;
+  display: grid;
+  /* Explicit equal tracks: content-sized rows would overflow the square. */
+  grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--n, 4), minmax(0, 1fr));
+  aspect-ratio: 1;
+  container-type: inline-size;
+  background: var(--theme-surface, #fdfdf9);
+  border: 2.5px solid var(--cage);
+  border-radius: 6px;
+  overflow: hidden;
+  isolation: isolate;
+  transition: opacity 0.25s;
+}
+.cages-board.preparing {
+  opacity: 0.45;
+}
+.cages-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  /* Thin lines between cells; thick ones (below) between cages. */
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--theme-text, #29352e);
+  font-family: "Manrope", sans-serif;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.cages-cell.edge-right {
+  border-right: 2.5px solid var(--cage);
+}
+.cages-cell.edge-bottom {
+  border-bottom: 2.5px solid var(--cage);
+}
+.cages-cell:hover {
+  background: var(--theme-hover, #f0f4e8);
+}
+.cages-cell.related {
+  background: var(--theme-inset, #f3f6ec);
+}
+.cages-cell.in-cage {
+  background: var(--theme-selected, #e8efdc);
+}
+.cages-cell.selected {
+  background: var(--theme-selected, #dbe7c9);
+  box-shadow: inset 0 0 0 2px var(--theme-accent, #789651);
+}
+.cages-cell:focus-visible {
+  outline: 3px solid #8bae59;
+  outline-offset: -3px;
+  z-index: 1;
+}
+.cage-label {
+  position: absolute;
+  top: 4%;
+  left: 6%;
+  font-family: "DM Sans", sans-serif;
+  /* Never below a readable size on small phones. */
+  font-size: max(10px, calc(17cqi / var(--n, 4)));
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--theme-text, #3d4a35);
+  pointer-events: none;
+}
+.cage-label.wrong {
+  color: var(--theme-error, #b5452f);
+}
+.cages-number {
+  margin-top: 8%;
+  font-size: calc(46cqi / var(--n, 4));
+  line-height: 1;
+}
+.cages-cell.given .cages-number {
+  font-weight: 750;
+}
+.cages-cell.entry .cages-number {
+  font-weight: 550;
+  color: var(--theme-accent, #5e783e);
+}
+.cages-cell.conflict .cages-number {
+  color: var(--theme-error, #b5452f);
+}
+.cages-cell.conflict:not(.given) {
+  background: color-mix(in srgb, var(--theme-error, #b5452f) 12%, transparent);
+}
+/* Notes sit below the cage label. */
+.cages-notes {
+  position: absolute;
+  inset: 30% 6% 6%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  font-family: "DM Sans", sans-serif;
+  font-size: max(8.5px, calc(15cqi / var(--n, 4)));
+  line-height: 1;
+  color: var(--theme-muted, #7e8b6f);
+}
+.cages-notes > span {
+  display: grid;
+  place-items: center;
+}
+.cages-board .celebration {
+  bottom: 50%;
+  transform: translate(-50%, 50%);
+}

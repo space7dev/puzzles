@@ -222,3 +222,10 @@
   color: var(--theme-muted, #9aa28b);
   margin: 12px 0 0;
 }
+/* Short explanation under a control panel heading (every game). */
+.panel-intro {
+  font-size: 11px;
+  color: var(--theme-muted, #92978b);
+  line-height: 1.6;
+  margin: 9px 0 20px;
+}

@@ -1,10 +1,4 @@
 /* Sudoku board, number pad and panel tweaks. Loaded with the Sudoku game. */
-.panel-intro {
-  font-size: 11px;
-  color: var(--theme-muted, #92978b);
-  line-height: 1.6;
-  margin: 9px 0 20px;
-}
 .sudoku-workspace .settings {
   margin-top: 4px;
 }
@@ -112,87 +106,8 @@
   transform: translate(-50%, 50%);
 }
 
-.sudoku-pad {
-  margin-top: 14px;
-}
-.sudoku-digits {
-  display: grid;
-  grid-template-columns: repeat(9, 1fr);
-  gap: 6px;
-}
-.sudoku-digits button,
-.sudoku-tools button {
-  border: 1px solid var(--theme-border, #dce1d3);
-  background: var(--theme-surface, #fdfdf9);
-  border-radius: 8px;
-}
-.sudoku-digits button {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  padding: 8px 0 6px;
-}
-.sudoku-digits button:hover:not(:disabled),
-.sudoku-tools button:hover:not(:disabled) {
-  background: var(--theme-hover, #eaf0df);
-  border-color: var(--theme-border-strong, #a7b98c);
-}
-.sudoku-digits strong {
-  font-family: "Manrope", sans-serif;
-  font-size: 20px;
-  font-weight: 650;
-  color: var(--theme-accent, #5e783e);
-  line-height: 1;
-}
-.sudoku-digits small {
-  font-size: 9px;
-  color: var(--theme-muted, #9aa28b);
-}
-.sudoku-digits button.done strong {
-  color: var(--theme-muted, #a9b19c);
-}
-.sudoku-tools {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
-  margin-top: 8px;
-}
-.sudoku-tools button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 9px 4px;
-  font-size: 11px;
-  color: var(--theme-muted, #6f7c61);
-}
-.sudoku-tools button.pressed {
-  background: var(--theme-selected, #eaf0df);
-  border-color: var(--theme-border-strong, #a7b98c);
-  color: var(--theme-accent, #5e783e);
-  font-weight: 650;
-}
 @media (max-width: 760px) {
-  .sudoku-digits {
-    gap: 4px;
-  }
-  .sudoku-digits button {
-    padding: 7px 0 5px;
-  }
-  .sudoku-digits strong {
-    font-size: 18px;
-  }
-  .sudoku-tools button {
-    font-size: 10px;
-    gap: 4px;
-  }
   .sudoku-notes {
     padding: 4%;
-  }
-}
-@media (max-width: 380px) {
-  .sudoku-tools button svg {
-    display: none;
   }
 }

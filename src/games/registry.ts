@@ -1,7 +1,8 @@
 import { lazy } from "react";
-import { Flag, Grid2x2Check, Grid3X3, Puzzle, TextSearch, Waypoints } from "lucide-react";
+import { Calculator, Flag, Grid2x2Check, Grid3X3, Puzzle, TextSearch, Waypoints } from "lucide-react";
 import { SlideHelp } from "./slide/Help";
 import { SudokuHelp } from "./sudoku/Help";
+import { CagesHelp } from "./cages/Help";
 import { MinesHelp } from "./mines/Help";
 import { NonogramHelp } from "./nonogram/Help";
 import { PipesHelp } from "./pipes/Help";
@@ -51,6 +52,21 @@ export const games: readonly GameDefinition[] = [
       ),
     Component: lazy(() => import("./sudoku/SudokuGame")),
     Help: SudokuHelp,
+  },
+  {
+    id: "cages",
+    name: "Math Cages",
+    category: "Logic",
+    tagline: "Fill the grid so the numbers in every cage make its target.",
+    details: "4×4 to 6×6 · No guessing needed",
+    icon: Calculator,
+    saveKeys: ["game:cages"],
+    progress: (saved) =>
+      playingOrSolved(
+        (saved as { game?: { status?: unknown } } | undefined)?.game?.status,
+      ),
+    Component: lazy(() => import("./cages/CagesGame")),
+    Help: CagesHelp,
   },
   {
     id: "mines",

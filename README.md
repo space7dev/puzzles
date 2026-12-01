@@ -6,6 +6,7 @@ A small collection of calm puzzle games built with React and TypeScript. Everyth
 
 - **Sliding Picture**: slide tiles back into place to reveal a picture (your own photos or the samples).
 - **Sudoku**: easy, medium and hard puzzles, generated in the browser.
+- **Math Cages**: fill a 4×4 to 6×6 grid so every row and column holds each number once and every outlined cage makes its target (add, subtract, multiply or divide).
 - **Mine Finder**: find the hidden mines from the number clues; every field can be cleared without guessing.
 - **Nonogram**: fill cells to match row and column clues and uncover a picture, either a random pattern or one made from your own photos.
 - **Pipe Connect**: turn tiles until water flows from the spring to every pipe.
@@ -18,7 +19,7 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite. The home screen shows today's daily puzzles and lists the games; each game has its own address (`/#/slide`, `/#/sudoku`, `/#/mines`, `/#/nonogram`, `/#/pipes`, `/#/words`), its daily puzzle adds `/daily` (`/#/sudoku/daily`), and your stats are at `/#/stats`.
+Open the local URL printed by Vite. The home screen shows today's daily puzzles and lists the games; each game has its own address (`/#/slide`, `/#/sudoku`, `/#/cages`, `/#/mines`, `/#/nonogram`, `/#/pipes`, `/#/words`), its daily puzzle adds `/daily` (`/#/sudoku/daily`), and your stats are at `/#/stats`.
 
 | Command | What it does |
 | --- | --- |
@@ -27,6 +28,7 @@ Open the local URL printed by Vite. The home screen shows today's daily puzzles 
 | `npm test` | Unit tests (every game's rules, generators and save validation; RNG; routing) |
 | `npm run check:slide` | Browser checks for the sliding puzzle, including uploads on plain-http pages and removing pictures (needs `npm run dev` running) |
 | `npm run check:sudoku` | Browser checks for the home screen and Sudoku (needs `npm run dev` running) |
+| `npm run check:cages` | Browser checks for Math Cages, including a hard 6×6 and phone play (needs `npm run dev`) |
 | `npm run check:mines` | Browser checks for Mine Finder, including touch long-press (needs `npm run dev`) |
 | `npm run check:nonogram` | Browser checks for Nonogram, including picture puzzles (needs `npm run dev`) |
 | `npm run check:pipes` | Browser checks for Pipe Connect, including touch long-press (needs `npm run dev`) |
@@ -57,6 +59,16 @@ Every puzzle has exactly one solution and can be solved by logic alone, with no 
 
 A clue is only removed if the puzzle stays solvable by a human-style solver using that difficulty's techniques. That also proves the solution is unique. Puzzles come from a seeded random number generator, so a seed always produces the same puzzle. The timer only counts while the page is visible.
 
+## Math Cages
+
+Fill the grid so each row and column holds 1 to n once (n is the grid size). Thick lines outline the cages; each cage's label is its target and operation: **7+** adds to 7, **12×** multiplies to 12, **2−** two numbers that differ by 2, **3÷** one is three times the other. A number may repeat inside a cage if the repeats aren't in the same row or column. One-cell cages are filled in for you. Select a cell, then tap a number or type it; arrows move, **N** toggles notes, Delete clears and Ctrl/Cmd+Z undoes. **Show conflicts** marks repeated numbers and full cages that miss their target. A hint fills the selected cell, fixes a wrong number, or helps finish the nearest cage.
+
+- **Easy**: 4×4 with +, − and ×.
+- **Medium**: 5×5 with all four operations (also the daily puzzle).
+- **Hard**: 6×6 with bigger cages, and always needs the advanced steps below.
+
+Puzzles are generated from a seed: a random Latin square for the answer, random connected cages, and an operation for each. A puzzle is only used if a solver that reasons like a person can finish it: it keeps only cage fillings that fit, places numbers that have one cell left in a row or column, and on medium and hard also uses "every filling of this cage puts a 3 in this row, so no other cell in the row is 3" and pairs. Because every step is forced, the answer is unique. A separate brute-force count confirmed exactly one solution for every one of 300 benchmark puzzles. Generation takes under 1 ms for easy and medium, and about 17 ms typically (up to ~170 ms) for hard.
+
 ## Mine Finder
 
 Tap any cell to begin; the first tap is always safe and opens an area. Each number shows how many mines touch that cell. Flag a mine with a right-click, a long press, **Flag** mode or the F key. Tapping a number whose mines are all flagged opens its other neighbours. Open every safe cell to win.
@@ -83,7 +95,7 @@ Easy is 8×8 with 6 words running across or down; Medium is 11×11 with 9 words,
 
 ## Daily puzzles and stats
 
-Every game has a **daily puzzle**: switch between **Free play** and **Today's puzzle** at the top of any game, or start from the **Today** section on the home screen. The puzzle comes from a seed made from the game and the date, so everyone gets the same one on the same (local) date, with no server, and a new one arrives at midnight. Daily puzzles use fixed settings: Sudoku medium, Mine Finder medium (the middle cell starts open), Nonogram 10×10, Pipe Connect 7×7, Word Search medium with a theme chosen by the date, and Sliding Picture 4×4 with one of the sample photos. The daily puzzle is saved separately from free play, so you can switch back and forth without losing either one.
+Every game has a **daily puzzle**: switch between **Free play** and **Today's puzzle** at the top of any game, or start from the **Today** section on the home screen. The puzzle comes from a seed made from the game and the date, so everyone gets the same one on the same (local) date, with no server, and a new one arrives at midnight. Daily puzzles use fixed settings: Sudoku medium, Math Cages 5×5, Mine Finder medium (the middle cell starts open), Nonogram 10×10, Pipe Connect 7×7, Word Search medium with a theme chosen by the date, and Sliding Picture 4×4 with one of the sample photos. The daily puzzle is saved separately from free play, so you can switch back and forth without losing either one.
 
 **Your stats** (`/#/stats`) counts every puzzle you finish: totals, solves, and best and average times per game and difficulty or size. It also shows your **streak** (days in a row with at least one daily puzzle solved; today not being done yet doesn't break it) and a five-week calendar of daily puzzles. Best times only count puzzles finished without hints or undone mistakes. A solve is never counted twice, even after a reload or with two tabs open. Stats can be reset from the stats page (it asks for a second tap).
 

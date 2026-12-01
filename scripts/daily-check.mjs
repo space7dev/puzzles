@@ -70,8 +70,8 @@ async function solvePipes(p = page) {
 // Home screen: today's puzzles, nothing done yet.
 await page.goto(BASE);
 await page.locator(".today-item").first().waitFor();
-assert.equal(await page.locator(".today-item").count(), 6);
-assert.match(await page.locator(".today-head").innerText(), /0 of 6 daily puzzles done/);
+assert.equal(await page.locator(".today-item").count(), 7);
+assert.match(await page.locator(".today-head").innerText(), /0 of 7 daily puzzles done/);
 assert.match(await page.locator(".today-streak").innerText(), /0\s*day streak/);
 
 // Today's Pipe Connect: a fixed medium puzzle from the date.
@@ -154,6 +154,7 @@ assert.equal(await page.getByRole("button", { name: /Next picture/ }).count(), 0
 // Other dailies come from the date too.
 for (const [id, size] of [
   ["sudoku", 9],
+  ["cages", 5],
   ["nonogram", 10],
   ["words", 11],
 ]) {
@@ -172,7 +173,7 @@ await page.waitForTimeout(300);
 // Home: two dailies done, a one-day streak, Sliding Picture in progress.
 await page.goto(BASE);
 await page.locator(".today-item.solved").first().waitFor();
-assert.match(await page.locator(".today-head").innerText(), /2 of 6 daily puzzles done/);
+assert.match(await page.locator(".today-head").innerText(), /2 of 7 daily puzzles done/);
 assert.match(await page.locator(".today-streak").innerText(), /1\s*day streak/);
 assert.match(await page.locator(".today-item", { hasText: "Pipe Connect" }).innerText(), /Solved/);
 assert.match(await page.locator(".today-item", { hasText: "Sliding Picture" }).innerText(), /In progress/);
@@ -220,6 +221,6 @@ await page.waitForFunction(() => document.querySelector(".stat-tile strong")?.te
 
 assert.deepEqual(errors, []);
 console.log(
-  "PASS: today's list, dated seeds for all six games, same puzzle in a fresh profile, daily and free play kept apart, solves counted once, streak, stats page, reset, phone layout; no browser errors.",
+  "PASS: today's list, dated seeds for every game, same puzzle in a fresh profile, daily and free play kept apart, solves counted once, streak, stats page, reset, phone layout; no browser errors.",
 );
 await browser.close();

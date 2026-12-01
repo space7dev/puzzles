@@ -28,7 +28,7 @@ import {
 import { sudokuDifficulties } from "./difficulties";
 import { useSudoku } from "./useSudoku";
 import { SudokuBoard } from "./SudokuBoard";
-import { NumberPad } from "./NumberPad";
+import { NumberPad } from "../../components/NumberPad";
 import type { GameProps } from "../../types/game";
 import type { SavedSudoku, SudokuSettings } from "../../types/sudoku";
 import "../../styles/sudoku.css";

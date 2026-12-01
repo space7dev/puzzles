@@ -1,0 +1,82 @@
+/* Number pad shared by Sudoku and Math Cages. */
+.number-pad {
+  margin-top: 14px;
+}
+.number-pad-digits {
+  display: grid;
+  grid-template-columns: repeat(var(--numbers, 9), 1fr);
+  gap: 6px;
+}
+.number-pad-digits button,
+.number-pad-tools button {
+  border: 1px solid var(--theme-border, #dce1d3);
+  background: var(--theme-surface, #fdfdf9);
+  border-radius: 8px;
+}
+.number-pad-digits button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 0 6px;
+}
+.number-pad-digits button:hover:not(:disabled),
+.number-pad-tools button:hover:not(:disabled) {
+  background: var(--theme-hover, #eaf0df);
+  border-color: var(--theme-border-strong, #a7b98c);
+}
+.number-pad-digits strong {
+  font-family: "Manrope", sans-serif;
+  font-size: 20px;
+  font-weight: 650;
+  color: var(--theme-accent, #5e783e);
+  line-height: 1;
+}
+.number-pad-digits small {
+  font-size: 9px;
+  color: var(--theme-muted, #9aa28b);
+}
+.number-pad-digits button.done strong {
+  color: var(--theme-muted, #a9b19c);
+}
+.number-pad-tools {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 8px;
+}
+.number-pad-tools button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 4px;
+  font-size: 11px;
+  color: var(--theme-muted, #6f7c61);
+}
+.number-pad-tools button.pressed {
+  background: var(--theme-selected, #eaf0df);
+  border-color: var(--theme-border-strong, #a7b98c);
+  color: var(--theme-accent, #5e783e);
+  font-weight: 650;
+}
+@media (max-width: 760px) {
+  .number-pad-digits {
+    gap: 4px;
+  }
+  .number-pad-digits button {
+    padding: 7px 0 5px;
+  }
+  .number-pad-digits strong {
+    font-size: 18px;
+  }
+  .number-pad-tools button {
+    font-size: 10px;
+    gap: 4px;
+  }
+}
+@media (max-width: 380px) {
+  .number-pad-tools button svg {
+    display: none;
+  }
+}

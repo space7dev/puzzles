@@ -1,6 +1,11 @@
+import type { CSSProperties } from "react";
 import { Eraser, Lightbulb, PencilLine, Undo2 } from "lucide-react";
+import "../styles/number-pad.css";
 
 export type NumberPadProps = {
+  /** Highest number (9 for Sudoku; the grid size for Math Cages). */
+  max?: number;
+  /** How many of each number are on the board (index 1..max). */
   counts: number[];
   notesMode: boolean;
   disabled: boolean;
@@ -12,7 +17,9 @@ export type NumberPadProps = {
   onHint: () => void;
 };
 
+/** Numbers 1..max with how many are left, plus undo, erase, notes and hint. */
 export function NumberPad({
+  max = 9,
   counts,
   notesMode,
   disabled,
@@ -24,10 +31,11 @@ export function NumberPad({
   onHint,
 }: NumberPadProps) {
   return (
-    <div className="sudoku-pad">
-      <div className="sudoku-digits" role="group" aria-label="Numbers">
-        {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((digit) => {
-          const left = Math.max(0, 9 - counts[digit]);
+    <div className="number-pad" style={{ "--numbers": max } as CSSProperties}>
+      <div className="number-pad-digits" role="group" aria-label="Numbers">
+        {Array.from({ length: max }, (_, i) => i + 1).map((digit) => {
+          // Each number appears once per row: max times in all.
+          const left = Math.max(0, max - (counts[digit] ?? 0));
           return (
             <button
               key={digit}
@@ -43,7 +51,7 @@ export function NumberPad({
           );
         })}
       </div>
-      <div className="sudoku-tools">
+      <div className="number-pad-tools">
         <button type="button" disabled={disabled || !canUndo} onClick={onUndo}>
           <Undo2 size={17} /> Undo
         </button>
