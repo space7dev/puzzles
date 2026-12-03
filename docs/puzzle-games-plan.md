@@ -146,7 +146,7 @@ export type GameDefinition<State, Settings> = {
 | 3 | **Mine-finding** (no-guess) and **Nonogram** (including from your photos) | Reuse the solver and grid code; Nonogram links back to the picture games |
 | 4 | **Pipe Connect**, **Word Search** | Add the spatial and word categories |
 | 5 | Stats, streaks, a **daily puzzle** for each game (same seed for everyone on a date, works offline) **(done)** | Gives players a reason to come back |
-| 6 | Bigger games: **Jigsaw**, **Math Cages** **(done)**, **Letter Wheel**, **Link the Dots** |
+| 6 | Bigger games: **Jigsaw**, **Math Cages** **(done)**, **Letter Wheel**, **Link the Dots** **(done)** |
 | 6b | **Garden Plots** (one flower per row, column and bed; none touching) **(done)** | Added on request; a daily-friendly logic puzzle | Larger projects on a stable base |
 
 **If you want only three new games:** Sudoku, Mine-finding and Nonogram. Together with the sliding puzzle they cover the biggest audiences, share most of their code (grid, solver, generation off the main thread), and Nonogram keeps the "your own pictures" idea alive.

@@ -1,0 +1,123 @@
+/* Link the Dots board. Loaded with the game. */
+.dots-board {
+  /* Pair colours: bright, distinct hues. Every dot also shows its number,
+     so pairs never depend on colour alone. */
+  --pair-0: #d9534f;
+  --pair-1: #3b7dd8;
+  --pair-2: #3a9a4a;
+  --pair-3: #e0aa18;
+  --pair-4: #8e5cc8;
+  --pair-5: #ee8130;
+  --pair-6: #1f9e98;
+  --pair-7: #dd5f9b;
+  --pair-8: #94643a;
+  --pair-9: #607184;
+  --pair-10: #93b52c;
+  --grid: rgba(61, 74, 53, 0.14);
+  --dot-text: #fff;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--n, 5), minmax(0, 1fr));
+  aspect-ratio: 1;
+  container-type: inline-size;
+  border: 2.5px solid var(--theme-text, #3d4a35);
+  border-radius: 6px;
+  background: var(--theme-surface, #fdfdf9);
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition: opacity 0.25s;
+}
+:root[data-theme="dark"] .dots-board {
+  --pair-0: #ef7a73;
+  --pair-1: #6aa2ee;
+  --pair-2: #5fbf6c;
+  --pair-3: #f0c54a;
+  --pair-4: #b08ae0;
+  --pair-5: #f6a05a;
+  --pair-6: #45c4bd;
+  --pair-7: #ee86b7;
+  --pair-8: #c4925f;
+  --pair-9: #9aa9ba;
+  --pair-10: #b4d45a;
+  --grid: rgba(232, 237, 223, 0.12);
+  --dot-text: #1c231d;
+}
+.dots-board.preparing {
+  opacity: 0.45;
+}
+.dots-cell {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-right: 1px solid var(--grid);
+  border-bottom: 1px solid var(--grid);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+/* A finished line tints the squares it fills. */
+.dots-cell.linked {
+  background: color-mix(in srgb, var(--pair) 20%, transparent);
+}
+.dots-cell.selected {
+  box-shadow: inset 0 0 0 2.5px var(--theme-accent, #5e783e);
+}
+.dots-cell:focus-visible {
+  outline: 3px solid #8bae59;
+  outline-offset: -3px;
+  z-index: 3;
+}
+.dots-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+.dots-line {
+  fill: none;
+  stroke-width: 0.32;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.85;
+}
+.dots-line.linked {
+  opacity: 1;
+}
+.dots-pen {
+  opacity: 0.25;
+}
+.dots-dot text {
+  fill: var(--dot-text);
+  font-size: 0.36px;
+  font-weight: 750;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.dots-dot.linked circle {
+  stroke: var(--theme-surface, #fdfdf9);
+  stroke-width: 0.05;
+}
+.dots-board.drawing .dots-cell {
+  cursor: crosshair;
+}
+.dots-tools {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+.dots-tools .tool-button {
+  flex: 1;
+}
+.dots-board .celebration {
+  bottom: 50%;
+  transform: translate(-50%, 50%);
+}

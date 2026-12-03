@@ -11,6 +11,7 @@ A small collection of calm puzzle games built with React and TypeScript. Everyth
 - **Mine Finder**: find the hidden mines from the number clues; every field can be cleared without guessing.
 - **Nonogram**: fill cells to match row and column clues and uncover a picture, either a random pattern or one made from your own photos.
 - **Pipe Connect**: turn tiles until water flows from the spring to every pipe.
+- **Link the Dots**: join every pair of matching dots with lines that don't cross and together fill the whole board.
 - **Word Search**: find themed words hidden in a letter grid.
 
 **New to a puzzle?** The [player guides](docs/guides/README.md) explain the rules, the controls and how to solve each one, from first moves to the clever ones. In the app, open them with **Guide** at the top of any puzzle (or **Read the full guide** in How to play). The app renders these same files, so editing a guide here updates it in the app too.
@@ -22,7 +23,7 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite. The home screen shows today's daily puzzles and lists the games; each game has its own address (`/#/slide`, `/#/sudoku`, `/#/cages`, `/#/garden`, `/#/mines`, `/#/nonogram`, `/#/pipes`, `/#/words`), its daily puzzle adds `/daily` (`/#/sudoku/daily`), and your stats are at `/#/stats`.
+Open the local URL printed by Vite. The home screen shows today's daily puzzles and lists the games; each game has its own address (`/#/slide`, `/#/sudoku`, `/#/cages`, `/#/garden`, `/#/mines`, `/#/nonogram`, `/#/pipes`, `/#/dots`, `/#/words`), its daily puzzle adds `/daily` (`/#/sudoku/daily`), and your stats are at `/#/stats`.
 
 | Command | What it does |
 | --- | --- |
@@ -36,6 +37,7 @@ Open the local URL printed by Vite. The home screen shows today's daily puzzles 
 | `npm run check:mines` | Browser checks for Mine Finder, including touch long-press (needs `npm run dev`) |
 | `npm run check:nonogram` | Browser checks for Nonogram, including picture puzzles (needs `npm run dev`) |
 | `npm run check:pipes` | Browser checks for Pipe Connect, including touch long-press (needs `npm run dev`) |
+| `npm run check:dots` | Browser checks for Link the Dots, including keyboard drawing and touch drag (needs `npm run dev`) |
 | `npm run check:words` | Browser checks for Word Search, including touch drag (needs `npm run dev`) |
 | `npm run check:daily` | Browser checks for daily puzzles, streaks and the stats page (needs `npm run dev`) |
 | `npm run check:guides` | Browser checks for the in-app guides on every puzzle, including phone layout (needs `npm run dev`) |
@@ -102,6 +104,16 @@ Tap a tile to turn it a quarter turn clockwise. Water flows from the spring in t
 
 Each network is a random spanning tree (randomized Prim's, which gives lots of short branches) grown from the spring, then every tile is turned randomly. A board is solved when every cell has water and nothing leaks, so any arrangement that does that counts, not only the generated one. Sizes are 5×5, 7×7 and 9×9.
 
+## Link the Dots
+
+Drag from a dot to the other dot of the same colour and number. Lines go up, down, left and right, can't cross or share a square, and must fill the whole board; linking every pair with squares still empty isn't enough (the game says how many are left). Drag from a line's end to carry on, back along it to rub it out, or over another line to cut it (it comes back if you change your mind before letting go). Tap a dot, or press Delete, to clear its line. Each stroke is one undo step. Keyboard: arrows move, Enter or Space picks up a dot or line, arrows draw, Enter puts it down (reaching the partner dot puts it down too). A hint draws one line of the answer, finishing a line already on the right track first. Dots show their number as well as their colour.
+
+- **Easy**: 5×5 with 4 or 5 pairs.
+- **Medium**: 7×7 with 6 to 8 pairs (also the daily puzzle).
+- **Hard**: 9×9 with 9 to 11 pairs.
+
+Every board has exactly one answer. The generator starts from random dominoes and keeps joining the shortest path to a neighbouring path end, as long as the joined path never runs alongside itself. Random paths that touch themselves almost always leave a second way to fill the board (in a test, 6 of 769 such 7×7 boards had one answer). Boards whose paths don't touch themselves usually have one answer. A solver then grows every path from both of its dots, always at the end with the fewest choices, and prunes a step that leaves an empty square with fewer than two ways in, a pair whose ends can no longer meet, or an empty pocket that no pair can reach. It keeps a board only if it finds exactly one answer. The unit tests check that answer count against an independent brute force. Generation takes about 1 ms for Medium and 5 ms for Hard typically (rarely up to about 0.3 s), behind a short "Preparing…" state. It's an original take on the classic path-linking puzzle type, with its own name and look.
+
 ## Word Search
 
 Drag from a word's first letter to its last, or tap the first letter and then the last (either way round). Keyboard: arrows move, Enter marks each end, Escape cancels. A hint highlights the first letter of a word. Choose one of eight themes or "Surprise me".
@@ -110,7 +122,7 @@ Easy is 8×8 with 6 words running across or down; Medium is 11×11 with 9 words,
 
 ## Daily puzzles and stats
 
-Every game has a **daily puzzle**: switch between **Free play** and **Today's puzzle** at the top of any game, or start from the **Today** section on the home screen. The puzzle comes from a seed made from the game and the date, so everyone gets the same one on the same (local) date, with no server, and a new one arrives at midnight. Daily puzzles use fixed settings: Sudoku medium, Math Cages 5×5, Garden Plots 7×7, Mine Finder medium (the middle cell starts open), Nonogram 10×10, Pipe Connect 7×7, Word Search medium with a theme chosen by the date, and Sliding Picture 4×4 with one of the sample photos. The daily puzzle is saved separately from free play, so you can switch back and forth without losing either one.
+Every game has a **daily puzzle**: switch between **Free play** and **Today's puzzle** at the top of any game, or start from the **Today** section on the home screen. The puzzle comes from a seed made from the game and the date, so everyone gets the same one on the same (local) date, with no server, and a new one arrives at midnight. Daily puzzles use fixed settings: Sudoku medium, Math Cages 5×5, Garden Plots 7×7, Mine Finder medium (the middle cell starts open), Nonogram 10×10, Pipe Connect 7×7, Link the Dots 7×7, Word Search medium with a theme chosen by the date, and Sliding Picture 4×4 with one of the sample photos. The daily puzzle is saved separately from free play, so you can switch back and forth without losing either one.
 
 **Your stats** (`/#/stats`) counts every puzzle you finish: totals, solves, and best and average times per game and difficulty or size. It also shows your **streak** (days in a row with at least one daily puzzle solved; today not being done yet doesn't break it) and a five-week calendar of daily puzzles. Best times only count puzzles finished without hints or undone mistakes. A solve is never counted twice, even after a reload or with two tabs open. Stats can be reset from the stats page (it asks for a second tap).
 

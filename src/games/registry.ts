@@ -1,5 +1,5 @@
 import { lazy } from "react";
-import { Calculator, Flag, Flower2, Grid2x2Check, Grid3X3, Puzzle, TextSearch, Waypoints } from "lucide-react";
+import { Calculator, Flag, Flower2, Grid2x2Check, Grid3X3, Puzzle, Route as RouteIcon, TextSearch, Waypoints } from "lucide-react";
 import { SlideHelp } from "./slide/Help";
 import { SudokuHelp } from "./sudoku/Help";
 import { CagesHelp } from "./cages/Help";
@@ -7,6 +7,7 @@ import { GardenHelp } from "./garden/Help";
 import { MinesHelp } from "./mines/Help";
 import { NonogramHelp } from "./nonogram/Help";
 import { PipesHelp } from "./pipes/Help";
+import { DotsHelp } from "./dots/Help";
 import { WordsHelp } from "./words/Help";
 import type {
   GameDefinition,
@@ -140,6 +141,22 @@ export const games: readonly GameDefinition[] = [
       ),
     Component: lazy(() => import("./pipes/PipesGame")),
     Help: PipesHelp,
+  },
+  {
+    id: "dots",
+    guide: "link-the-dots",
+    name: "Link the Dots",
+    category: "Spatial",
+    tagline: "Join every pair of matching dots, and fill the whole board doing it.",
+    details: "5×5 to 9×9 · One answer per board",
+    icon: RouteIcon,
+    saveKeys: ["game:dots"],
+    progress: (saved) =>
+      playingOrSolved(
+        (saved as { game?: { status?: unknown } } | undefined)?.game?.status,
+      ),
+    Component: lazy(() => import("./dots/DotsGame")),
+    Help: DotsHelp,
   },
   {
     id: "words",

@@ -40,6 +40,9 @@ await page.mouse.move(box.x + box.width / 2 + dx, box.y + box.height / 2 + dy, {
   steps: 5,
 });
 await page.mouse.up();
+// Wait for the move to land, then make sure it stays a single move.
+await page.waitForFunction(() => JSON.parse(window.render_game_to_text()).moves > 0);
+await page.waitForTimeout(200);
 assert.equal((await state()).moves, 1);
 await page.waitForFunction(() => window.audioNotes > 0);
 const notes = await page.evaluate(() => window.audioNotes);
