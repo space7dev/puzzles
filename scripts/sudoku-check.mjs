@@ -39,7 +39,7 @@ const peersOf = (i) =>
 // Home screen lists every game and links to it.
 await page.goto(BASE);
 await page.locator(".game-card", { hasText: "Sudoku" }).waitFor();
-assert.equal(await page.locator(".game-card").count(), 7);
+assert.equal(await page.locator(".game-card").count(), 8);
 await page.screenshot({ path: "output/checks/hub.png", fullPage: true });
 await page.locator(".game-card", { hasText: "Sudoku" }).click();
 assert.ok(page.url().endsWith("#/sudoku"));
@@ -190,7 +190,7 @@ await blocked
 await blocked.locator(".sudoku-cell:not(.given)").first().waitFor();
 assert.equal(await blocked.locator(".sudoku-cell").count(), 81);
 await blocked.goto(BASE);
-assert.equal(await blocked.locator(".game-card").count(), 7);
+assert.equal(await blocked.locator(".game-card").count(), 8);
 
 console.log(
   "PASS: home screen, routing, conflicts, erase, undo, notes, arrows, hint, reload, help, full solve, new hard puzzle, progress badge, mobile dark, blocked storage; no browser errors.",

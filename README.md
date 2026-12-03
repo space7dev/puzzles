@@ -7,6 +7,7 @@ A small collection of calm puzzle games built with React and TypeScript. Everyth
 - **Sliding Picture**: slide tiles back into place to reveal a picture (your own photos or the samples).
 - **Sudoku**: easy, medium and hard puzzles, generated in the browser.
 - **Math Cages**: fill a 4×4 to 6×6 grid so every row and column holds each number once and every outlined cage makes its target (add, subtract, multiply or divide).
+- **Garden Plots**: plant one flower in every row, column and garden bed, with no two flowers touching.
 - **Mine Finder**: find the hidden mines from the number clues; every field can be cleared without guessing.
 - **Nonogram**: fill cells to match row and column clues and uncover a picture, either a random pattern or one made from your own photos.
 - **Pipe Connect**: turn tiles until water flows from the spring to every pipe.
@@ -19,7 +20,7 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite. The home screen shows today's daily puzzles and lists the games; each game has its own address (`/#/slide`, `/#/sudoku`, `/#/cages`, `/#/mines`, `/#/nonogram`, `/#/pipes`, `/#/words`), its daily puzzle adds `/daily` (`/#/sudoku/daily`), and your stats are at `/#/stats`.
+Open the local URL printed by Vite. The home screen shows today's daily puzzles and lists the games; each game has its own address (`/#/slide`, `/#/sudoku`, `/#/cages`, `/#/garden`, `/#/mines`, `/#/nonogram`, `/#/pipes`, `/#/words`), its daily puzzle adds `/daily` (`/#/sudoku/daily`), and your stats are at `/#/stats`.
 
 | Command | What it does |
 | --- | --- |
@@ -29,6 +30,7 @@ Open the local URL printed by Vite. The home screen shows today's daily puzzles 
 | `npm run check:slide` | Browser checks for the sliding puzzle, including uploads on plain-http pages and removing pictures (needs `npm run dev` running) |
 | `npm run check:sudoku` | Browser checks for the home screen and Sudoku (needs `npm run dev` running) |
 | `npm run check:cages` | Browser checks for Math Cages, including a hard 6×6 and phone play (needs `npm run dev`) |
+| `npm run check:garden` | Browser checks for Garden Plots, including drag-to-cross and touch (needs `npm run dev`) |
 | `npm run check:mines` | Browser checks for Mine Finder, including touch long-press (needs `npm run dev`) |
 | `npm run check:nonogram` | Browser checks for Nonogram, including picture puzzles (needs `npm run dev`) |
 | `npm run check:pipes` | Browser checks for Pipe Connect, including touch long-press (needs `npm run dev`) |
@@ -69,6 +71,16 @@ Fill the grid so each row and column holds 1 to n once (n is the grid size). Thi
 
 Puzzles are generated from a seed: a random Latin square for the answer, random connected cages, and an operation for each. A puzzle is only used if a solver that reasons like a person can finish it: it keeps only cage fillings that fit, places numbers that have one cell left in a row or column, and on medium and hard also uses "every filling of this cage puts a 3 in this row, so no other cell in the row is 3" and pairs. Because every step is forced, the answer is unique. A separate brute-force count confirmed exactly one solution for every one of 300 benchmark puzzles. Generation takes under 1 ms for easy and medium, and about 17 ms typically (up to ~170 ms) for hard.
 
+## Garden Plots
+
+Plant exactly one flower in every row, every column and every coloured garden bed, and no two flowers may touch, not even diagonally. Tap a cell once to cross it out, twice to plant a flower, a third time to clear it; drag across cells to cross out several at once (one undo step). **Show blocked cells** dots the cells your flowers already rule out, and flowers that break a rule get a red outline. Keyboard: arrows move, Enter/Space cycles, X crosses, F plants, Delete clears, Ctrl/Cmd+Z undoes. A hint takes back a wrong flower, uncovers a crossed-out answer, or plants the flower in the bed with the fewest open cells.
+
+- **Easy**: 6×6, solvable with the basic steps.
+- **Medium**: 7×7 (also the daily puzzle).
+- **Hard**: 8×8, always needs the advanced steps.
+
+Each garden starts from a random layout of flowers (one per row and column, none touching), grows a connected bed around each flower, then reshapes the beds until no other layout fits: whenever a second solution exists, one of its flower cells moves into a neighbouring bed that already holds another of its flowers. The garden is then graded by a solver that reasons like a person. It plants a flower when a row, column or bed has one cell left, and uses confinement ("this bed fits in one row, so nothing else in that row"). Medium and Hard add lookahead ("a flower here would leave that bed empty") and confinement across two or three beds at once. An independent brute-force count confirmed exactly one solution for all 450 benchmark gardens. Generation takes a few milliseconds typically (worst case about 0.25 s for Hard). It's an original take on a classic grid-logic puzzle type, with its own name, flowers and look.
+
 ## Mine Finder
 
 Tap any cell to begin; the first tap is always safe and opens an area. Each number shows how many mines touch that cell. Flag a mine with a right-click, a long press, **Flag** mode or the F key. Tapping a number whose mines are all flagged opens its other neighbours. Open every safe cell to win.
@@ -95,7 +107,7 @@ Easy is 8×8 with 6 words running across or down; Medium is 11×11 with 9 words,
 
 ## Daily puzzles and stats
 
-Every game has a **daily puzzle**: switch between **Free play** and **Today's puzzle** at the top of any game, or start from the **Today** section on the home screen. The puzzle comes from a seed made from the game and the date, so everyone gets the same one on the same (local) date, with no server, and a new one arrives at midnight. Daily puzzles use fixed settings: Sudoku medium, Math Cages 5×5, Mine Finder medium (the middle cell starts open), Nonogram 10×10, Pipe Connect 7×7, Word Search medium with a theme chosen by the date, and Sliding Picture 4×4 with one of the sample photos. The daily puzzle is saved separately from free play, so you can switch back and forth without losing either one.
+Every game has a **daily puzzle**: switch between **Free play** and **Today's puzzle** at the top of any game, or start from the **Today** section on the home screen. The puzzle comes from a seed made from the game and the date, so everyone gets the same one on the same (local) date, with no server, and a new one arrives at midnight. Daily puzzles use fixed settings: Sudoku medium, Math Cages 5×5, Garden Plots 7×7, Mine Finder medium (the middle cell starts open), Nonogram 10×10, Pipe Connect 7×7, Word Search medium with a theme chosen by the date, and Sliding Picture 4×4 with one of the sample photos. The daily puzzle is saved separately from free play, so you can switch back and forth without losing either one.
 
 **Your stats** (`/#/stats`) counts every puzzle you finish: totals, solves, and best and average times per game and difficulty or size. It also shows your **streak** (days in a row with at least one daily puzzle solved; today not being done yet doesn't break it) and a five-week calendar of daily puzzles. Best times only count puzzles finished without hints or undone mistakes. A solve is never counted twice, even after a reload or with two tabs open. Stats can be reset from the stats page (it asks for a second tap).
 

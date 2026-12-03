@@ -1,0 +1,155 @@
+/* Garden Plots board. Loaded with the game. */
+.garden-workspace .settings {
+  margin-top: 4px;
+}
+.garden-board {
+  /* Bed colours: soft, distinct hues. Thick borders also mark every bed,
+     so the beds stay clear without relying on colour. */
+  --bed-0: #f6d8c4;
+  --bed-1: #d6e8c3;
+  --bed-2: #cde2f0;
+  --bed-3: #e6d7f0;
+  --bed-4: #f5e9b8;
+  --bed-5: #c9e8dc;
+  --bed-6: #f3d0da;
+  --bed-7: #e3dccb;
+  --edge: #3d4a35;
+  --line: rgba(61, 74, 53, 0.16);
+  --petal: #d4685f;
+  --heart: #f2bf45;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--n, 6), minmax(0, 1fr));
+  aspect-ratio: 1;
+  container-type: inline-size;
+  border: 2.5px solid var(--edge);
+  border-radius: 6px;
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: none;
+  user-select: none;
+  transition: opacity 0.25s;
+}
+:root[data-theme="dark"] .garden-board {
+  --bed-0: #5a463a;
+  --bed-1: #3f5236;
+  --bed-2: #34495a;
+  --bed-3: #4c3f5a;
+  --bed-4: #5a5233;
+  --bed-5: #2f5248;
+  --bed-6: #5a3a44;
+  --bed-7: #4e4a3e;
+  --edge: #c9d3bd;
+  --line: rgba(232, 237, 223, 0.12);
+  --petal: #f2958a;
+  --heart: #f5cf6a;
+}
+.garden-board.preparing {
+  opacity: 0.45;
+}
+.garden-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--theme-text, #29352e);
+  cursor: pointer;
+}
+.garden-cell.edge-right {
+  border-right: 2.5px solid var(--edge);
+}
+.garden-cell.edge-bottom {
+  border-bottom: 2.5px solid var(--edge);
+}
+.garden-cell:hover {
+  filter: brightness(0.97);
+}
+.garden-cell.selected {
+  box-shadow: inset 0 0 0 2.5px var(--theme-accent, #5e783e);
+}
+.garden-cell:focus-visible {
+  outline: 3px solid #8bae59;
+  outline-offset: -3px;
+  z-index: 1;
+}
+.garden-cross {
+  position: relative;
+  width: 30%;
+  aspect-ratio: 1;
+  opacity: 0.55;
+}
+.garden-cross::before,
+.garden-cross::after {
+  content: "";
+  position: absolute;
+  inset: 45% -10%;
+  border-radius: 2px;
+  background: var(--edge);
+  transform: rotate(45deg);
+}
+.garden-cross::after {
+  transform: rotate(-45deg);
+}
+.garden-cell.preview .garden-cross {
+  opacity: 0.3;
+}
+/* "Show blocked cells": a small dot where a flower is already ruled out. */
+.garden-cell.blocked::after {
+  content: "";
+  width: 12%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--edge);
+  opacity: 0.35;
+}
+.garden-flower {
+  width: 70%;
+  height: 70%;
+  fill: var(--petal);
+  animation: garden-plant 0.22s ease-out;
+}
+.garden-flower-heart {
+  fill: var(--heart);
+}
+/* A flower that breaks a rule: a red ring and tint over the bed colour. */
+.garden-cell.conflict::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--theme-error, #b5452f);
+  background: color-mix(in srgb, var(--theme-error, #b5452f) 18%, transparent);
+  pointer-events: none;
+}
+.garden-cell.conflict .garden-flower {
+  position: relative;
+  fill: var(--theme-error, #b5452f);
+}
+@keyframes garden-plant {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .garden-flower {
+    animation: none;
+  }
+}
+.garden-tools {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+.garden-tools .tool-button {
+  flex: 1;
+}
+.garden-board .celebration {
+  bottom: 50%;
+  transform: translate(-50%, 50%);
+}
