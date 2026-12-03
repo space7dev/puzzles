@@ -13,6 +13,8 @@ A small collection of calm puzzle games built with React and TypeScript. Everyth
 - **Pipe Connect**: turn tiles until water flows from the spring to every pipe.
 - **Word Search**: find themed words hidden in a letter grid.
 
+**New to a puzzle?** The [player guides](docs/guides/README.md) explain the rules, the controls and how to solve each one, from first moves to the clever ones.
+
 ## Run locally
 
 ```sh
