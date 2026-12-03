@@ -16,6 +16,7 @@ const watch = (p) => {
 watch(page);
 const games = [
   ["slide", "Sliding Picture"],
+  ["jigsaw", "Jigsaw"],
   ["sudoku", "Sudoku"],
   ["cages", "Math Cages"],
   ["garden", "Garden Plots"],
@@ -113,6 +114,6 @@ await phone.close();
 
 assert.deepEqual(errors, []);
 console.log(
-  "PASS: guide button on all 9 games, keys blocked while open, focus trap, links between guides with Back, How to play → guide, home → index, phone layout and diagrams; no browser errors.",
+  "PASS: guide button on all 10 games, keys blocked while open, focus trap, links between guides with Back, How to play → guide, home → index, phone layout and diagrams; no browser errors.",
 );
 await browser.close();

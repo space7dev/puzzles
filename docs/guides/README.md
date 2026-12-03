@@ -1,10 +1,11 @@
 # Piece by Piece: puzzle guides
 
-Nine calm puzzles, each with its own guide: the rules, the controls, and how to solve it, from your first moves to the clever ones.
+Ten calm puzzles, each with its own guide: the rules, the controls, and how to solve it, from your first moves to the clever ones.
 
 | Puzzle | In one line |
 | --- | --- |
 | [Sliding Picture](sliding-picture.md) | Slide tiles back into place to reveal a photo |
+| [Jigsaw](jigsaw.md) | Drag interlocking pieces into place to rebuild a photo |
 | [Sudoku](sudoku.md) | 1 to 9 in every row, column and box |
 | [Math Cages](math-cages.md) | Every cage's numbers make its target |
 | [Garden Plots](garden-plots.md) | One flower per row, column and bed, none touching |

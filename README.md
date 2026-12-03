@@ -5,6 +5,7 @@ A small collection of calm puzzle games built with React and TypeScript. Everyth
 ## Games
 
 - **Sliding Picture**: slide tiles back into place to reveal a picture (your own photos or the samples).
+- **Jigsaw**: drag interlocking pieces into place to rebuild a picture (16, 36 or 64 pieces, from the same picture library).
 - **Sudoku**: easy, medium and hard puzzles, generated in the browser.
 - **Math Cages**: fill a 4×4 to 6×6 grid so every row and column holds each number once and every outlined cage makes its target (add, subtract, multiply or divide).
 - **Garden Plots**: plant one flower in every row, column and garden bed, with no two flowers touching.
@@ -23,7 +24,7 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite. The home screen shows today's daily puzzles and lists the games; each game has its own address (`/#/slide`, `/#/sudoku`, `/#/cages`, `/#/garden`, `/#/mines`, `/#/nonogram`, `/#/pipes`, `/#/dots`, `/#/words`), its daily puzzle adds `/daily` (`/#/sudoku/daily`), and your stats are at `/#/stats`.
+Open the local URL printed by Vite. The home screen shows today's daily puzzles and lists the games; each game has its own address (`/#/slide`, `/#/jigsaw`, `/#/sudoku`, `/#/cages`, `/#/garden`, `/#/mines`, `/#/nonogram`, `/#/pipes`, `/#/dots`, `/#/words`), its daily puzzle adds `/daily` (`/#/sudoku/daily`), and your stats are at `/#/stats`.
 
 | Command | What it does |
 | --- | --- |
@@ -31,6 +32,7 @@ Open the local URL printed by Vite. The home screen shows today's daily puzzles 
 | `npm run preview` | Serve the production build at http://127.0.0.1:4173 (installable, works offline) |
 | `npm test` | Unit tests (every game's rules, generators and save validation; RNG; routing) |
 | `npm run check:slide` | Browser checks for the sliding puzzle, including uploads on plain-http pages and removing pictures (needs `npm run dev` running) |
+| `npm run check:jigsaw` | Browser checks for Jigsaw, including keyboard moves, a phone layout and touch drag (needs `npm run dev`) |
 | `npm run check:sudoku` | Browser checks for the home screen and Sudoku (needs `npm run dev` running) |
 | `npm run check:cages` | Browser checks for Math Cages, including a hard 6×6 and phone play (needs `npm run dev`) |
 | `npm run check:garden` | Browser checks for Garden Plots, including drag-to-cross and touch (needs `npm run dev`) |
@@ -53,6 +55,12 @@ Choose a sample or upload multiple pictures, choose a 3×3 through 6×6 grid, an
 All shuffles are solvable. Easy, Medium, or Hard applies to the next shuffle. Optional synthesized sound effects start muted. After solving, enjoy the animated reveal and fireworks, then choose Play again or Next picture.
 
 Uploads are center-cropped initially, with a crop editor for position and zoom. **Remove picture** (tap twice) deletes one of your own uploads; the sample pictures stay. Removed pictures stay removed even if another tab still had them open. Originals are resized to at most 1800 pixels for local storage; puzzle crops are at most 1200 pixels. Applying a crop resets the current puzzle. Changing the picture or grid resets the current game. Restart creates a fresh shuffle; undo counts as a move.
+
+## Jigsaw
+
+Drag pieces from the tray onto the board. A piece dropped within a third of a piece's width of its home snaps in and stays; dropped anywhere else, it stays where you leave it, on the board or in the tray. **Tidy tray** lays the loose pieces out in rows, edge pieces first, and gathers any left on the board. **Picture guide** (on by default) shows a faint copy of the picture on the board. A hint places one piece: corners first, then edges, then the piece with the most placed neighbours. Keyboard: N picks the top piece of the pile and then the next one down (Shift+N goes back up), arrows move it a quarter of a piece, Shift+arrows a whole piece.
+
+Pictures come from the shared library (upload your own in Sliding Picture). Easy is 16 pieces, Medium 36 (also the daily puzzle, using a sample picture chosen by the date), Hard 64. Each side between two pieces gets a classic tab, pointing one way or the other, with a little random variety in its position and size. The cut comes from the puzzle's seed, so it isn't saved: a save holds only where each piece is. The board is one SVG measured in piece widths. Each piece shows the picture through a clip path in its own shape. On wide screens the tray sits beside the board, on narrow ones below it. Loose pieces keep a plain position in piece widths (so dragging and keyboard nudges move freely between the tray and the board), and the save records which layout they were arranged for. When the screen switches layout, pieces in the tray move to the same relative spot in the new tray, and pieces on the board stay put.
 
 ## Sudoku
 
@@ -122,7 +130,7 @@ Easy is 8×8 with 6 words running across or down; Medium is 11×11 with 9 words,
 
 ## Daily puzzles and stats
 
-Every game has a **daily puzzle**: switch between **Free play** and **Today's puzzle** at the top of any game, or start from the **Today** section on the home screen. The puzzle comes from a seed made from the game and the date, so everyone gets the same one on the same (local) date, with no server, and a new one arrives at midnight. Daily puzzles use fixed settings: Sudoku medium, Math Cages 5×5, Garden Plots 7×7, Mine Finder medium (the middle cell starts open), Nonogram 10×10, Pipe Connect 7×7, Link the Dots 7×7, Word Search medium with a theme chosen by the date, and Sliding Picture 4×4 with one of the sample photos. The daily puzzle is saved separately from free play, so you can switch back and forth without losing either one.
+Every game has a **daily puzzle**: switch between **Free play** and **Today's puzzle** at the top of any game, or start from the **Today** section on the home screen. The puzzle comes from a seed made from the game and the date, so everyone gets the same one on the same (local) date, with no server, and a new one arrives at midnight. Daily puzzles use fixed settings: Sudoku medium, Math Cages 5×5, Garden Plots 7×7, Mine Finder medium (the middle cell starts open), Nonogram 10×10, Pipe Connect 7×7, Link the Dots 7×7, Word Search medium with a theme chosen by the date, Sliding Picture 4×4 with one of the sample photos, and Jigsaw with 36 pieces of a sample photo. The daily puzzle is saved separately from free play, so you can switch back and forth without losing either one.
 
 **Your stats** (`/#/stats`) counts every puzzle you finish: totals, solves, and best and average times per game and difficulty or size. It also shows your **streak** (days in a row with at least one daily puzzle solved; today not being done yet doesn't break it) and a five-week calendar of daily puzzles. Best times only count puzzles finished without hints or undone mistakes. A solve is never counted twice, even after a reload or with two tabs open. Stats can be reset from the stats page (it asks for a second tap).
 

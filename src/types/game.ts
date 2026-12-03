@@ -1,7 +1,7 @@
 import type { ComponentType, LazyExoticComponent } from "react";
 import type { LucideIcon } from "lucide-react";
 
-export const GAME_IDS = ["slide", "sudoku", "cages", "garden", "mines", "nonogram", "pipes", "dots", "words"] as const;
+export const GAME_IDS = ["slide", "jigsaw", "sudoku", "cages", "garden", "mines", "nonogram", "pipes", "dots", "words"] as const;
 export type GameId = (typeof GAME_IDS)[number];
 export type GameCategory = "Pictures" | "Logic" | "Spatial" | "Words";
 export type GameProgress = "playing" | "solved" | undefined;

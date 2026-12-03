@@ -1,0 +1,111 @@
+/* Jigsaw board. Loaded with the game. */
+.jigsaw-workspace .settings {
+  margin-top: 4px;
+}
+.jigsaw-workspace .image-options {
+  margin-bottom: 16px;
+}
+.jigsaw-frame {
+  position: relative;
+}
+.jigsaw-surface {
+  --board: color-mix(in srgb, var(--theme-text, #3d4a35) 7%, var(--theme-surface, #fdfdf9));
+  --tray: color-mix(in srgb, var(--theme-text, #3d4a35) 4%, transparent);
+  --edge: color-mix(in srgb, var(--theme-text, #3d4a35) 55%, transparent);
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.jigsaw-board {
+  fill: var(--board);
+  stroke: var(--edge);
+  stroke-width: 0.03;
+}
+.jigsaw-tray {
+  fill: var(--tray);
+  stroke: color-mix(in srgb, var(--theme-text, #3d4a35) 14%, transparent);
+  stroke-width: 0.025;
+  stroke-dasharray: 0.12 0.1;
+}
+.jigsaw-guide {
+  opacity: 0.16;
+  pointer-events: none;
+}
+.jigsaw-piece {
+  transition: transform 0.25s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+.relayout .jigsaw-piece {
+  transition: none;
+}
+.jigsaw-piece.loose {
+  cursor: grab;
+}
+.jigsaw-piece.dragging {
+  transition: none;
+  cursor: grabbing;
+  filter: drop-shadow(0.04px 0.08px 0.06px rgba(30, 40, 25, 0.45));
+}
+.jigsaw-outline {
+  fill: transparent;
+  stroke: rgba(255, 255, 255, 0.55);
+  /* Widths in screen pixels, whatever the board's size. */
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+.jigsaw-piece.loose .jigsaw-outline {
+  stroke: rgba(20, 28, 18, 0.55);
+  stroke-width: 1.2px;
+}
+.jigsaw-piece.placed {
+  pointer-events: none;
+}
+.jigsaw-piece.placed .jigsaw-outline {
+  stroke: rgba(255, 255, 255, 0.28);
+  stroke-width: 0.8px;
+}
+.jigsaw-piece.selected .jigsaw-outline {
+  stroke: var(--theme-accent, #5e783e);
+  stroke-width: 3px;
+}
+/* When the picture is whole, the seams fade away. */
+.jigsaw-finished {
+  pointer-events: none;
+  animation: jigsaw-whole 0.9s ease-out both;
+}
+@keyframes jigsaw-whole {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jigsaw-piece {
+    transition: none;
+  }
+  .jigsaw-finished {
+    animation: none;
+  }
+}
+.jigsaw-tools {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+.jigsaw-tools .tool-button {
+  flex: 1;
+}
+/* Stats sit in a row under the board, leaving the full width for pieces. */
+.jigsaw-workspace .jigsaw-stats {
+  flex-direction: row;
+  width: 100%;
+  justify-content: center;
+  gap: 44px;
+  padding: 18px 0 0;
+}
+.jigsaw-frame .celebration {
+  bottom: 50%;
+  transform: translate(-50%, 50%);
+}

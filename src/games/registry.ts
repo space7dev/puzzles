@@ -1,6 +1,7 @@
 import { lazy } from "react";
-import { Calculator, Flag, Flower2, Grid2x2Check, Grid3X3, Puzzle, Route as RouteIcon, TextSearch, Waypoints } from "lucide-react";
+import { Calculator, Flag, Flower2, Grid2x2Check, Grid3X3, Move, Puzzle, Route as RouteIcon, TextSearch, Waypoints } from "lucide-react";
 import { SlideHelp } from "./slide/Help";
+import { JigsawHelp } from "./jigsaw/Help";
 import { SudokuHelp } from "./sudoku/Help";
 import { CagesHelp } from "./cages/Help";
 import { GardenHelp } from "./garden/Help";
@@ -31,7 +32,7 @@ export const games: readonly GameDefinition[] = [
     category: "Pictures",
     tagline: "Slide the tiles back into place to reveal your photo.",
     details: "3×3 to 6×6 · Your own pictures",
-    icon: Puzzle,
+    icon: Move,
     saveKeys: ["game:slide", "game"],
     progress: (saved) =>
       playingOrSolved(
@@ -40,6 +41,22 @@ export const games: readonly GameDefinition[] = [
       ),
     Component: lazy(() => import("./slide/SlideGame")),
     Help: SlideHelp,
+  },
+  {
+    id: "jigsaw",
+    guide: "jigsaw",
+    name: "Jigsaw",
+    category: "Pictures",
+    tagline: "Fit the pieces together to put your photo back in one piece.",
+    details: "16 to 64 pieces · Your own pictures",
+    icon: Puzzle,
+    saveKeys: ["game:jigsaw"],
+    progress: (saved) =>
+      playingOrSolved(
+        (saved as { game?: { status?: unknown } } | undefined)?.game?.status,
+      ),
+    Component: lazy(() => import("./jigsaw/JigsawGame")),
+    Help: JigsawHelp,
   },
   {
     id: "sudoku",

@@ -70,8 +70,8 @@ async function solvePipes(p = page) {
 // Home screen: today's puzzles, nothing done yet.
 await page.goto(BASE);
 await page.locator(".today-item").first().waitFor();
-assert.equal(await page.locator(".today-item").count(), 9);
-assert.match(await page.locator(".today-head").innerText(), /0 of 9 daily puzzles done/);
+assert.equal(await page.locator(".today-item").count(), 10);
+assert.match(await page.locator(".today-head").innerText(), /0 of 10 daily puzzles done/);
 assert.match(await page.locator(".today-streak").innerText(), /0\s*day streak/);
 
 // Today's Pipe Connect: a fixed medium puzzle from the date.
@@ -157,6 +157,7 @@ for (const [id, size] of [
   ["cages", 5],
   ["garden", 7],
   ["dots", 7],
+  ["jigsaw", 6],
   ["nonogram", 10],
   ["words", 11],
 ]) {
@@ -175,7 +176,7 @@ await page.waitForTimeout(300);
 // Home: two dailies done, a one-day streak, Sliding Picture in progress.
 await page.goto(BASE);
 await page.locator(".today-item.solved").first().waitFor();
-assert.match(await page.locator(".today-head").innerText(), /2 of 9 daily puzzles done/);
+assert.match(await page.locator(".today-head").innerText(), /2 of 10 daily puzzles done/);
 assert.match(await page.locator(".today-streak").innerText(), /1\s*day streak/);
 assert.match(await page.locator(".today-item", { hasText: "Pipe Connect" }).innerText(), /Solved/);
 assert.match(await page.locator(".today-item", { hasText: "Sliding Picture" }).innerText(), /In progress/);
