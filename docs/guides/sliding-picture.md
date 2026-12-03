@@ -48,8 +48,8 @@ This is the bit that trips everyone up: placing the second-last tile pushes the 
 3. Slide 4 right, then slide 3 up. The row is done.
 
 ```
- 1  2  4  _        1  2  _  4        1  2  3  4
- .  .  3  .   ->   .  .  3  .   ->   .  .  _  .
+1 2 4 _     1 2 _ 4     1 2 3 4
+. . 3 .  →  . . 3 .  →  . . _ .
 ```
 
 Do the same for each row until only two rows are left.

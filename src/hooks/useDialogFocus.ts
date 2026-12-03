@@ -9,7 +9,7 @@ export function useDialogFocus(onClose: () => void) {
     const controls = () =>
       Array.from(
         dialog?.querySelectorAll<HTMLElement>(
-          'button:not(:disabled), input, select, [tabindex="0"]',
+          'button:not(:disabled), a[href], input, select, [tabindex="0"]',
         ) ?? [],
       );
     controls()[0]?.focus();

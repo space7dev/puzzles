@@ -1,0 +1,221 @@
+/* The full player guide dialog. */
+.guide-modal {
+  position: relative;
+  width: min(760px, 100%);
+  max-height: min(88vh, 960px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--theme-surface, #fdfdf8);
+  color: var(--theme-text, #29352e);
+  border-radius: 20px;
+  box-shadow: 0 30px 100px #14200e40;
+}
+.guide-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px 12px 28px;
+  background: var(--theme-surface, #fdfdf8);
+  border-bottom: 1px solid var(--theme-border, #e4e7dd);
+}
+.guide-badge,
+.guide-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--theme-accent, #5e783e);
+}
+.guide-back {
+  padding: 6px 10px 6px 6px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+}
+.guide-back:hover,
+.guide-close:hover {
+  background: var(--theme-hover, #eaf0df);
+}
+.guide-close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--theme-text, #29352e);
+}
+.guide-body {
+  padding: 8px 36px 36px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.guide-status {
+  padding: 40px 0;
+  text-align: center;
+  color: var(--theme-muted, #6f7c61);
+}
+.guide-body h1 {
+  margin: 18px 0 8px;
+  font-family: "Manrope", sans-serif;
+  font-size: 30px;
+  letter-spacing: -1px;
+  line-height: 1.2;
+}
+.guide-body h1 + p {
+  font-size: 15px;
+  color: var(--theme-muted, #6f7c61);
+}
+.guide-body h2 {
+  margin: 34px 0 8px;
+  padding-top: 18px;
+  border-top: 1px solid var(--theme-border, #e4e7dd);
+  font-family: "Manrope", sans-serif;
+  font-size: 20px;
+  letter-spacing: -0.4px;
+}
+.guide-body h3 {
+  margin: 22px 0 6px;
+  font-family: "Manrope", sans-serif;
+  font-size: 16px;
+  color: var(--theme-accent, #5e783e);
+}
+.guide-body p,
+.guide-body li {
+  color: var(--theme-text, #29352e);
+}
+.guide-body ul,
+.guide-body ol {
+  padding-left: 22px;
+}
+.guide-body li {
+  margin-bottom: 6px;
+}
+.guide-body code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--theme-inset, #f1f4ea);
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.9em;
+}
+.guide-body pre {
+  margin: 14px 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  border-radius: 12px;
+  background: var(--theme-inset, #f1f4ea);
+  border: 1px solid var(--theme-border, #e4e7dd);
+  line-height: 1.5;
+}
+.guide-body pre code {
+  padding: 0;
+  background: none;
+  font-size: 12.5px;
+  white-space: pre;
+}
+.guide-body pre:focus-visible {
+  outline: 3px solid #8bae59;
+}
+.guide-table {
+  margin: 14px 0;
+  overflow-x: auto;
+}
+.guide-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.guide-body th,
+.guide-body td {
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--theme-border, #e4e7dd);
+}
+.guide-body th {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--theme-muted, #6f7c61);
+}
+.guide-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 650;
+  color: var(--theme-accent, #5e783e);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.guide-body a {
+  color: var(--theme-accent, #5e783e);
+}
+
+/* "Guide" in a game's top bar, and the link from the short help. */
+.guide-button,
+.help-guide-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--theme-accent, #5e783e);
+  border: 1px solid var(--theme-border, #dce1d3);
+  background: var(--theme-surface, #fdfdf9);
+  border-radius: 8px;
+}
+.guide-button {
+  padding: 6px 11px;
+}
+.guide-button:hover,
+.help-guide-button:hover {
+  background: var(--theme-hover, #eaf0df);
+}
+.help-guide-button {
+  width: 100%;
+  justify-content: center;
+  margin-top: 12px;
+  padding: 11px;
+}
+.game-nav-start {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 760px) {
+  .guide-body {
+    padding: 4px 20px 28px;
+  }
+  .guide-bar {
+    padding: 10px 12px 10px 20px;
+  }
+  .guide-body h1 {
+    font-size: 25px;
+  }
+}
+@media (max-width: 480px) {
+  .modal-backdrop:has(.guide-modal) {
+    padding: 8px;
+  }
+  .guide-modal {
+    max-height: 94vh;
+    border-radius: 16px;
+  }
+  /* Phones: All puzzles + Guide on one line, the mode switch below. */
+  .game-nav {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+  .game-nav .play-mode {
+    width: 100%;
+  }
+}

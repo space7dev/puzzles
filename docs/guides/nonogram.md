@@ -46,9 +46,9 @@ Slide a run as far left as it can go, then as far right. Cells covered **both ti
 A 10-cell row with clue **7**: pushed left it covers cells 1 to 7; pushed right, cells 4 to 10. Cells 4 to 7 are filled either way.
 
 ```
- Left:   ■ ■ ■ ■ ■ ■ ■ . . .
- Right:  . . . ■ ■ ■ ■ ■ ■ ■
- Sure:   . . . ■ ■ ■ ■ . . .
+Left:  ■ ■ ■ ■ ■ ■ ■ . . .
+Right: . . . ■ ■ ■ ■ ■ ■ ■
+Sure:  . . . ■ ■ ■ ■ . . .
 ```
 
 It works with several runs too: do the leftmost and rightmost arrangements of the whole clue, and compare each run with itself. For a 10-cell row with clue **3 4**: leftmost puts 3 at cells 1–3 and 4 at 5–8; rightmost puts 3 at 3–5 and 4 at 7–10. So cell 3 is filled (both 3s cover it), and cells 7 and 8 are filled (both 4s cover them).

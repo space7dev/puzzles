@@ -13,7 +13,7 @@ A small collection of calm puzzle games built with React and TypeScript. Everyth
 - **Pipe Connect**: turn tiles until water flows from the spring to every pipe.
 - **Word Search**: find themed words hidden in a letter grid.
 
-**New to a puzzle?** The [player guides](docs/guides/README.md) explain the rules, the controls and how to solve each one, from first moves to the clever ones.
+**New to a puzzle?** The [player guides](docs/guides/README.md) explain the rules, the controls and how to solve each one, from first moves to the clever ones. In the app, open them with **Guide** at the top of any puzzle (or **Read the full guide** in How to play). The app renders these same files, so editing a guide here updates it in the app too.
 
 ## Run locally
 
@@ -38,6 +38,7 @@ Open the local URL printed by Vite. The home screen shows today's daily puzzles 
 | `npm run check:pipes` | Browser checks for Pipe Connect, including touch long-press (needs `npm run dev`) |
 | `npm run check:words` | Browser checks for Word Search, including touch drag (needs `npm run dev`) |
 | `npm run check:daily` | Browser checks for daily puzzles, streaks and the stats page (needs `npm run dev`) |
+| `npm run check:guides` | Browser checks for the in-app guides on every puzzle, including phone layout (needs `npm run dev`) |
 | `npm run check:all` | All browser checks in turn (dev server) |
 | `npm run check:offline` | Install and offline checks against the production build (needs `npm run build` and `npm run preview`) |
 

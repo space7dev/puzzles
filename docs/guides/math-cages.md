@@ -79,13 +79,10 @@ Every row and column adds up to the same total: 10 on 4×4, 15 on 5×5, 21 on 6�
 If **every** possible filling of a cage puts a certain number in the same row (or column), then no other cell in that row can hold that number.
 
 ```
- Row 2:  [ 3− ][ 3− ]  .   .   .     A 3− cage lying in row 2 on a 5×5
-                                      grid is {1,4} or {2,5}. That
-                                      alone decides nothing, but if a 2 is
-                                      already in row 2, the cage must be
-                                      {1,4}: no other cell in row 2 can
-                                      be a 1 or a 4.
+Row 2:  [3−][3−]  .  .  2
 ```
+
+On a 5×5 grid, a **3−** cage lying in row 2 is {1, 4} or {2, 5}. Row 2 already has a 2, so the cage must be {1, 4}. Both of those land in row 2 whichever way round they go, so no other cell in row 2 can be a 1 or a 4.
 
 ### 7. Pairs (Medium and Hard)
 

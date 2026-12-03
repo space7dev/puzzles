@@ -38,11 +38,12 @@ The number pad shows how many of each digit are still to place. **Show conflicts
 Pick a digit, say 5, and a box that doesn't have one yet. Look along the rows and columns that pass through the box: every 5 already in those lines rules out a whole line of cells in the box. If only **one** cell in the box is left for the 5, that's where it goes.
 
 ```
- 5 . . | . . . | . . .      Rows 1 and 3 already have a 5, and
- . . . | . . . | . X .      columns 7 and 9 have one lower down
- . . . | . 5 . | . . .      (not shown). In the top-right box,
-                            the 5 can only go at X.
+5 . . | . . . | . . .
+. . . | . . . | . X .
+. . . | . 5 . | . . .
 ```
+
+Rows 1 and 3 already have a 5, and columns 7 and 9 have one lower down (not shown). In the top-right box, the 5 can only go at **X**.
 
 Sweep through 1 to 9 like this, box by box. It's the fastest way to make progress, and on Easy it solves the whole puzzle. The same works for rows and columns: if a digit has only one possible cell in a row, it goes there.
 
@@ -59,11 +60,12 @@ When scanning stops giving answers, start writing notes: the digits each empty c
 If, within one box, a digit can only go in cells that are all in the same row, then that digit must be in that row **inside that box**, so you can remove it from the rest of that row outside the box. The same works for columns.
 
 ```
- . . . | . . . | . . .      7 marks where a 7 could still go.
- 7 7 . | . 7 . | 7 . .      In the left box, it can only go in
- . . . | . . . | . . .      row 2. So the 7s outside that box
-                            in row 2 can be removed.
+. . . | . . . | . . .
+7 7 . | . 7 . | 7 . .
+. . . | . . . | . . .
 ```
+
+Here **7** marks where a 7 could still go. In the left box it can only go in row 2, so the 7s further along row 2, outside that box, can be removed.
 
 ### Claiming (Hard)
 

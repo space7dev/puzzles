@@ -43,12 +43,13 @@ A flower rules out every other cell in its row, its column and its bed, plus the
 A bed of one cell is a free flower. A bed of two or three cells is almost as good: look at what all its cells have in common.
 
 ```
- . . . . . .
- . . x x . .    A two-cell bed (B B). Whichever cell gets its flower,
- x x B B x x    the four cells above and below the pair touch it, and
- . . x x . .    the bed's flower is in this row, so the rest of the
-                row is out too. Every x can be crossed out.
+. . . . . .
+. . x x . .
+x x B B x x
+. . x x . .
 ```
+
+Here **B B** is a two-cell bed. Whichever of its cells gets the flower, the four cells above and below the pair touch it; and the bed's flower is in this row, so the rest of the row is out too. Every **x** can be crossed out.
 
 ### 3. A bed in one row (or column)
 
@@ -65,10 +66,11 @@ Point at an open cell and ask: *if I planted here, would some row, column or bed
 The bed-in-one-row idea scales up. If **two beds** together fit inside the same **two rows**, those two rows' flowers belong to those two beds, so every other cell in those two rows can be crossed out. Hard gardens sometimes need three beds in three rows (or columns).
 
 ```
- Row 3:  A A . B B . .      Beds A and B only have cells in rows 3
- Row 4:  A . . B . . .      and 4. Those rows' two flowers are A's
-                            and B's: cross out the dots.
+Row 3:  A A . B B . .
+Row 4:  A . . B . . .
 ```
+
+Beds **A** and **B** only have cells in rows 3 and 4, so those rows' two flowers are A's and B's. Every other cell in rows 3 and 4 (the dots) can be crossed out.
 
 ### Tips
 

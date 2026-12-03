@@ -25,6 +25,7 @@ const playingOrSolved = (status: unknown): GameProgress =>
 export const games: readonly GameDefinition[] = [
   {
     id: "slide",
+    guide: "sliding-picture",
     name: "Sliding Picture",
     category: "Pictures",
     tagline: "Slide the tiles back into place to reveal your photo.",
@@ -41,6 +42,7 @@ export const games: readonly GameDefinition[] = [
   },
   {
     id: "sudoku",
+    guide: "sudoku",
     name: "Sudoku",
     category: "Logic",
     tagline: "Fill the grid so every row, column and box holds 1 to 9.",
@@ -56,6 +58,7 @@ export const games: readonly GameDefinition[] = [
   },
   {
     id: "cages",
+    guide: "math-cages",
     name: "Math Cages",
     category: "Logic",
     tagline: "Fill the grid so the numbers in every cage make its target.",
@@ -71,6 +74,7 @@ export const games: readonly GameDefinition[] = [
   },
   {
     id: "garden",
+    guide: "garden-plots",
     name: "Garden Plots",
     category: "Logic",
     tagline: "Plant one flower in every row, column and bed, with none touching.",
@@ -86,6 +90,7 @@ export const games: readonly GameDefinition[] = [
   },
   {
     id: "mines",
+    guide: "mine-finder",
     name: "Mine Finder",
     category: "Logic",
     tagline: "Use the numbers to find every hidden mine without setting one off.",
@@ -106,6 +111,7 @@ export const games: readonly GameDefinition[] = [
   },
   {
     id: "nonogram",
+    guide: "nonogram",
     name: "Nonogram",
     category: "Pictures",
     tagline: "Fill cells to match the number clues and uncover a hidden picture.",
@@ -121,6 +127,7 @@ export const games: readonly GameDefinition[] = [
   },
   {
     id: "pipes",
+    guide: "pipe-connect",
     name: "Pipe Connect",
     category: "Spatial",
     tagline: "Turn the tiles until water flows from the spring to every pipe.",
@@ -136,6 +143,7 @@ export const games: readonly GameDefinition[] = [
   },
   {
     id: "words",
+    guide: "word-search",
     name: "Word Search",
     category: "Words",
     tagline: "Find the themed words hidden across, down and diagonally.",

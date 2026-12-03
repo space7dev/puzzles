@@ -2,16 +2,16 @@
 
 Eight calm puzzles, each with its own guide: the rules, the controls, and how to solve it, from your first moves to the clever ones.
 
-| Puzzle | In one line | Guide |
-| --- | --- | --- |
-| Sliding Picture | Slide tiles back into place to reveal a photo | [sliding-picture.md](sliding-picture.md) |
-| Sudoku | 1 to 9 in every row, column and box | [sudoku.md](sudoku.md) |
-| Math Cages | Every cage's numbers make its target | [math-cages.md](math-cages.md) |
-| Garden Plots | One flower per row, column and bed, none touching | [garden-plots.md](garden-plots.md) |
-| Mine Finder | Use the number clues to find every mine | [mine-finder.md](mine-finder.md) |
-| Nonogram | Fill cells to match the clues and uncover a picture | [nonogram.md](nonogram.md) |
-| Pipe Connect | Turn tiles until water reaches every pipe | [pipe-connect.md](pipe-connect.md) |
-| Word Search | Find the themed words hidden in the grid | [word-search.md](word-search.md) |
+| Puzzle | In one line |
+| --- | --- |
+| [Sliding Picture](sliding-picture.md) | Slide tiles back into place to reveal a photo |
+| [Sudoku](sudoku.md) | 1 to 9 in every row, column and box |
+| [Math Cages](math-cages.md) | Every cage's numbers make its target |
+| [Garden Plots](garden-plots.md) | One flower per row, column and bed, none touching |
+| [Mine Finder](mine-finder.md) | Use the number clues to find every mine |
+| [Nonogram](nonogram.md) | Fill cells to match the clues and uncover a picture |
+| [Pipe Connect](pipe-connect.md) | Turn tiles until water reaches every pipe |
+| [Word Search](word-search.md) | Find the themed words hidden in the grid |
 
 ## Things every puzzle shares
 

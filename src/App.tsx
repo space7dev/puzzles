@@ -1,8 +1,10 @@
 import { Suspense, useEffect, useState } from "react";
-import { CalendarDays, ChevronLeft, Heart, Puzzle, Shuffle } from "lucide-react";
+import { BookOpen, CalendarDays, ChevronLeft, Heart, Puzzle, Shuffle } from "lucide-react";
 import { GameHub } from "./components/GameHub";
 import { StatsPage } from "./components/StatsPage";
 import { HelpModal } from "./components/HelpModal";
+import { GuideModal } from "./components/GuideModal";
+import { GUIDE_INDEX } from "./lib/guides";
 import { HubHelp } from "./components/HubHelp";
 import { InstallButton } from "./components/InstallButton";
 import { ThemeToggle } from "./components/ThemeToggle";
@@ -15,6 +17,8 @@ export default function App() {
   const game = route.page === "game" ? findGame(route.id) : undefined;
   const daily = route.page === "game" && route.daily;
   const [help, setHelp] = useState(false);
+  /** The open player guide, if any. */
+  const [guide, setGuide] = useState<string | null>(null);
 
   useEffect(() => {
     document.title = game
@@ -23,6 +27,7 @@ export default function App() {
         ? "Your stats — Piece by Piece"
         : "Piece by Piece — Calm puzzles";
     setHelp(false);
+    setGuide(null);
     window.scrollTo(0, 0);
   }, [game, daily, route.page]);
 
@@ -50,9 +55,14 @@ export default function App() {
         {game ? (
           <>
             <nav className="game-nav" aria-label="Puzzle navigation">
-              <a href="#/">
-                <ChevronLeft size={15} /> All puzzles
-              </a>
+              <div className="game-nav-start">
+                <a href="#/">
+                  <ChevronLeft size={15} /> All puzzles
+                </a>
+                <button type="button" className="guide-button" onClick={() => setGuide(game.guide)}>
+                  <BookOpen size={14} /> Guide
+                </button>
+              </div>
               <div className="mode-switch play-mode" aria-label="Puzzle type">
                 <a
                   href={gameHref(game.id)}
@@ -77,7 +87,7 @@ export default function App() {
             >
               <game.Component
                 key={`${game.id}:${daily}`}
-                keyboardBlocked={help}
+                keyboardBlocked={help || guide !== null}
                 daily={daily}
               />
             </Suspense>
@@ -101,10 +111,18 @@ export default function App() {
         </span>
       </footer>
       {help && (
-        <HelpModal onClose={() => setHelp(false)}>
+        <HelpModal
+          onClose={() => setHelp(false)}
+          guideLabel={game ? "Read the full guide" : "Read the puzzle guides"}
+          onGuide={() => {
+            setHelp(false);
+            setGuide(game?.guide ?? GUIDE_INDEX);
+          }}
+        >
           <Help />
         </HelpModal>
       )}
+      {guide && <GuideModal key={guide} guide={guide} onClose={() => setGuide(null)} />}
     </div>
   );
 }

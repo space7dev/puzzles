@@ -44,12 +44,11 @@ Most of every game is just these two rules, applied over and over.
 When two numbers share some of their covered neighbours, compare them. If one number's covered cells are all among the other's, the **difference** has to be in the extra cells.
 
 ```
- |  1  1  .     Two opened 1s, the left one against the edge of the
- |  A  B  C     board; A, B and C are covered. The left 1 touches A
-                and B; the right 1 touches A, B and C. The left 1's
-                mine is in A or B, and that already satisfies the
-                right 1, so C is safe.
+| 1 1 .
+| A B C
 ```
+
+Two opened 1s sit against the left edge of the board (the **|**), with covered cells **A**, **B** and **C** below them. The left 1 touches A and B; the right 1 touches A, B and C. The left 1's mine is in A or B, and that already satisfies the right 1, so **C is safe**.
 
 ### 3. Patterns worth knowing
 

@@ -28,6 +28,8 @@ export type GameDefinition = {
   icon: LucideIcon;
   /** IndexedDB keys to read for progress, newest first. */
   saveKeys: readonly string[];
+  /** The player guide in docs/guides (file name without .md). */
+  guide: string;
   progress: (saved: unknown) => GameProgress;
   Component: LazyExoticComponent<ComponentType<GameProps>>;
   Help: ComponentType;

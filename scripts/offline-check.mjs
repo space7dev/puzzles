@@ -97,6 +97,12 @@ await page.reload();
 await page.locator(".pipes-cell").first().waitFor();
 assert.equal(await page.locator(".stat", { hasText: "TURNS" }).locator("strong").innerText(), turns);
 
+// Player guides open offline too.
+await page.goto(`${BASE}/#/garden`);
+await page.getByRole("button", { name: "Guide", exact: true }).click();
+await page.waitForFunction(() => document.querySelector('[role="dialog"] h1')?.textContent === "Garden Plots");
+await page.keyboard.press("Escape");
+
 // Opening the app later, still offline, in a new tab.
 const later = await context.newPage();
 watch(later);
@@ -114,6 +120,6 @@ await context.setOffline(false);
 
 assert.deepEqual(errors, []);
 console.log(
-  `PASS: all ${precache.length} app files cached, manifest valid, installable, every game + daily + stats offline, sample pictures offline, saves offline, new tab offline${fontsCached ? ", web fonts offline" : " (web fonts not reachable; system fonts used)"}; no browser errors.`,
+  `PASS: all ${precache.length} app files cached, manifest valid, installable, every game + daily + stats + guides offline, sample pictures offline, saves offline, new tab offline${fontsCached ? ", web fonts offline" : " (web fonts not reachable; system fonts used)"}; no browser errors.`,
 );
 await browser.close();
