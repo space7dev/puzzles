@@ -141,7 +141,7 @@ for (let i = 0; i < 16; i++) {
 s = await state();
 assert.equal(s.status, "solved");
 await page.getByText(/Solved in/).waitFor();
-assert.ok((await page.locator(".firework-spark").count()) > 0);
+assert.ok((await page.locator(".effect-particle").count()) > 0);
 await page.waitForTimeout(900);
 await page.screenshot({ path: "output/checks/cages-solved.png", fullPage: true });
 

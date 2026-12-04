@@ -84,7 +84,7 @@ s = await state();
 assert.equal(s.status, "won");
 assert.deepEqual(s.flagged, s.mines);
 await page.getByText("Field cleared!").waitFor();
-assert.ok((await page.locator(".firework-spark").count()) > 0);
+assert.ok((await page.locator(".effect-particle").count()) > 0);
 await page.waitForTimeout(900);
 await page.screenshot({ path: "output/checks/mines-won.png", fullPage: true });
 

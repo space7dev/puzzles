@@ -132,7 +132,7 @@ for (const i of empties) {
 s = await state();
 assert.equal(s.status, "solved");
 await page.getByText("Solved!", { exact: true }).waitFor();
-assert.ok((await page.locator(".firework-spark").count()) > 0);
+assert.ok((await page.locator(".effect-particle").count()) > 0);
 const elapsed = s.elapsed;
 await page.waitForTimeout(1200);
 assert.equal((await state()).elapsed, elapsed, "timer stops when solved");

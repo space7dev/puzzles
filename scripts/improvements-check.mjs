@@ -117,11 +117,14 @@ await page.getByRole("button", { name: "Sound off", exact: true }).click();
 await solvePuzzle(page);
 await page.waitForTimeout(250);
 assert.ok(await page.evaluate(() => window.audioNotes >= 4));
+const firstEffect = await page.locator(".celebration-effect").getAttribute("data-effect");
 await page.getByRole("button", { name: "Play again", exact: true }).click();
 assert.equal((await state()).status, "playing");
 assert.equal((await state()).moves, 0);
-assert.equal(await page.locator(".fireworks").count(), 0);
+assert.equal(await page.locator(".celebration-effect").count(), 0);
 await solvePuzzle(page);
+// Each solve plays a different effect from the one before.
+assert.notEqual(await page.locator(".celebration-effect").getAttribute("data-effect"), firstEffect);
 await page.getByRole("button", { name: "Next picture", exact: true }).click();
 assert.notEqual((await state()).imageId, saved.imageId);
 assert.equal((await state()).status, "ready");

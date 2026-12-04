@@ -7,6 +7,8 @@ import fs from "node:fs";
 fs.mkdirSync("output/checks", { recursive: true });
 const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1050 } });
+// This check measures the fireworks exactly, so always play that effect (development builds only).
+await page.addInitScript(() => localStorage.setItem("celebration:force", "fireworks"));
 const errors = [];
 page.on("pageerror", (error) => errors.push(error.message));
 page.on("console", (message) => {
@@ -50,7 +52,7 @@ assert.equal(await page.locator(".firework-spark").count(), 196);
 assert.equal(await page.locator(".solved-reveal").count(), 1);
 assert.equal(
   await page
-    .locator(".fireworks")
+    .locator(".celebration-effect")
     .evaluate((el) => getComputedStyle(el).pointerEvents),
   "none",
 );
@@ -59,7 +61,7 @@ await page.screenshot({ path: "output/checks/solved.png", fullPage: true });
 await page.emulateMedia({ reducedMotion: "reduce" });
 assert.equal(
   await page
-    .locator(".fireworks")
+    .locator(".celebration-effect")
     .evaluate((el) => getComputedStyle(el).display),
   "none",
 );
@@ -73,7 +75,7 @@ await page.emulateMedia({ reducedMotion: "no-preference" });
 const elapsed = (await state()).elapsed;
 await page.waitForTimeout(1100);
 assert.equal((await state()).elapsed, elapsed);
-await page.locator(".fireworks").waitFor({ state: "detached", timeout: 6000 });
+await page.locator(".celebration-effect").waitFor({ state: "detached", timeout: 6000 });
 assert.equal(await page.locator(".whole-picture.visible").count(), 1);
 for (const size of [4, 5, 6]) {
   await page

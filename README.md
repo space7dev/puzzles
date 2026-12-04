@@ -52,7 +52,7 @@ The browser checks use `http://localhost:5173` by default; set `APP_URL` to poin
 
 Choose a sample or upload multiple pictures, choose a 3×3 through 6×6 grid, and click **Shuffle & play**. Click a tile next to the empty space, swipe it toward the gap, or use the arrow keys (only while a puzzle is in play; otherwise they scroll the page as usual). Complete the picture to reveal the missing piece. Tile numbers, picture preview, undo, and fullscreen (F / Escape) are available.
 
-All shuffles are solvable. Easy, Medium, or Hard applies to the next shuffle. Optional synthesized sound effects start muted. After solving, enjoy the animated reveal and fireworks, then choose Play again or Next picture.
+All shuffles are solvable. Easy, Medium, or Hard applies to the next shuffle. Optional synthesized sound effects start muted. After solving, enjoy the animated reveal and a celebration effect, then choose Play again or Next picture.
 
 Uploads are center-cropped initially, with a crop editor for position and zoom. **Remove picture** (tap twice) deletes one of your own uploads; the sample pictures stay. Removed pictures stay removed even if another tab still had them open. Originals are resized to at most 1800 pixels for local storage; puzzle crops are at most 1200 pixels. Applying a crop resets the current puzzle. Changing the picture or grid resets the current game. Restart creates a fresh shuffle; undo counts as a move.
 
@@ -127,6 +127,10 @@ Every board has exactly one answer. The generator starts from random dominoes an
 Drag from a word's first letter to its last, or tap the first letter and then the last (either way round). Keyboard: arrows move, Enter marks each end, Escape cancels. A hint highlights the first letter of a word. Choose one of eight themes or "Surprise me".
 
 Easy is 8×8 with 6 words running across or down; Medium is 11×11 with 9 words, adding diagonals; Hard is 14×14 with 12 words in any direction, including backwards. Words come from hand-written theme lists, so no dictionary is needed. The generator never picks two words where one contains the other (like RAIN and RAINBOW), checks that every word appears exactly once, and refills the filler letters if they accidentally spell a rude word in any direction. Filler letters are drawn mostly from the hidden words themselves so they blend in.
+
+## Celebrations
+
+Every solved puzzle ends with a celebration over the board: fireworks, confetti, drifting petals, rising bubbles, twinkling and shooting stars, or ripples spreading like water. The effect is picked at random, and never the same one twice in a row (the last one is remembered on the device). The effects are plain CSS animations of a few dozen small elements (`src/lib/celebrations.ts`, `src/styles/celebration.css`), they never block taps, and they're switched off when the device asks for reduced motion. For testing in development, `localStorage["celebration:force"]` can fix the effect (the Sliding Picture check uses it to measure the fireworks exactly).
 
 ## Daily puzzles and stats
 

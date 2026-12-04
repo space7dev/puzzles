@@ -118,7 +118,7 @@ for (let i = 0; i < s.pairs.length; i++) if (!sameLine((await state()).paths[i],
 s = await state();
 assert.equal(s.status, "solved");
 await page.getByText("All linked!").waitFor();
-assert.ok((await page.locator(".firework-spark").count()) > 0);
+assert.ok((await page.locator(".effect-particle").count()) > 0);
 await page.waitForTimeout(900);
 await page.screenshot({ path: "output/checks/dots-solved.png", fullPage: true });
 

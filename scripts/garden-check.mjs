@@ -132,7 +132,7 @@ for (const c of s.solution) {
 s = await state();
 assert.equal(s.status, "solved");
 await page.getByText("In full bloom!").waitFor();
-assert.ok((await page.locator(".firework-spark").count()) > 0);
+assert.ok((await page.locator(".effect-particle").count()) > 0);
 await page.waitForTimeout(900);
 await page.screenshot({ path: "output/checks/garden-solved.png", fullPage: true });
 
