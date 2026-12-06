@@ -28,6 +28,31 @@ function parsePiece(value: unknown, index: number, n: number, wide: boolean): Ji
   return undefined;
 }
 
+/**
+ * Group ids, if they make sense: pieces sharing an id are loose and sit in
+ * their exact places relative to each other. Otherwise every piece goes
+ * back to being on its own, which never loses a piece.
+ */
+function validGroups(value: unknown, pieces: JigsawPiece[], n: number): number[] {
+  const alone = pieces.map((_, i) => i);
+  if (!Array.isArray(value) || value.length !== n * n || !value.every((g) => Number.isInteger(g) && g >= 0 && g < n * n))
+    return alone;
+  const first = new Map<number, number>();
+  for (let i = 0; i < n * n; i++) {
+    if (pieces[i].placed) continue;
+    const anchor = first.get(value[i]);
+    if (anchor === undefined) {
+      first.set(value[i], i);
+      continue;
+    }
+    const fits =
+      Math.abs(pieces[i].x - pieces[anchor].x - ((i % n) - (anchor % n))) < 1e-6 &&
+      Math.abs(pieces[i].y - pieces[anchor].y - (Math.floor(i / n) - Math.floor(anchor / n))) < 1e-6;
+    if (!fits) return alone;
+  }
+  return value.map((g, i) => (pieces[i].placed ? i : g));
+}
+
 /** Checks every field, so a damaged save can't break the board. */
 export function parseJigsawGame(value: unknown): JigsawGameState | undefined {
   const game = value as JigsawGameState | undefined;
@@ -50,6 +75,7 @@ export function parseJigsawGame(value: unknown): JigsawGameState | undefined {
   const pieces = game.pieces.map((piece, i) => parsePiece(piece, i, n, game.wide));
   if (!pieces.every(Boolean)) return undefined;
   const valid = pieces as JigsawPiece[];
+  const groups = validGroups(game.groups, valid, n);
   // A damaged stacking order is rebuilt rather than losing the puzzle.
   const order =
     Array.isArray(game.order) &&
@@ -66,6 +92,7 @@ export function parseJigsawGame(value: unknown): JigsawGameState | undefined {
     pictureName: game.pictureName,
     wide: game.wide,
     pieces: valid,
+    groups,
     order,
     elapsed: game.elapsed,
     hints: game.hints,

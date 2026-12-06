@@ -18,6 +18,12 @@ export type JigsawGameState = {
   wide: boolean;
   /** Piece i belongs at row floor(i / size), column i % size. */
   pieces: JigsawPiece[];
+  /**
+   * Which group each piece is in: loose pieces fitted together share an id
+   * and keep their places relative to each other. A piece on its own (and
+   * every placed piece) has its own id.
+   */
+  groups: number[];
   /** Loose pieces from bottom to top of the pile. */
   order: number[];
   elapsed: number;

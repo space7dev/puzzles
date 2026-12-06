@@ -1,6 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState, type PointerEvent } from "react";
 import { CompletionCelebration } from "../../components/CompletionCelebration";
 import { colOf, cutEdges, piecePath, positionOf, rowOf, type Layout } from "./logic";
+import { groupOf } from "./state";
 import type { JigsawGameState } from "../../types/jigsaw";
 
 export type JigsawBoardProps = {
@@ -13,7 +14,11 @@ export type JigsawBoardProps = {
   onDrop: (index: number, x: number, y: number) => void;
 };
 
-type Drag = { index: number; pointerId: number; x: number; y: number; dx: number; dy: number };
+/**
+ * A drag in progress: the piece held, the pieces fitted to it (which move
+ * with it), where the held piece is now, and where it was grabbed.
+ */
+type Drag = { index: number; members: number[]; pointerId: number; x: number; y: number; dx: number; dy: number };
 
 /**
  * The board, the tray and the pieces, as one SVG measured in piece widths.
@@ -52,10 +57,19 @@ export function JigsawBoard({ game, layout, src, guide, selected, onSelect, onDr
   };
 
   const placed = pieces.flatMap((piece, i) => (piece.placed ? [i] : []));
-  const loose = order.filter((i) => !pieces[i].placed && i !== drag?.index);
+  const held = new Set(drag?.members ?? []);
+  const loose = order.filter((i) => !pieces[i].placed && !held.has(i));
+  // Pieces fitted together: drawn with softer seams between them.
+  const joined = useMemo(() => {
+    const sizes = new Map<number, number>();
+    pieces.forEach((piece, i) => !piece.placed && sizes.set(game.groups[i], (sizes.get(game.groups[i]) ?? 0) + 1));
+    return pieces.map((piece, i) => !piece.placed && (sizes.get(game.groups[i]) ?? 0) > 1);
+  }, [pieces, game.groups]);
 
   const renderPiece = (i: number) => {
-    const [x, y] = drag?.index === i ? [drag.x, drag.y] : positionOf(pieces[i], i, n);
+    const [x, y] = drag && held.has(i)
+      ? [pieces[i].x + drag.x - pieces[drag.index].x, pieces[i].y + drag.y - pieces[drag.index].y]
+      : positionOf(pieces[i], i, n);
     return (
       <g
         key={i}
@@ -63,7 +77,8 @@ export function JigsawBoard({ game, layout, src, guide, selected, onSelect, onDr
         className={[
           "jigsaw-piece",
           pieces[i].placed ? "placed" : "loose",
-          drag?.index === i ? "dragging" : "",
+          joined[i] ? "joined" : "",
+          held.has(i) ? "dragging" : "",
           selected === i ? "selected" : "",
         ]
           .filter(Boolean)
@@ -76,7 +91,7 @@ export function JigsawBoard({ game, layout, src, guide, selected, onSelect, onDr
           event.preventDefault();
           svg.current?.setPointerCapture(event.pointerId);
           onSelect(i);
-          setDrag({ index: i, pointerId: event.pointerId, x, y, dx: at[0] - x, dy: at[1] - y });
+          setDrag({ index: i, members: groupOf(game, i), pointerId: event.pointerId, x, y, dx: at[0] - x, dy: at[1] - y });
         }}
       >
         <g clipPath={`url(#${id}-clip-${i})`}>
@@ -99,10 +114,14 @@ export function JigsawBoard({ game, layout, src, guide, selected, onSelect, onDr
           if (!drag || drag.pointerId !== event.pointerId) return;
           const at = toUnits(event);
           if (!at) return;
-          // Keep the piece within the play area.
-          const x = Math.min(view.x + view.w - 1, Math.max(view.x, at[0] - drag.dx));
-          const y = Math.min(view.y + view.h - 1, Math.max(view.y, at[1] - drag.dy));
-          setDrag({ ...drag, x, y });
+          // Keep the whole group within the play area.
+          const moveX = at[0] - drag.dx - pieces[drag.index].x;
+          const moveY = at[1] - drag.dy - pieces[drag.index].y;
+          const xs = drag.members.map((m) => pieces[m].x + moveX);
+          const ys = drag.members.map((m) => pieces[m].y + moveY);
+          const fitX = Math.max(view.x - Math.min(...xs), Math.min(0, view.x + view.w - 1 - Math.max(...xs)));
+          const fitY = Math.max(view.y - Math.min(...ys), Math.min(0, view.y + view.h - 1 - Math.max(...ys)));
+          setDrag({ ...drag, x: pieces[drag.index].x + moveX + fitX, y: pieces[drag.index].y + moveY + fitY });
         }}
         onPointerUp={(event) => finish(event.pointerId, true)}
         onPointerCancel={(event) => finish(event.pointerId, true)}
@@ -128,7 +147,7 @@ export function JigsawBoard({ game, layout, src, guide, selected, onSelect, onDr
         {guide && !solved && <use className="jigsaw-guide" href={`#${id}-picture`} />}
         {placed.map(renderPiece)}
         {loose.map(renderPiece)}
-        {drag && renderPiece(drag.index)}
+        {drag && order.filter((i) => held.has(i)).map(renderPiece)}
         {solved && <use className="jigsaw-finished" href={`#${id}-picture`} />}
       </svg>
       {solved && <CompletionCelebration />}

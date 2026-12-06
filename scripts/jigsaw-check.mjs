@@ -96,16 +96,74 @@ const down = before[1] < s.size / 2 ? 1 : -1;
 await page.keyboard.press(down > 0 ? "Shift+ArrowDown" : "Shift+ArrowUp");
 s = await state();
 const after = unitsOf(s, s.selected);
-assert.ok(Math.abs(after[1] - before[1] - down) < 1e-9 || s.pieces[s.selected].placed, "Shift+arrow moves a whole piece");
+// (A nudge may also fit it onto a neighbour, which lines it up by a fraction.)
+const fitted = (st, i) => st.pieces[i].placed || st.order.some((k) => k !== i && !st.pieces[k].placed && st.groups[k] === st.groups[i]);
+assert.ok(Math.abs(after[1] - before[1] - down) < 1e-9 || fitted(s, s.selected), "Shift+arrow moves a whole piece");
 const right = after[0] < s.size / 2 ? 1 : -1;
 await page.keyboard.press(right > 0 ? "ArrowRight" : "ArrowLeft");
 s = await state();
-assert.ok(Math.abs(unitsOf(s, s.selected)[0] - after[0] - right * 0.25) < 1e-9 || s.pieces[s.selected].placed, "an arrow moves a quarter piece");
+assert.ok(Math.abs(unitsOf(s, s.selected)[0] - after[0] - right * 0.25) < 1e-9 || fitted(s, s.selected), "an arrow moves a quarter piece");
 
-// Tidy tray gathers every loose piece into the tray.
+// Fitting pieces together: put the top piece on the board, away from its home,
+// then bring one of its neighbours alongside with the keyboard.
+s = await state();
+const t = topLoose(s);
+const th = home(t, s);
+const spot = [th[0] < 2 ? 2.2 : 0.8, th[1] < 2 ? 2.3 : 0.7];
+await dragTop(() => spot);
+s = await state();
+const ts = [s.pieces[t].x, s.pieces[t].y];
+const n = s.size;
+// A loose neighbour whose spot next to it is inside the play area.
+const wantFor = (k) => [ts[0] + (k % n) - (t % n), ts[1] + Math.floor(k / n) - Math.floor(t / n)];
+const { view } = s.layout;
+const j = [t - 1, t + 1, t - n, t + n].find((k) => {
+  if (k < 0 || k >= n * n || s.pieces[k].placed || s.groups[k] === s.groups[t]) return false;
+  if (Math.abs((k % n) - (t % n)) + Math.abs(Math.floor(k / n) - Math.floor(t / n)) !== 1) return false;
+  const [wx, wy] = wantFor(k);
+  return wx >= view.x && wx <= view.x + view.w - 1 && wy >= view.y && wy <= view.y + view.h - 1;
+});
+assert.ok(j !== undefined, "the top piece has a loose neighbour with room beside it");
+const want = wantFor(j);
+for (let k = 0; k < 4 * n * n && (await state()).selected !== j; k++) await page.keyboard.press("n");
+assert.equal((await state()).selected, j);
+const jh = home(j, s);
+for (let k = 0; k < 120; k++) {
+  s = await state();
+  if (s.groups[j] === s.groups[t]) break;
+  const [x, y] = unitsOf(s, j);
+  const dx = want[0] - x;
+  const dy = want[1] - y;
+  // Step along the longer way, unless that would pass right over the piece's own home.
+  const steps = [
+    [Math.sign(dx) * (Math.abs(dx) > 1 ? 1 : 0.25), 0, dx > 0 ? "ArrowRight" : "ArrowLeft", Math.abs(dx) > 1],
+    [0, Math.sign(dy) * (Math.abs(dy) > 1 ? 1 : 0.25), dy > 0 ? "ArrowDown" : "ArrowUp", Math.abs(dy) > 1],
+  ].filter(([sx, sy]) => sx || sy);
+  if (Math.abs(dy) > Math.abs(dx)) steps.reverse();
+  const safe = steps.find(([sx, sy]) => Math.abs(x + sx - jh[0]) > 0.35 || Math.abs(y + sy - jh[1]) > 0.35) ?? steps[0];
+  await page.keyboard.press((safe[3] ? "Shift+" : "") + safe[2]);
+}
+s = await state();
+assert.equal(s.groups[j], s.groups[t], `the neighbour fitted on: t=${t} ${JSON.stringify(s.pieces[t])} j=${j} ${JSON.stringify(s.pieces[j])} want=${want} group(j)=${s.order.filter((k) => s.groups[k] === s.groups[j])}`);
+assert.ok(Math.abs(s.pieces[j].x - s.pieces[t].x - ((j % n) - (t % n))) < 1e-9, "and lined up exactly");
+assert.equal(await page.locator(".jigsaw-piece.joined").count() >= 2, true);
+await page.screenshot({ path: "output/checks/jigsaw-joined.png" });
+// Dragging one piece carries the other, and the pair goes home together.
+const placedNow = s.pieces.filter((p) => p.placed).length;
+const grab = await screen(page, s, [s.pieces[t].x + 0.5, s.pieces[t].y + 0.5]);
+const drop = await screen(page, s, [th[0] + 0.6, th[1] + 0.4]);
+await page.mouse.move(...grab);
+await page.mouse.down();
+await page.mouse.move(...drop, { steps: 10 });
+await page.mouse.up();
+s = await state();
+assert.ok(s.pieces[t].placed && s.pieces[j].placed, "the pair went home together");
+assert.ok(s.pieces.filter((p) => p.placed).length >= placedNow + 2);
+
+// Tidy tray gathers every single loose piece into the tray (fitted groups stay put).
 await page.getByRole("button", { name: /Tidy tray/ }).click();
 s = await state();
-assert.ok(s.pieces.every((p) => p.placed || inTray(s, p)));
+assert.ok(s.pieces.every((p, i) => p.placed || inTray(s, p) || fitted(s, i)));
 await page.screenshot({ path: "output/checks/jigsaw.png", fullPage: true });
 
 // A hint places one piece.
@@ -113,7 +171,7 @@ const placedBefore = s.pieces.filter((p) => p.placed).length;
 await page.getByRole("button", { name: "Hint" }).click();
 s = await state();
 assert.equal(s.hints, 1);
-assert.equal(s.pieces.filter((p) => p.placed).length, placedBefore + 1);
+assert.ok(s.pieces.filter((p) => p.placed).length > placedBefore);
 
 // The picture guide can be turned off.
 await page.getByRole("switch", { name: "Picture guide" }).click();
@@ -181,6 +239,6 @@ await touch.close();
 
 assert.deepEqual(errors, []);
 console.log(
-  "PASS: drag and snap, leave on board, keyboard pick and nudge, tidy tray, hint, picture guide, reload, full solve, hard jigsaw of another picture, home card, phone layout and touch drag; no browser errors.",
+  "PASS: drag and snap, leave on board, keyboard pick and nudge, fitting neighbours together and moving them as one, tidy tray, hint, picture guide, reload, full solve, hard jigsaw of another picture, home card, phone layout and touch drag; no browser errors.",
 );
 await browser.close();

@@ -121,7 +121,6 @@ export function layoutFor(n: number, wide: boolean): Layout {
 }
 
 const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
-const inside = ([x, y]: Point, rect: Rect) => x >= rect.x && x <= rect.x + rect.w && y >= rect.y && y <= rect.y + rect.h;
 
 /** Where a piece is drawn: the top-left corner of its square, in board units. */
 export function positionOf(piece: JigsawPiece, index: number, n: number): Point {
@@ -132,35 +131,6 @@ export function positionOf(piece: JigsawPiece, index: number, n: number): Point 
 export function keepInView(x: number, y: number, layout: Layout): Point {
   const { view } = layout;
   return [clamp(x, view.x, view.x + view.w - 1), clamp(y, view.y, view.y + view.h - 1)];
-}
-
-/**
- * Where a piece lands when let go with its top-left corner at (x, y): home,
- * if it's close enough to snap in, or else right where it was let go.
- */
-export function landing(index: number, x: number, y: number, n: number, layout: Layout): JigsawPiece {
-  const home: Point = [colOf(index, n), rowOf(index, n)];
-  if (Math.abs(x - home[0]) <= SNAP && Math.abs(y - home[1]) <= SNAP) return { placed: true, x: home[0], y: home[1] };
-  const [kx, ky] = keepInView(x, y, layout);
-  return { placed: false, x: kx, y: ky };
-}
-
-/**
- * Moves a loose piece from one layout to the other (the screen got wider or
- * narrower): pieces in the old tray go to the same spot in the new tray;
- * pieces on the board stay; anything else is kept in view.
- */
-export function moveToLayout(piece: JigsawPiece, from: Layout, to: Layout): JigsawPiece {
-  if (piece.placed) return piece;
-  const centre: Point = [piece.x + 0.5, piece.y + 0.5];
-  if (inside(centre, from.tray)) {
-    const fx = (centre[0] - from.tray.x) / from.tray.w;
-    const fy = (centre[1] - from.tray.y) / from.tray.h;
-    const [x, y] = keepInView(to.tray.x + fx * to.tray.w - 0.5, to.tray.y + fy * to.tray.h - 0.5, to);
-    return { placed: false, x, y };
-  }
-  const [x, y] = keepInView(piece.x, piece.y, to);
-  return { placed: false, x, y };
 }
 
 /** Loose pieces laid out in the tray in rows: edge pieces first, then the rest. */

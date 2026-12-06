@@ -60,6 +60,11 @@
   stroke: rgba(20, 28, 18, 0.55);
   stroke-width: 1.2px;
 }
+/* Pieces fitted together: soft seams inside the group. */
+.jigsaw-piece.loose.joined .jigsaw-outline {
+  stroke: rgba(255, 255, 255, 0.45);
+  stroke-width: 1px;
+}
 .jigsaw-piece.placed {
   pointer-events: none;
 }
@@ -108,4 +113,40 @@
 .jigsaw-frame .celebration {
   bottom: 50%;
   transform: translate(-50%, 50%);
+}
+
+/* Desktop: the settings sit in a row under the game, so the board and the
+   tray get the full width. (Phones already stack everything.) */
+@media (min-width: 1001px) {
+  .jigsaw-workspace {
+    grid-template-columns: 1fr;
+  }
+  .jigsaw-workspace .play-panel {
+    order: 1;
+  }
+  .jigsaw-workspace .jigsaw-controls {
+    order: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0 30px;
+    align-items: start;
+  }
+  .jigsaw-controls > section + section {
+    border-left: 1px solid var(--theme-border, #e9ecdf);
+    padding-left: 30px;
+  }
+  .jigsaw-controls .settings {
+    border-top: 0;
+    margin-top: 0;
+    padding-top: 0;
+  }
+  .jigsaw-controls .number-setting {
+    margin: 18px 0 0;
+  }
+  .jigsaw-workspace .image-options {
+    margin-bottom: 0;
+  }
+  .jigsaw-controls .save-note {
+    margin-top: 12px;
+  }
 }

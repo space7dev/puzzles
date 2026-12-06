@@ -126,14 +126,15 @@ function JigsawPlay({
 
   return (
     <div className="workspace jigsaw-workspace">
-      <aside className="control-panel">
-        <section>
+      <aside className="control-panel jigsaw-controls">
+        <section className="jigsaw-picture">
           <div className="section-heading">
             <h2>Your jigsaw</h2>
             <span>01</span>
           </div>
           <p className="panel-intro">
-            Drag each piece to its place in the picture. Pieces snap in when they're close.
+            Drag each piece to its place in the picture. Pieces snap in when they're close, and fit
+            together when you drop them next to a neighbour.
           </p>
           {daily && (
             <DailyPanel game="jigsaw" date={today} details={`Medium · ${pieces(DAILY_LEVEL)} pieces`} solved={solved} />
@@ -162,6 +163,8 @@ function JigsawPlay({
               </div>
             </>
           )}
+        </section>
+        <section className="jigsaw-options">
           <PlayPreferences
             fixed={daily}
             label="Pieces"
@@ -172,8 +175,18 @@ function JigsawPlay({
             sound={settings.sound}
             onSound={(sound) => update({ sound })}
           />
+          {!daily && (
+            <button className="primary-button" onClick={startNew}>
+              <Puzzle size={18} />
+              New jigsaw
+              <ArrowRight size={18} />
+            </button>
+          )}
+          <p className="save-note" role="status">
+            {saveFailed ? "Saving unavailable. Keep this tab open to keep your progress." : "Progress saved on this device."}
+          </p>
         </section>
-        <section className="settings">
+        <section className="settings jigsaw-helpers">
           <div className="section-heading">
             <h2>Helpers</h2>
             <span>02</span>
@@ -194,16 +207,6 @@ function JigsawPlay({
             </button>
           </div>
         </section>
-        {!daily && (
-          <button className="primary-button" onClick={startNew}>
-            <Puzzle size={18} />
-            New jigsaw
-            <ArrowRight size={18} />
-          </button>
-        )}
-        <p className="save-note" role="status">
-          {saveFailed ? "Saving unavailable. Keep this tab open to keep your progress." : "Progress saved on this device."}
-        </p>
       </aside>
 
       <section className="play-panel">
