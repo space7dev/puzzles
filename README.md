@@ -24,7 +24,7 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite. The home screen shows today's daily puzzles and lists the games; each game has its own address (`/#/slide`, `/#/jigsaw`, `/#/sudoku`, `/#/cages`, `/#/garden`, `/#/mines`, `/#/nonogram`, `/#/pipes`, `/#/dots`, `/#/words`), its daily puzzle adds `/daily` (`/#/sudoku/daily`), and your stats are at `/#/stats`.
+Open the local URL printed by Vite. Every page fits the window with no scrolling, on desktops, tablets and phones. The home screen shows today's progress and a card for each game, with a **Today** button for its daily puzzle; each game has its own address (`/#/slide`, `/#/jigsaw`, `/#/sudoku`, `/#/cages`, `/#/garden`, `/#/mines`, `/#/nonogram`, `/#/pipes`, `/#/dots`, `/#/words`), its daily puzzle adds `/daily` (`/#/sudoku/daily`), and your stats are at `/#/stats`.
 
 | Command | What it does |
 | --- | --- |
@@ -43,6 +43,7 @@ Open the local URL printed by Vite. The home screen shows today's daily puzzles 
 | `npm run check:words` | Browser checks for Word Search, including touch drag (needs `npm run dev`) |
 | `npm run check:daily` | Browser checks for daily puzzles, streaks and the stats page (needs `npm run dev`) |
 | `npm run check:guides` | Browser checks for the in-app guides on every puzzle, including phone layout (needs `npm run dev`) |
+| `npm run check:layout` | Checks that every page fits the window with no scrolling at nine screen sizes, and the phone settings sheet (needs `npm run dev`) |
 | `npm run check:all` | All browser checks in turn (dev server) |
 | `npm run check:offline` | Install and offline checks against the production build (needs `npm run build` and `npm run preview`) |
 
@@ -134,7 +135,7 @@ Every solved puzzle ends with a celebration over the board: fireworks, confetti,
 
 ## Daily puzzles and stats
 
-Every game has a **daily puzzle**: switch between **Free play** and **Today's puzzle** at the top of any game, or start from the **Today** section on the home screen. The puzzle comes from a seed made from the game and the date, so everyone gets the same one on the same (local) date, with no server, and a new one arrives at midnight. Daily puzzles use fixed settings: Sudoku medium, Math Cages 5×5, Garden Plots 7×7, Mine Finder medium (the middle cell starts open), Nonogram 10×10, Pipe Connect 7×7, Link the Dots 7×7, Word Search medium with a theme chosen by the date, Sliding Picture 4×4 with one of the sample photos, and Jigsaw with 36 pieces of a sample photo. The daily puzzle is saved separately from free play, so you can switch back and forth without losing either one.
+Every game has a **daily puzzle**: switch between **Free play** and **Today's puzzle** at the top of any game, or press **Today** on the game's card on the home screen. The puzzle comes from a seed made from the game and the date, so everyone gets the same one on the same (local) date, with no server, and a new one arrives at midnight. Daily puzzles use fixed settings: Sudoku medium, Math Cages 5×5, Garden Plots 7×7, Mine Finder medium (the middle cell starts open), Nonogram 10×10, Pipe Connect 7×7, Link the Dots 7×7, Word Search medium with a theme chosen by the date, Sliding Picture 4×4 with one of the sample photos, and Jigsaw with 36 pieces of a sample photo. The daily puzzle is saved separately from free play, so you can switch back and forth without losing either one.
 
 **Your stats** (`/#/stats`) counts every puzzle you finish: totals, solves, and best and average times per game and difficulty or size. It also shows your **streak** (days in a row with at least one daily puzzle solved; today not being done yet doesn't break it) and a five-week calendar of daily puzzles. Best times only count puzzles finished without hints or undone mistakes. A solve is never counted twice, even after a reload or with two tabs open. Stats can be reset from the stats page (it asks for a second tap).
 

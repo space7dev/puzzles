@@ -94,59 +94,55 @@
     animation: none;
   }
 }
+/* The board fills the play area; the tools and the stats share one row under it. */
+.jigsaw-stage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 16px;
+}
+.jigsaw-stage > .board-fit {
+  grid-column: 1 / span 2;
+  height: 100%;
+}
 .jigsaw-tools {
   display: flex;
   gap: 8px;
-  margin-top: 14px;
+  margin-top: 10px;
 }
-.jigsaw-tools .tool-button {
-  flex: 1;
-}
-/* Stats sit in a row under the board, leaving the full width for pieces. */
 .jigsaw-workspace .jigsaw-stats {
   flex-direction: row;
-  width: 100%;
-  justify-content: center;
-  gap: 44px;
-  padding: 18px 0 0;
+  justify-content: flex-end;
+  width: auto;
+  gap: 30px;
+  padding: 10px 6px 0;
+}
+.jigsaw-workspace .jigsaw-stats .stat {
+  flex-direction: row;
+  gap: 8px;
+}
+.jigsaw-workspace .jigsaw-stats .stat strong {
+  font-size: 20px;
 }
 .jigsaw-frame .celebration {
   bottom: 50%;
   transform: translate(-50%, 50%);
 }
-
-/* Desktop: the settings sit in a row under the game, so the board and the
-   tray get the full width. (Phones already stack everything.) */
-@media (min-width: 1001px) {
-  .jigsaw-workspace {
-    grid-template-columns: 1fr;
+@media (max-width: 760px) {
+  .jigsaw-workspace .jigsaw-stats {
+    gap: 16px;
+    padding-left: 0;
   }
-  .jigsaw-workspace .play-panel {
-    order: 1;
+  .jigsaw-workspace .jigsaw-stats .stat {
+    padding-left: 0;
   }
-  .jigsaw-workspace .jigsaw-controls {
-    order: 2;
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);
-    gap: 0 30px;
-    align-items: start;
+  .jigsaw-workspace .jigsaw-stats .stat > svg {
+    display: none;
   }
-  .jigsaw-controls > section + section {
-    border-left: 1px solid var(--theme-border, #e9ecdf);
-    padding-left: 30px;
-  }
-  .jigsaw-controls .settings {
-    border-top: 0;
-    margin-top: 0;
-    padding-top: 0;
-  }
-  .jigsaw-controls .number-setting {
-    margin: 18px 0 0;
-  }
-  .jigsaw-workspace .image-options {
-    margin-bottom: 0;
-  }
-  .jigsaw-controls .save-note {
-    margin-top: 12px;
+  .jigsaw-workspace .jigsaw-stats .stat strong {
+    font-size: 16px;
   }
 }

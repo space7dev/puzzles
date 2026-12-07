@@ -67,67 +67,69 @@ export function PipesBoard({ game, reached, selected, onSelect, onTurn, onLock }
   }, [selected]);
 
   return (
-    <div className={`board-frame ${solved ? "complete" : ""}`}>
-      <div
-        ref={board}
-        className={`pipes-board ${solved ? "solved" : ""}`}
-        role="group"
-        aria-label={`${size} by ${size} pipe network`}
-        style={{
-          gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))`,
-          gridTemplateRows: `repeat(${size}, minmax(0, 1fr))`,
-        }}
-        onContextMenu={(event) => event.preventDefault()}
-      >
-        {pipes.map((mask, cell) => {
-          const wet = reached.has(cell);
-          const open = DIRECTION_NAMES.filter(([bit]) => rotateMask(mask, rotations[cell]) & bit)
-            .map(([, name]) => name)
-            .join(", ");
-          return (
-            <button
-              key={cell}
-              ref={(element) => {
-                cells.current[cell] = element;
-              }}
-              type="button"
-              className={[
-                "pipes-cell",
-                wet ? "wet" : "",
-                locked[cell] ? "locked" : "",
-                cell === source ? "source" : "",
-                cell === selected && !solved ? "selected" : "",
-              ]
-                .filter(Boolean)
-                .join(" ")}
-              tabIndex={cell === (selected ?? 0) ? 0 : -1}
-              aria-label={`Row ${Math.floor(cell / size) + 1}, column ${(cell % size) + 1}: ${
-                cell === source ? "source, " : ""
-              }opens ${open}${wet ? ", has water" : ""}${locked[cell] ? ", locked" : ""}`}
-              onPointerDown={(event) => longPress.onPointerDown(event, cell)}
-              onPointerMove={longPress.onPointerMove}
-              onPointerUp={longPress.cancel}
-              onPointerCancel={longPress.cancel}
-              onPointerLeave={longPress.cancel}
-              onClick={() => {
-                if (longPress.consumeClick()) return;
-                onSelect(cell);
-                onTurn(cell);
-              }}
-              onContextMenu={(event) => {
-                event.preventDefault();
-                onSelect(cell);
-                onLock(cell);
-              }}
-            >
-              <span className="pipe-spin" style={{ transform: `rotate(${visual.current[cell] * 90}deg)` }}>
-                <PipeShape mask={mask} source={cell === source} />
-              </span>
-              {locked[cell] && !solved && <Lock className="pipe-lock" aria-hidden="true" />}
-            </button>
-          );
-        })}
-        {solved && <CompletionCelebration />}
+    <div className="board-fit">
+      <div className={`board-frame ${solved ? "complete" : ""}`}>
+        <div
+          ref={board}
+          className={`pipes-board ${solved ? "solved" : ""}`}
+          role="group"
+          aria-label={`${size} by ${size} pipe network`}
+          style={{
+            gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))`,
+            gridTemplateRows: `repeat(${size}, minmax(0, 1fr))`,
+          }}
+          onContextMenu={(event) => event.preventDefault()}
+        >
+          {pipes.map((mask, cell) => {
+            const wet = reached.has(cell);
+            const open = DIRECTION_NAMES.filter(([bit]) => rotateMask(mask, rotations[cell]) & bit)
+              .map(([, name]) => name)
+              .join(", ");
+            return (
+              <button
+                key={cell}
+                ref={(element) => {
+                  cells.current[cell] = element;
+                }}
+                type="button"
+                className={[
+                  "pipes-cell",
+                  wet ? "wet" : "",
+                  locked[cell] ? "locked" : "",
+                  cell === source ? "source" : "",
+                  cell === selected && !solved ? "selected" : "",
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
+                tabIndex={cell === (selected ?? 0) ? 0 : -1}
+                aria-label={`Row ${Math.floor(cell / size) + 1}, column ${(cell % size) + 1}: ${
+                  cell === source ? "source, " : ""
+                }opens ${open}${wet ? ", has water" : ""}${locked[cell] ? ", locked" : ""}`}
+                onPointerDown={(event) => longPress.onPointerDown(event, cell)}
+                onPointerMove={longPress.onPointerMove}
+                onPointerUp={longPress.cancel}
+                onPointerCancel={longPress.cancel}
+                onPointerLeave={longPress.cancel}
+                onClick={() => {
+                  if (longPress.consumeClick()) return;
+                  onSelect(cell);
+                  onTurn(cell);
+                }}
+                onContextMenu={(event) => {
+                  event.preventDefault();
+                  onSelect(cell);
+                  onLock(cell);
+                }}
+              >
+                <span className="pipe-spin" style={{ transform: `rotate(${visual.current[cell] * 90}deg)` }}>
+                  <PipeShape mask={mask} source={cell === source} />
+                </span>
+                {locked[cell] && !solved && <Lock className="pipe-lock" aria-hidden="true" />}
+              </button>
+            );
+          })}
+          {solved && <CompletionCelebration />}
+        </div>
       </div>
     </div>
   );

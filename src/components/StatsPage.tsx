@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, CalendarDays, Check, RotateCcw, Sprout, Trophy } from "lucide-react";
 import { gameHref, games } from "../games/registry";
+import type { GameId } from "../types/game";
+import { Dropdown } from "./Dropdown";
 import { loadStats, resetStats } from "../lib/statsStore";
 import { dailyStreak, emptyStats, totals, variantsOf, type Stats } from "../lib/stats";
 import { addDays, dayIndex, todayKey, type DateKey } from "../lib/daily";
@@ -31,6 +33,8 @@ export function StatsPage() {
   const [unavailable, setUnavailable] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [focusDay, setFocusDay] = useState<DateKey>();
+  /** The puzzle whose table is shown. */
+  const [picked, setPicked] = useState<GameId>(games[0].id);
 
   useEffect(() => {
     let mounted = true;
@@ -91,133 +95,150 @@ export function StatsPage() {
         </p>
       )}
 
-      <section className="stat-tiles" aria-label="Totals">
-        <div className="stat-tile">
-          <Trophy size={18} />
-          <strong>{solved}</strong>
-          <span>Puzzles solved</span>
-        </div>
-        <div className="stat-tile">
-          <Sprout size={18} />
-          <strong>{streak.current}</strong>
-          <span>Day streak · best {streak.best}</span>
-        </div>
-        <div className="stat-tile">
-          <CalendarDays size={18} />
-          <strong>{dailies}</strong>
-          <span>Daily puzzles done</span>
-        </div>
-        <div className="stat-tile">
-          <Check size={18} />
-          <strong>{daysPlayed}</strong>
-          <span>Days played</span>
-        </div>
-      </section>
+      <div className="stats-body">
+        <div className="stats-overview">
+          <section className="stat-tiles" aria-label="Totals">
+            <div className="stat-tile">
+              <Trophy size={18} />
+              <strong>{solved}</strong>
+              <span>Puzzles solved</span>
+            </div>
+            <div className="stat-tile">
+              <Sprout size={18} />
+              <strong>{streak.current}</strong>
+              <span>Day streak · best {streak.best}</span>
+            </div>
+            <div className="stat-tile">
+              <CalendarDays size={18} />
+              <strong>{dailies}</strong>
+              <span>Daily puzzles done</span>
+            </div>
+            <div className="stat-tile">
+              <Check size={18} />
+              <strong>{daysPlayed}</strong>
+              <span>Days played</span>
+            </div>
+          </section>
 
-      <section className="stats-calendar">
-        <div className="section-heading">
-          <h2>Daily puzzles, last {WEEKS} weeks</h2>
-          <span>
-            {recentDone} {recentDone === 1 ? "day" : "days"}
-          </span>
-        </div>
-        <div className="calendar-weekdays" aria-hidden="true">
-          {["M", "T", "W", "T", "F", "S", "S"].map((day, i) => (
-            <span key={i}>{day}</span>
-          ))}
-        </div>
-        <div
-          className="calendar-grid"
-          role="img"
-          aria-label={`Daily puzzles solved on ${recentDone} of the last ${WEEKS * 7} days`}
-          onMouseLeave={() => setFocusDay(undefined)}
-        >
-          {days.map((day) => (
-            <span
-              key={day}
-              className={`calendar-day l${level(count(day))} ${day === today ? "is-today" : ""} ${day > today ? "is-future" : ""}`}
-              title={`${shortDate(day)}: ${count(day)} of ${games.length}`}
-              onMouseEnter={() => day <= today && setFocusDay(day)}
-            />
-          ))}
-        </div>
-        <div className="calendar-foot">
-          <span aria-live="polite">
-            {shortDate(shownDay)}
-            {shownDay === today ? " (today)" : ""}: {count(shownDay)} of {games.length} daily puzzles
-          </span>
-          <span className="calendar-legend" aria-hidden="true">
-            Fewer
-            {[0, 1, 2, 3, 4].map((l) => (
-              <span key={l} className={`calendar-day l${l}`} />
-            ))}
-            More
-          </span>
-        </div>
-      </section>
+          <section className="stats-calendar">
+            <div className="section-heading">
+              <h2>Daily puzzles, last {WEEKS} weeks</h2>
+              <span>
+                {recentDone} {recentDone === 1 ? "day" : "days"}
+              </span>
+            </div>
+            <div className="calendar-weekdays" aria-hidden="true">
+              {["M", "T", "W", "T", "F", "S", "S"].map((day, i) => (
+                <span key={i}>{day}</span>
+              ))}
+            </div>
+            <div
+              className="calendar-grid"
+              role="img"
+              aria-label={`Daily puzzles solved on ${recentDone} of the last ${WEEKS * 7} days`}
+              onMouseLeave={() => setFocusDay(undefined)}
+            >
+              {days.map((day) => (
+                <span
+                  key={day}
+                  className={`calendar-day l${level(count(day))} ${day === today ? "is-today" : ""} ${day > today ? "is-future" : ""}`}
+                  title={`${shortDate(day)}: ${count(day)} of ${games.length}`}
+                  onMouseEnter={() => day <= today && setFocusDay(day)}
+                />
+              ))}
+            </div>
+            <div className="calendar-foot">
+              <span aria-live="polite">
+                {shortDate(shownDay)}
+                {shownDay === today ? " (today)" : ""}: {count(shownDay)} of {games.length} daily puzzles
+              </span>
+              <span className="calendar-legend" aria-hidden="true">
+                Fewer
+                {[0, 1, 2, 3, 4].map((l) => (
+                  <span key={l} className={`calendar-day l${l}`} />
+                ))}
+                More
+              </span>
+            </div>
+          </section>
 
-      <section className="stats-games" aria-label="Per puzzle">
-        {games.map((game) => {
-          const Icon = game.icon;
-          const variants = variantsOf(stats, game.id);
-          const total = variants.reduce((sum, v) => sum + v.solved, 0);
-          const dailyDone = stats.dailies[today]?.includes(game.id);
-          return (
-            <article key={game.id} className="stats-game">
-              <div className="stats-game-head">
-                <span className="game-card-icon">
-                  <Icon size={20} />
-                </span>
-                <div>
-                  <h3>{game.name}</h3>
-                  <span>
-                    {total} solved{dailyDone ? " · today's daily done" : ""}
-                  </span>
-                </div>
-              </div>
-              {variants.length ? (
-                <table>
-                  <thead>
-                    <tr>
-                      <th scope="col">Puzzle</th>
-                      <th scope="col">Solved</th>
-                      <th scope="col" title="Fastest solve without hints">
-                        Best
-                      </th>
-                      <th scope="col">Average</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {variants.map((v) => (
-                      <tr key={v.key}>
-                        <th scope="row">{v.label}</th>
-                        <td>{v.solved}</td>
-                        <td>{v.best === null ? "–" : formatTime(v.best)}</td>
-                        <td>{formatTime(Math.round(v.totalTime / v.solved))}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              ) : (
-                <p className="stats-empty">
-                  Nothing solved yet.{" "}
-                  <a href={gameHref(game.id, true)}>
-                    Try today's puzzle <ArrowRight size={13} />
-                  </a>
-                </p>
-              )}
-            </article>
-          );
-        })}
-      </section>
-      <p className="stats-footnote">
-        Best times only count puzzles finished without hints or undone mistakes.
-      </p>
-      <div className="stats-reset">
-        <button className="tool-button" onClick={reset} onBlur={() => setConfirming(false)}>
-          <RotateCcw size={14} />
-          {confirming ? "Tap again to clear all stats" : "Reset stats"}
-        </button>
+        </div>
+
+        <section className="stats-games" aria-label="Per puzzle">
+          <Dropdown
+            label="Puzzle"
+            value={picked}
+            options={games.map((game) => ({
+              value: game.id,
+              label: game.name,
+              description: `${variantsOf(stats, game.id).reduce((sum, v) => sum + v.solved, 0)} solved`,
+            }))}
+            onChange={setPicked}
+          />
+          {games
+            .filter((game) => game.id === picked)
+            .map((game) => {
+              const Icon = game.icon;
+              const variants = variantsOf(stats, game.id);
+              const total = variants.reduce((sum, v) => sum + v.solved, 0);
+              const dailyDone = stats.dailies[today]?.includes(game.id);
+              return (
+                <article key={game.id} className="stats-game">
+                  <div className="stats-game-head">
+                    <span className="game-card-icon">
+                      <Icon size={20} />
+                    </span>
+                    <div>
+                      <h3>{game.name}</h3>
+                      <span>
+                        {total} solved{dailyDone ? " · today's daily done" : ""}
+                      </span>
+                    </div>
+                  </div>
+                  {variants.length ? (
+                    <table>
+                      <thead>
+                        <tr>
+                          <th scope="col">Puzzle</th>
+                          <th scope="col">Solved</th>
+                          <th scope="col" title="Fastest solve without hints">
+                            Best
+                          </th>
+                          <th scope="col">Average</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {variants.map((v) => (
+                          <tr key={v.key}>
+                            <th scope="row">{v.label}</th>
+                            <td>{v.solved}</td>
+                            <td>{v.best === null ? "–" : formatTime(v.best)}</td>
+                            <td>{formatTime(Math.round(v.totalTime / v.solved))}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  ) : (
+                    <p className="stats-empty">
+                      Nothing solved yet.{" "}
+                      <a href={gameHref(game.id, true)}>
+                        Try today's puzzle <ArrowRight size={13} />
+                      </a>
+                    </p>
+                  )}
+                </article>
+              );
+            })}
+          <p className="stats-footnote">
+            Best times only count puzzles finished without hints or undone mistakes.
+          </p>
+          <div className="stats-reset">
+            <button className="tool-button" onClick={reset} onBlur={() => setConfirming(false)}>
+              <RotateCcw size={14} />
+              {confirming ? "Tap again to clear all stats" : "Reset stats"}
+            </button>
+          </div>
+        </section>
       </div>
     </div>
   );

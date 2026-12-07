@@ -136,7 +136,7 @@ await page.screenshot({ path: "output/checks/dots-hard.png", fullPage: true });
 await page.getByRole("link", { name: "All puzzles" }).click();
 await page.locator(".game-card-status").first().waitFor();
 assert.match(await page.locator(".game-card", { hasText: "Link the Dots" }).innerText(), /In progress/);
-assert.equal(await page.locator(".today-item", { hasText: "Link the Dots" }).count(), 1);
+assert.equal(await page.locator(".game-card", { hasText: "Link the Dots" }).locator(".game-card-daily").count(), 1);
 
 // Phone: a touch drag draws a line; the layout fits.
 const touch = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 360, height: 800 } });

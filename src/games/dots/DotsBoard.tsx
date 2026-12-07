@@ -66,103 +66,105 @@ export function DotsBoard({ game, paths, stroke, selected, preparing, onSelect, 
   const drawingEnd = stroke ? stroke.path[stroke.path.length - 1] : null;
 
   return (
-    <div className={`board-frame ${solved ? "complete" : ""}`}>
-      <div
-        ref={board}
-        className={`dots-board ${preparing ? "preparing" : ""} ${stroke ? "drawing" : ""}`}
-        style={{ "--n": n } as CSSProperties}
-        role="group"
-        aria-label={`${n} by ${n} board with ${pairs.length} pairs of dots`}
-        aria-busy={preparing}
-        onPointerDown={(event) => {
-          if (solved || preparing || pointer.current !== null || (event.pointerType === "mouse" && event.button !== 0)) return;
-          const cell = cellAt(event);
-          if (cell === null) return;
-          onSelect(cell);
-          if (!onBegin(cell)) return;
-          event.preventDefault();
-          board.current?.setPointerCapture(event.pointerId);
-          pointer.current = event.pointerId;
-        }}
-        onPointerMove={(event) => {
-          if (pointer.current !== event.pointerId) return;
-          const cell = cellAt(event);
-          if (cell !== null) onExtend(cell);
-        }}
-        onPointerUp={(event) => finish(event.pointerId)}
-        onPointerCancel={(event) => finish(event.pointerId)}
-        onLostPointerCapture={(event) => finish(event.pointerId)}
-        onContextMenu={(event) => event.preventDefault()}
-      >
-        {owners.map((owner, cell) => {
-          const row = rowOf(cell, n);
-          const col = colOf(cell, n);
-          const dot = dots[cell];
-          const label =
-            dot >= 0
-              ? `dot ${dot + 1}, ${PAIR_COLOURS[dot % PAIR_COLOURS.length]}${linked[dot] ? ", linked" : ""}`
-              : owner >= 0
-                ? `line ${owner + 1}, ${PAIR_COLOURS[owner % PAIR_COLOURS.length]}`
-                : "empty";
-          return (
-            <button
-              key={cell}
-              ref={(element) => {
-                cells.current[cell] = element;
-              }}
-              type="button"
-              data-cell={cell}
-              className={[
-                "dots-cell",
-                owner >= 0 && linked[owner] ? "linked" : "",
-                cell === selected && !solved ? "selected" : "",
-              ]
-                .filter(Boolean)
-                .join(" ")}
-              style={owner >= 0 ? ({ "--pair": pairColour(owner) } as CSSProperties) : undefined}
-              tabIndex={cell === (selected ?? 0) ? 0 : -1}
-              aria-label={`Row ${row + 1}, column ${col + 1}: ${label}`}
-              onFocus={() => onSelect(cell)}
-            />
-          );
-        })}
-        <svg className="dots-lines" viewBox={`0 0 ${n} ${n}`} aria-hidden="true">
-          {paths.map((path, pair) =>
-            path.length > 1 ? (
-              <polyline
-                key={pair}
-                className={linked[pair] ? "dots-line linked" : "dots-line"}
-                points={path.map((cell) => centre(cell, n)).join(" ")}
-                style={{ stroke: pairColour(pair) }}
+    <div className="board-fit">
+      <div className={`board-frame ${solved ? "complete" : ""}`}>
+        <div
+          ref={board}
+          className={`dots-board ${preparing ? "preparing" : ""} ${stroke ? "drawing" : ""}`}
+          style={{ "--n": n } as CSSProperties}
+          role="group"
+          aria-label={`${n} by ${n} board with ${pairs.length} pairs of dots`}
+          aria-busy={preparing}
+          onPointerDown={(event) => {
+            if (solved || preparing || pointer.current !== null || (event.pointerType === "mouse" && event.button !== 0)) return;
+            const cell = cellAt(event);
+            if (cell === null) return;
+            onSelect(cell);
+            if (!onBegin(cell)) return;
+            event.preventDefault();
+            board.current?.setPointerCapture(event.pointerId);
+            pointer.current = event.pointerId;
+          }}
+          onPointerMove={(event) => {
+            if (pointer.current !== event.pointerId) return;
+            const cell = cellAt(event);
+            if (cell !== null) onExtend(cell);
+          }}
+          onPointerUp={(event) => finish(event.pointerId)}
+          onPointerCancel={(event) => finish(event.pointerId)}
+          onLostPointerCapture={(event) => finish(event.pointerId)}
+          onContextMenu={(event) => event.preventDefault()}
+        >
+          {owners.map((owner, cell) => {
+            const row = rowOf(cell, n);
+            const col = colOf(cell, n);
+            const dot = dots[cell];
+            const label =
+              dot >= 0
+                ? `dot ${dot + 1}, ${PAIR_COLOURS[dot % PAIR_COLOURS.length]}${linked[dot] ? ", linked" : ""}`
+                : owner >= 0
+                  ? `line ${owner + 1}, ${PAIR_COLOURS[owner % PAIR_COLOURS.length]}`
+                  : "empty";
+            return (
+              <button
+                key={cell}
+                ref={(element) => {
+                  cells.current[cell] = element;
+                }}
+                type="button"
+                data-cell={cell}
+                className={[
+                  "dots-cell",
+                  owner >= 0 && linked[owner] ? "linked" : "",
+                  cell === selected && !solved ? "selected" : "",
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
+                style={owner >= 0 ? ({ "--pair": pairColour(owner) } as CSSProperties) : undefined}
+                tabIndex={cell === (selected ?? 0) ? 0 : -1}
+                aria-label={`Row ${row + 1}, column ${col + 1}: ${label}`}
+                onFocus={() => onSelect(cell)}
               />
-            ) : null,
-          )}
-          {drawingEnd !== null && (
-            <circle
-              className="dots-pen"
-              cx={colOf(drawingEnd, n) + 0.5}
-              cy={rowOf(drawingEnd, n) + 0.5}
-              r={0.46}
-              style={{ fill: pairColour(stroke!.pair) }}
-            />
-          )}
-          {pairs.map(([a, b], pair) =>
-            [a, b].map((cell) => (
-              <g key={cell} className={linked[pair] ? "dots-dot linked" : "dots-dot"}>
-                <circle
-                  cx={colOf(cell, n) + 0.5}
-                  cy={rowOf(cell, n) + 0.5}
-                  r={0.34}
-                  style={{ fill: pairColour(pair) }}
+            );
+          })}
+          <svg className="dots-lines" viewBox={`0 0 ${n} ${n}`} aria-hidden="true">
+            {paths.map((path, pair) =>
+              path.length > 1 ? (
+                <polyline
+                  key={pair}
+                  className={linked[pair] ? "dots-line linked" : "dots-line"}
+                  points={path.map((cell) => centre(cell, n)).join(" ")}
+                  style={{ stroke: pairColour(pair) }}
                 />
-                <text x={colOf(cell, n) + 0.5} y={rowOf(cell, n) + 0.5}>
-                  {pair + 1}
-                </text>
-              </g>
-            )),
-          )}
-        </svg>
-        {solved && <CompletionCelebration />}
+              ) : null,
+            )}
+            {drawingEnd !== null && (
+              <circle
+                className="dots-pen"
+                cx={colOf(drawingEnd, n) + 0.5}
+                cy={rowOf(drawingEnd, n) + 0.5}
+                r={0.46}
+                style={{ fill: pairColour(stroke!.pair) }}
+              />
+            )}
+            {pairs.map(([a, b], pair) =>
+              [a, b].map((cell) => (
+                <g key={cell} className={linked[pair] ? "dots-dot linked" : "dots-dot"}>
+                  <circle
+                    cx={colOf(cell, n) + 0.5}
+                    cy={rowOf(cell, n) + 0.5}
+                    r={0.34}
+                    style={{ fill: pairColour(pair) }}
+                  />
+                  <text x={colOf(cell, n) + 0.5} y={rowOf(cell, n) + 0.5}>
+                    {pair + 1}
+                  </text>
+                </g>
+              )),
+            )}
+          </svg>
+          {solved && <CompletionCelebration />}
+        </div>
       </div>
     </div>
   );

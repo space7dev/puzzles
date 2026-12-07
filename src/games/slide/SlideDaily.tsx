@@ -77,7 +77,7 @@ export function SlideDaily({
   };
 
   return (
-    <div className="workspace">
+    <div className="workspace slide-workspace">
       <aside className="control-panel">
         <section>
           <div className="section-heading">

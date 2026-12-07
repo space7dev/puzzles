@@ -76,69 +76,71 @@ export function WordsBoard({ game, cursor, anchor, onCursor, onAnchor, onSubmit 
   const selection = preview ?? (anchor !== null ? [anchor] : null);
 
   return (
-    <div className={`board-frame ${solved ? "complete" : ""}`}>
-      <div
-        ref={board}
-        className="words-board"
-        role="group"
-        aria-label={`${size} by ${size} letter grid`}
-        style={{
-          gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))`,
-          gridTemplateRows: `repeat(${size}, minmax(0, 1fr))`,
-        }}
-        onPointerMove={(event) => {
-          const current = drag.current;
-          if (!current || event.pointerId !== current.pointerId) return;
-          const cell = cellAt(event);
-          if (cell === null || cell === current.end) return;
-          current.end = cell;
-          current.moved = true;
-          setPreview(snapSelection(current.start, cell, size));
-        }}
-        onPointerUp={(event) => {
-          if (event.pointerId === drag.current?.pointerId) endDrag(true);
-        }}
-        onPointerCancel={() => endDrag(false)}
-        onLostPointerCapture={() => endDrag(true)}
-      >
-        <svg className="words-bands" viewBox={`0 0 ${size} ${size}`} aria-hidden="true">
-          {found.map((index, order) => band(words[index].cells, `band c${order % BAND_COLORS}`, index))}
-          {selection && band(selection, "band selecting", "selecting")}
-          {miss && band(miss, "band miss", "miss")}
-        </svg>
-        {letters.map((letter, cell) => (
-          <button
-            key={cell}
-            ref={(element) => {
-              cells.current[cell] = element;
-            }}
-            type="button"
-            data-cell={cell}
-            className={[
-              "words-cell",
-              cell === cursor && !solved ? "cursor" : "",
-              hinted.includes(cell) && !found.some((i) => words[i].cells[0] === cell) ? "hinted" : "",
-            ]
-              .filter(Boolean)
-              .join(" ")}
-            tabIndex={cell === (cursor ?? 0) ? 0 : -1}
-            aria-label={`${letter}, row ${Math.floor(cell / size) + 1}, column ${(cell % size) + 1}${
-              cell === anchor ? ", selection start" : ""
-            }`}
-            onPointerDown={(event) => {
-              if (solved || event.button !== 0) return;
-              board.current?.setPointerCapture(event.pointerId);
-              drag.current = { start: cell, end: cell, pointerId: event.pointerId, moved: false };
-            }}
-            onClick={(event) => {
-              // Pointer input is handled above; this is Enter/Space.
-              if (event.detail === 0 && !solved) tap(cell);
-            }}
-          >
-            {letter}
-          </button>
-        ))}
-        {solved && <CompletionCelebration />}
+    <div className="board-fit">
+      <div className={`board-frame ${solved ? "complete" : ""}`}>
+        <div
+          ref={board}
+          className="words-board"
+          role="group"
+          aria-label={`${size} by ${size} letter grid`}
+          style={{
+            gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))`,
+            gridTemplateRows: `repeat(${size}, minmax(0, 1fr))`,
+          }}
+          onPointerMove={(event) => {
+            const current = drag.current;
+            if (!current || event.pointerId !== current.pointerId) return;
+            const cell = cellAt(event);
+            if (cell === null || cell === current.end) return;
+            current.end = cell;
+            current.moved = true;
+            setPreview(snapSelection(current.start, cell, size));
+          }}
+          onPointerUp={(event) => {
+            if (event.pointerId === drag.current?.pointerId) endDrag(true);
+          }}
+          onPointerCancel={() => endDrag(false)}
+          onLostPointerCapture={() => endDrag(true)}
+        >
+          <svg className="words-bands" viewBox={`0 0 ${size} ${size}`} aria-hidden="true">
+            {found.map((index, order) => band(words[index].cells, `band c${order % BAND_COLORS}`, index))}
+            {selection && band(selection, "band selecting", "selecting")}
+            {miss && band(miss, "band miss", "miss")}
+          </svg>
+          {letters.map((letter, cell) => (
+            <button
+              key={cell}
+              ref={(element) => {
+                cells.current[cell] = element;
+              }}
+              type="button"
+              data-cell={cell}
+              className={[
+                "words-cell",
+                cell === cursor && !solved ? "cursor" : "",
+                hinted.includes(cell) && !found.some((i) => words[i].cells[0] === cell) ? "hinted" : "",
+              ]
+                .filter(Boolean)
+                .join(" ")}
+              tabIndex={cell === (cursor ?? 0) ? 0 : -1}
+              aria-label={`${letter}, row ${Math.floor(cell / size) + 1}, column ${(cell % size) + 1}${
+                cell === anchor ? ", selection start" : ""
+              }`}
+              onPointerDown={(event) => {
+                if (solved || event.button !== 0) return;
+                board.current?.setPointerCapture(event.pointerId);
+                drag.current = { start: cell, end: cell, pointerId: event.pointerId, moved: false };
+              }}
+              onClick={(event) => {
+                // Pointer input is handled above; this is Enter/Space.
+                if (event.detail === 0 && !solved) tap(cell);
+              }}
+            >
+              {letter}
+            </button>
+          ))}
+          {solved && <CompletionCelebration />}
+        </div>
       </div>
     </div>
   );

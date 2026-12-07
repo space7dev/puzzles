@@ -13,7 +13,7 @@ import { loadPictures } from "../../lib/pictures";
 import { loadRecord, saveRecord } from "../../lib/storage";
 import { randomSeed } from "../../lib/rng";
 import { starterImages } from "../../data/images";
-import { JIGSAW_LEVELS } from "./logic";
+import { JIGSAW_LEVELS, layoutFor, type Layout } from "./logic";
 import { newJigsaw, placedCount } from "./state";
 import { JIGSAW_SAVE_KEY, defaultJigsawSettings, parseSavedJigsaw } from "./storage";
 import { useJigsaw } from "./useJigsaw";
@@ -32,8 +32,6 @@ const levels: readonly DropdownOption<Difficulty>[] = [
   { value: "hard", label: "Hard", description: `${pieces("hard")} pieces` },
 ];
 const DAILY_LEVEL: Difficulty = "medium";
-/** Below this width the tray goes under the board instead of beside it. */
-const WIDE_FROM = 560;
 
 type Loaded = { saved: SavedJigsaw; pictures: PuzzleImage[] };
 const load = async (): Promise<Loaded> => {
@@ -60,16 +58,24 @@ export default function JigsawGame({ keyboardBlocked, daily }: GameProps) {
 /** A first guess at the layout, before the play area has been measured. */
 const guessWide = () => typeof window !== "undefined" && window.innerWidth > 900;
 
-/** Whether the play area is wide enough for the tray beside the board. */
-function useWide(ref: React.RefObject<HTMLElement | null>) {
+/**
+ * Whether the tray goes beside the board (rather than under it): whichever
+ * shows the pieces bigger in the room the board has on screen.
+ */
+function useWide(ref: React.RefObject<HTMLElement | null>, size: React.RefObject<number>) {
   const [wide, setWide] = useState(guessWide);
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
-    const observer = new ResizeObserver(([entry]) => setWide(entry.contentRect.width >= WIDE_FROM));
+    const observer = new ResizeObserver(() => {
+      const room = element.querySelector(".board-fit")?.getBoundingClientRect();
+      if (!room?.width || !room.height) return;
+      const scale = ({ view }: Layout) => Math.min(room.width / view.w, room.height / view.h);
+      setWide(scale(layoutFor(size.current, true)) >= scale(layoutFor(size.current, false)));
+    });
     observer.observe(element);
     return () => observer.disconnect();
-  }, [ref]);
+  }, [ref, size]);
   return wide;
 }
 
@@ -94,9 +100,11 @@ function JigsawPlay({
     return kept ?? newJigsaw(settings.difficulty, randomSeed(), chosen, guessWide());
   });
   const stage = useRef<HTMLDivElement>(null);
-  const wide = useWide(stage);
+  const size = useRef(initial.size);
+  const wide = useWide(stage, size);
   const jigsaw = useJigsaw(initial, wide, keyboardBlocked);
   const { game, layout } = jigsaw;
+  size.current = game.size;
   const solved = game.status === "solved";
   const placed = placedCount(game);
   const total = game.size * game.size;

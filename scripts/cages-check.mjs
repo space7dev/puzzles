@@ -159,18 +159,23 @@ assert.ok(s.cages.some((c) => c.op === "÷" || c.op === "-" || c.op === "×"));
 await page.getByRole("link", { name: "All puzzles" }).click();
 await page.locator(".game-card-status").first().waitFor();
 assert.match(await page.locator(".game-card", { hasText: "Math Cages" }).innerText(), /In progress/);
-assert.equal(await page.locator(".today-item", { hasText: "Math Cages" }).count(), 1);
+assert.equal(await page.locator(".game-card", { hasText: "Math Cages" }).locator(".game-card-daily").count(), 1);
 
 // Phone: tap a cell, tap a number; a 6×6 grid fits.
 const phone = await browser.newPage({ viewport: { width: 360, height: 800 }, isMobile: true, hasTouch: true });
 watch(phone);
 await phone.goto(`${BASE}/#/cages`);
 await ready(phone);
-// A fresh profile starts on Easy; choose Hard.
+// No scrolling: the whole page fits the screen, settings live in a sheet.
+assert.equal(await phone.evaluate(() => document.documentElement.scrollHeight <= innerHeight), true);
+assert.equal(await phone.getByRole("combobox", { name: "Difficulty" }).isVisible(), false);
+// A fresh profile starts on Easy; choose Hard from the sheet, which closes on New puzzle.
+await phone.getByRole("button", { name: "Settings" }).tap();
 await phone.getByRole("combobox", { name: "Difficulty" }).tap();
 await phone.getByRole("option", { name: /^Hard/ }).tap();
 await phone.getByRole("button", { name: /New puzzle/ }).first().tap();
 await ready(phone, 6);
+assert.equal(await phone.locator(".settings-bar").count(), 0);
 const ps = await state(phone);
 const target = ps.entries.findIndex((v) => !v);
 await cell(target, phone).tap();

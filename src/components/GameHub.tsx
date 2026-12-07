@@ -34,7 +34,7 @@ async function loadProgress(today: DateKey): Promise<Progress> {
 
 const progressLabel = { playing: "In progress", solved: "Solved" } as const;
 
-/** Home screen: today's daily puzzles, then one card per game. */
+/** Home screen: today's summary, then one card per game, each with its daily puzzle. */
 export function GameHub() {
   const [today] = useState(todayKey);
   const [progress, setProgress] = useState<Progress>({});
@@ -57,7 +57,7 @@ export function GameHub() {
   const current = stats ? dailyStreak(stats, today).current : 0;
 
   return (
-    <>
+    <div className="hub">
       <div className="intro">
         <div className="eyebrow">
           <span /> A LITTLE FOCUS. A LOT OF JOY.
@@ -68,82 +68,74 @@ export function GameHub() {
         <p>A small collection of calm puzzles. Pick one and take your time.</p>
       </div>
       <section className="today" aria-labelledby="today-heading">
-        <div className="today-head">
-          <div>
-            <div className="eyebrow">
-              <CalendarDays size={13} /> TODAY · DAILY #{dailyNumber(today)}
-            </div>
-            <h2 id="today-heading">{formatDailyDate(today)}</h2>
-            <p>
-              {doneToday.length === games.length
-                ? "Every daily puzzle done. Lovely work."
-                : `${doneToday.length} of ${games.length} daily puzzles done. Same puzzles for everyone today.`}
-            </p>
-          </div>
-          <div className="today-side">
-            <span className="today-streak" title="Days in a row with a daily puzzle solved">
-              <Sprout size={18} />
-              <strong>{current}</strong>
-              day streak
+        <span className="today-mark" aria-hidden="true">
+          <CalendarDays size={18} />
+        </span>
+        <div className="today-text">
+          <h2 id="today-heading">
+            {formatDailyDate(today)}
+            <span className="today-number"> · Daily #{dailyNumber(today)}</span>
+          </h2>
+          <p>
+            {doneToday.length === games.length
+              ? "Every daily puzzle done. Lovely work."
+              : `${doneToday.length} of ${games.length} daily puzzles done`}
+            <span className="today-extra">
+              {doneToday.length === games.length ? "" : ". Same puzzles for everyone today."}
             </span>
-            <a className="daily-link" href="#/stats">
-              <BarChart3 size={15} /> Your stats
-            </a>
-          </div>
+          </p>
         </div>
-        <ul className="today-list">
-          {games.map((game) => {
-            const Icon = game.icon;
-            const done = doneToday.includes(game.id);
-            const status = done ? "solved" : progress[game.id]?.daily;
-            return (
-              <li key={game.id}>
-                <a
-                  className={`today-item ${status ?? ""}`}
-                  href={gameHref(game.id, true)}
-                  aria-label={`Daily ${game.name}${status ? `: ${progressLabel[status]}` : ""}`}
-                >
-                  <span className="today-icon">
-                    {done ? <Check size={17} /> : <Icon size={17} />}
-                  </span>
-                  <span>{game.name}</span>
-                  <small>{status ? progressLabel[status] : "Not started"}</small>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
+        <span className="today-streak" title="Days in a row with a daily puzzle solved">
+          <Sprout size={16} />
+          <strong>{current}</strong>
+          <span className="nav-long">day streak</span>
+        </span>
+        <a className="daily-link" href="#/stats" aria-label="Your stats">
+          <BarChart3 size={15} /> <span className="nav-long">Your stats</span>
+          <span className="nav-short">Stats</span>
+        </a>
       </section>
       <section className="game-grid" aria-label="Puzzles">
         {games.map((game) => {
           const status = progress[game.id]?.free;
+          const done = doneToday.includes(game.id);
+          const daily = done ? "solved" : progress[game.id]?.daily;
           const Icon = game.icon;
           return (
-            <a key={game.id} className="game-card" href={gameHref(game.id)}>
+            <article key={game.id} className="game-card">
               <span className="game-card-top">
                 <span className="game-card-icon">
-                  <Icon size={24} />
+                  <Icon size={22} />
                 </span>
                 {status && (
-                  <span className={`game-card-status ${status}`}>
-                    {progressLabel[status]}
-                  </span>
+                  <span className={`game-card-status ${status}`}>{progressLabel[status]}</span>
                 )}
               </span>
               <span className="eyebrow">{game.category.toUpperCase()}</span>
-              <strong>{game.name}</strong>
+              {/* The name's link covers the whole card; the daily link sits on top. */}
+              <a className="game-card-link" href={gameHref(game.id)}>
+                <strong>{game.name}</strong>
+              </a>
               <span className="game-card-tagline">{game.tagline}</span>
               <span className="game-card-footer">
-                <small>{game.details}</small>
-                <span className="game-card-cta">
+                <a
+                  className={`game-card-daily ${daily ?? ""}`}
+                  href={gameHref(game.id, true)}
+                  aria-label={`Today's ${game.name}${daily ? `: ${progressLabel[daily]}` : ""}`}
+                  title={`Today's puzzle${daily ? `: ${progressLabel[daily]}` : ""}`}
+                >
+                  {done ? <Check size={14} /> : <CalendarDays size={14} />}
+                  Today
+                </a>
+                <span className="game-card-cta" aria-hidden="true">
                   {status === "playing" ? "Continue" : "Play"}
                   <ArrowRight size={15} />
                 </span>
               </span>
-            </a>
+            </article>
           );
         })}
       </section>
-    </>
+    </div>
   );
 }

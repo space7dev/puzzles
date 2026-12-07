@@ -17,8 +17,9 @@ export function HubHelp() {
           switch between them and continue later.
         </li>
         <li>
-          Every game also has a <strong>daily puzzle</strong>: the same one for
-          everyone on the same date, and a new one at midnight. Solve one a day
+          Every game also has a <strong>daily puzzle</strong> (press{" "}
+          <strong>Today</strong> on its card): the same one for everyone on the
+          same date, and a new one at midnight. Solve one a day
           to grow your streak; your times and totals are under{" "}
           <strong>Your stats</strong>.
         </li>

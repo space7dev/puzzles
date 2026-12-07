@@ -69,13 +69,13 @@ async function solvePipes(p = page) {
 
 // Home screen: today's puzzles, nothing done yet.
 await page.goto(BASE);
-await page.locator(".today-item").first().waitFor();
-assert.equal(await page.locator(".today-item").count(), 10);
-assert.match(await page.locator(".today-head").innerText(), /0 of 10 daily puzzles done/);
+await page.locator(".game-card-daily").first().waitFor();
+assert.equal(await page.locator(".game-card-daily").count(), 10);
+assert.match(await page.locator(".today").innerText(), /0 of 10 daily puzzles done/);
 assert.match(await page.locator(".today-streak").innerText(), /0\s*day streak/);
 
 // Today's Pipe Connect: a fixed medium puzzle from the date.
-await page.locator(".today-item", { hasText: "Pipe Connect" }).click();
+await page.locator(".game-card", { hasText: "Pipe Connect" }).locator(".game-card-daily").click();
 assert.ok(page.url().endsWith("#/pipes/daily"));
 await loaded("pipes");
 assert.equal(await page.title(), "Daily Pipe Connect — Piece by Piece");
@@ -175,11 +175,11 @@ await page.waitForTimeout(300);
 
 // Home: two dailies done, a one-day streak, Sliding Picture in progress.
 await page.goto(BASE);
-await page.locator(".today-item.solved").first().waitFor();
-assert.match(await page.locator(".today-head").innerText(), /2 of 10 daily puzzles done/);
+await page.locator(".game-card-daily.solved").first().waitFor();
+assert.match(await page.locator(".today").innerText(), /2 of 10 daily puzzles done/);
 assert.match(await page.locator(".today-streak").innerText(), /1\s*day streak/);
-assert.match(await page.locator(".today-item", { hasText: "Pipe Connect" }).innerText(), /Solved/);
-assert.match(await page.locator(".today-item", { hasText: "Sliding Picture" }).innerText(), /In progress/);
+assert.match(await page.locator(".game-card", { hasText: "Pipe Connect" }).locator(".game-card-daily").getAttribute("aria-label"), /Solved/);
+assert.match(await page.locator(".game-card", { hasText: "Sliding Picture" }).locator(".game-card-daily").getAttribute("aria-label"), /In progress/);
 await page.screenshot({ path: "output/checks/daily-hub.png", fullPage: true });
 
 // Stats page.
@@ -189,10 +189,17 @@ await page.locator(".stat-tile").first().waitFor();
 await page.waitForFunction(() => document.title === "Your stats — Piece by Piece");
 const tiles = await page.locator(".stat-tile strong").allInnerTexts();
 assert.deepEqual(tiles, ["3", "1", "2", "1"], "solved, streak, dailies, days played");
+// One puzzle's table at a time, picked from the list.
+const pick = async (name) => {
+  await page.locator(".stats-games .dropdown-trigger").click();
+  await page.getByRole("option", { name: new RegExp(`^${name}`) }).click();
+};
+await pick("Pipe Connect");
 const pipes = page.locator(".stats-game", { hasText: "Pipe Connect" });
 assert.match(await pipes.innerText(), /2 solved · today's daily done/);
 assert.match(await pipes.locator("tbody tr", { hasText: "Medium · 7×7" }).innerText(), /Medium · 7×7\s+1/);
 assert.match(await pipes.locator("tbody tr", { hasText: "Easy · 5×5" }).innerText(), /Easy · 5×5\s+1/);
+await pick("Sudoku");
 assert.match(await page.locator(".stats-game", { hasText: "Sudoku" }).innerText(), /Nothing solved yet/);
 assert.equal(await page.locator(".calendar-day.is-today.l2").count(), 1);
 await page.screenshot({ path: "output/checks/stats.png", fullPage: true });
@@ -212,7 +219,7 @@ for (const path of ["/", "/#/stats", "/#/words/daily"]) {
 await phone.locator(".words-cell").first().waitFor();
 await phone.screenshot({ path: "output/checks/daily-mobile.png", fullPage: true });
 await phone.goto(`${BASE}/`);
-await phone.locator(".today-item").first().waitFor();
+await phone.locator(".game-card-daily").first().waitFor();
 await phone.screenshot({ path: "output/checks/daily-hub-mobile.png", fullPage: true });
 await phone.close();
 

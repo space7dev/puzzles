@@ -152,7 +152,7 @@ function SlidePuzzle({
     setPreview(false);
   }
   return (
-    <div className="workspace">
+    <div className="workspace slide-workspace">
       <aside className="control-panel">
         <ImageLibrary
           images={images}

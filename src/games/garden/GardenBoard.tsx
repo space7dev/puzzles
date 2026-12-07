@@ -56,74 +56,76 @@ export function GardenBoard({ game, selected, conflicts, blocked, preparing, onT
   };
 
   return (
-    <div className={`board-frame ${solved ? "complete" : ""}`}>
-      <div
-        ref={board}
-        className={`garden-board ${preparing ? "preparing" : ""}`}
-        style={{ "--n": size } as CSSProperties}
-        role="group"
-        aria-label={`${size} by ${size} garden`}
-        aria-busy={preparing}
-        onPointerMove={(event) => {
-          const current = drag.current;
-          if (!current || event.pointerId !== current.pointerId) return;
-          const cell = cellAt(event);
-          if (cell === null || current.cells.includes(cell)) return;
-          current.cells.push(cell);
-          current.moved = true;
-          setPreview(new Set(current.cells));
-        }}
-        onPointerUp={(event) => {
-          if (event.pointerId === drag.current?.pointerId) endDrag(true);
-        }}
-        onPointerCancel={() => endDrag(false)}
-        onLostPointerCapture={() => endDrag(true)}
-      >
-        {marks.map((mark, cell) => {
-          const row = Math.floor(cell / size);
-          const col = cell % size;
-          const bed = beds[cell];
-          const crossing = preview?.has(cell) && mark === 0;
-          return (
-            <button
-              key={cell}
-              ref={(element) => {
-                cells.current[cell] = element;
-              }}
-              type="button"
-              data-cell={cell}
-              className={[
-                "garden-cell",
-                mark === 2 ? "flower" : mark === 1 || crossing ? "crossed" : "",
-                crossing ? "preview" : "",
-                cell === selected && !solved ? "selected" : "",
-                conflicts.has(cell) ? "conflict" : "",
-                mark === 0 && blocked.has(cell) ? "blocked" : "",
-                col < size - 1 && beds[cell + 1] !== bed ? "edge-right" : "",
-                row < size - 1 && beds[cell + size] !== bed ? "edge-bottom" : "",
-              ]
-                .filter(Boolean)
-                .join(" ")}
-              style={{ background: bedColor(bed) }}
-              tabIndex={cell === (selected ?? 0) ? 0 : -1}
-              aria-label={`Row ${row + 1}, column ${col + 1}, bed ${bed + 1}: ${
-                mark === 2 ? "flower" : mark === 1 ? "crossed out" : "empty"
-              }${conflicts.has(cell) ? ", breaks a rule" : ""}`}
-              onPointerDown={(event) => {
-                if (solved || preparing || event.button !== 0) return;
-                board.current?.setPointerCapture(event.pointerId);
-                drag.current = { start: cell, cells: [cell], pointerId: event.pointerId, moved: false };
-              }}
-              onClick={(event) => {
-                // Pointer input is handled above; this is Enter/Space.
-                if (event.detail === 0 && !solved) onTap(cell);
-              }}
-            >
-              {mark === 2 ? <Flower /> : mark === 1 || crossing ? <span className="garden-cross" aria-hidden="true" /> : null}
-            </button>
-          );
-        })}
-        {solved && <CompletionCelebration />}
+    <div className="board-fit">
+      <div className={`board-frame ${solved ? "complete" : ""}`}>
+        <div
+          ref={board}
+          className={`garden-board ${preparing ? "preparing" : ""}`}
+          style={{ "--n": size } as CSSProperties}
+          role="group"
+          aria-label={`${size} by ${size} garden`}
+          aria-busy={preparing}
+          onPointerMove={(event) => {
+            const current = drag.current;
+            if (!current || event.pointerId !== current.pointerId) return;
+            const cell = cellAt(event);
+            if (cell === null || current.cells.includes(cell)) return;
+            current.cells.push(cell);
+            current.moved = true;
+            setPreview(new Set(current.cells));
+          }}
+          onPointerUp={(event) => {
+            if (event.pointerId === drag.current?.pointerId) endDrag(true);
+          }}
+          onPointerCancel={() => endDrag(false)}
+          onLostPointerCapture={() => endDrag(true)}
+        >
+          {marks.map((mark, cell) => {
+            const row = Math.floor(cell / size);
+            const col = cell % size;
+            const bed = beds[cell];
+            const crossing = preview?.has(cell) && mark === 0;
+            return (
+              <button
+                key={cell}
+                ref={(element) => {
+                  cells.current[cell] = element;
+                }}
+                type="button"
+                data-cell={cell}
+                className={[
+                  "garden-cell",
+                  mark === 2 ? "flower" : mark === 1 || crossing ? "crossed" : "",
+                  crossing ? "preview" : "",
+                  cell === selected && !solved ? "selected" : "",
+                  conflicts.has(cell) ? "conflict" : "",
+                  mark === 0 && blocked.has(cell) ? "blocked" : "",
+                  col < size - 1 && beds[cell + 1] !== bed ? "edge-right" : "",
+                  row < size - 1 && beds[cell + size] !== bed ? "edge-bottom" : "",
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
+                style={{ background: bedColor(bed) }}
+                tabIndex={cell === (selected ?? 0) ? 0 : -1}
+                aria-label={`Row ${row + 1}, column ${col + 1}, bed ${bed + 1}: ${
+                  mark === 2 ? "flower" : mark === 1 ? "crossed out" : "empty"
+                }${conflicts.has(cell) ? ", breaks a rule" : ""}`}
+                onPointerDown={(event) => {
+                  if (solved || preparing || event.button !== 0) return;
+                  board.current?.setPointerCapture(event.pointerId);
+                  drag.current = { start: cell, cells: [cell], pointerId: event.pointerId, moved: false };
+                }}
+                onClick={(event) => {
+                  // Pointer input is handled above; this is Enter/Space.
+                  if (event.detail === 0 && !solved) onTap(cell);
+                }}
+              >
+                {mark === 2 ? <Flower /> : mark === 1 || crossing ? <span className="garden-cross" aria-hidden="true" /> : null}
+              </button>
+            );
+          })}
+          {solved && <CompletionCelebration />}
+        </div>
       </div>
     </div>
   );

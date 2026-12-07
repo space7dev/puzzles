@@ -12,6 +12,7 @@ import "./styles/celebration.css";
 import "./styles/improvements.css";
 import "./styles/hub.css";
 import "./styles/daily.css";
+import "./styles/fit.css";
 
 applyTheme(getInitialTheme());
 setUpApp();

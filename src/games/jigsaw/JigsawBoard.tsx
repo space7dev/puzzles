@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { CompletionCelebration } from "../../components/CompletionCelebration";
 import { colOf, cutEdges, piecePath, positionOf, rowOf, type Layout } from "./logic";
 import { groupOf } from "./state";
@@ -103,54 +103,56 @@ export function JigsawBoard({ game, layout, src, guide, selected, onSelect, onDr
   };
 
   return (
-    <div className={`board-frame jigsaw-frame ${solved ? "complete" : ""}`}>
-      <svg
-        ref={svg}
-        className={`jigsaw-surface ${layout.wide ? "wide" : "tall"} ${relayout ? "relayout" : ""}`}
-        viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`}
-        role="img"
-        aria-label={`Jigsaw of ${game.pictureName}: ${n * n} pieces, ${placed.length} placed`}
-        onPointerMove={(event) => {
-          if (!drag || drag.pointerId !== event.pointerId) return;
-          const at = toUnits(event);
-          if (!at) return;
-          // Keep the whole group within the play area.
-          const moveX = at[0] - drag.dx - pieces[drag.index].x;
-          const moveY = at[1] - drag.dy - pieces[drag.index].y;
-          const xs = drag.members.map((m) => pieces[m].x + moveX);
-          const ys = drag.members.map((m) => pieces[m].y + moveY);
-          const fitX = Math.max(view.x - Math.min(...xs), Math.min(0, view.x + view.w - 1 - Math.max(...xs)));
-          const fitY = Math.max(view.y - Math.min(...ys), Math.min(0, view.y + view.h - 1 - Math.max(...ys)));
-          setDrag({ ...drag, x: pieces[drag.index].x + moveX + fitX, y: pieces[drag.index].y + moveY + fitY });
-        }}
-        onPointerUp={(event) => finish(event.pointerId, true)}
-        onPointerCancel={(event) => finish(event.pointerId, true)}
-        onLostPointerCapture={(event) => finish(event.pointerId, true)}
-        onContextMenu={(event) => event.preventDefault()}
-      >
-        <defs>
-          <image
-            id={`${id}-picture`}
-            href={src}
-            width={n}
-            height={n}
-            preserveAspectRatio="xMidYMid slice"
-          />
-          {paths.map((d, i) => (
-            <clipPath key={i} id={`${id}-clip-${i}`}>
-              <path d={d} />
-            </clipPath>
-          ))}
-        </defs>
-        <rect className="jigsaw-tray" x={tray.x - 0.15} y={tray.y - 0.15} width={tray.w + 0.3} height={tray.h + 0.3} rx={0.25} />
-        <rect className="jigsaw-board" x={board.x} y={board.y} width={board.w} height={board.h} rx={0.06} />
-        {guide && !solved && <use className="jigsaw-guide" href={`#${id}-picture`} />}
-        {placed.map(renderPiece)}
-        {loose.map(renderPiece)}
-        {drag && order.filter((i) => held.has(i)).map(renderPiece)}
-        {solved && <use className="jigsaw-finished" href={`#${id}-picture`} />}
-      </svg>
-      {solved && <CompletionCelebration />}
+    <div className="board-fit" style={{ "--board-ratio": view.w / view.h } as CSSProperties}>
+      <div className={`board-frame jigsaw-frame ${solved ? "complete" : ""}`}>
+        <svg
+          ref={svg}
+          className={`jigsaw-surface ${layout.wide ? "wide" : "tall"} ${relayout ? "relayout" : ""}`}
+          viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`}
+          role="img"
+          aria-label={`Jigsaw of ${game.pictureName}: ${n * n} pieces, ${placed.length} placed`}
+          onPointerMove={(event) => {
+            if (!drag || drag.pointerId !== event.pointerId) return;
+            const at = toUnits(event);
+            if (!at) return;
+            // Keep the whole group within the play area.
+            const moveX = at[0] - drag.dx - pieces[drag.index].x;
+            const moveY = at[1] - drag.dy - pieces[drag.index].y;
+            const xs = drag.members.map((m) => pieces[m].x + moveX);
+            const ys = drag.members.map((m) => pieces[m].y + moveY);
+            const fitX = Math.max(view.x - Math.min(...xs), Math.min(0, view.x + view.w - 1 - Math.max(...xs)));
+            const fitY = Math.max(view.y - Math.min(...ys), Math.min(0, view.y + view.h - 1 - Math.max(...ys)));
+            setDrag({ ...drag, x: pieces[drag.index].x + moveX + fitX, y: pieces[drag.index].y + moveY + fitY });
+          }}
+          onPointerUp={(event) => finish(event.pointerId, true)}
+          onPointerCancel={(event) => finish(event.pointerId, true)}
+          onLostPointerCapture={(event) => finish(event.pointerId, true)}
+          onContextMenu={(event) => event.preventDefault()}
+        >
+          <defs>
+            <image
+              id={`${id}-picture`}
+              href={src}
+              width={n}
+              height={n}
+              preserveAspectRatio="xMidYMid slice"
+            />
+            {paths.map((d, i) => (
+              <clipPath key={i} id={`${id}-clip-${i}`}>
+                <path d={d} />
+              </clipPath>
+            ))}
+          </defs>
+          <rect className="jigsaw-tray" x={tray.x - 0.15} y={tray.y - 0.15} width={tray.w + 0.3} height={tray.h + 0.3} rx={0.25} />
+          <rect className="jigsaw-board" x={board.x} y={board.y} width={board.w} height={board.h} rx={0.06} />
+          {guide && !solved && <use className="jigsaw-guide" href={`#${id}-picture`} />}
+          {placed.map(renderPiece)}
+          {loose.map(renderPiece)}
+          {drag && order.filter((i) => held.has(i)).map(renderPiece)}
+          {solved && <use className="jigsaw-finished" href={`#${id}-picture`} />}
+        </svg>
+        {solved && <CompletionCelebration />}
+      </div>
     </div>
   );
 }

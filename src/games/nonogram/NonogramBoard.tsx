@@ -103,135 +103,137 @@ export function NonogramBoard({
   const selectedCol = selected !== null ? selected % size : -1;
 
   return (
-    <div className={`board-frame ${solved ? "complete" : ""}`}>
-      <div className="nonogram-wrap">
-        <div
-          ref={board}
-          className={`nonogram-board ${preparing ? "preparing" : ""} ${solved ? "solved" : ""}`}
-          style={style}
-          role="group"
-          aria-label={`${size} by ${size} nonogram`}
-          aria-busy={preparing}
-          onContextMenu={(event) => event.preventDefault()}
-          onPointerMove={(event) => {
-            const current = active.current;
-            if (!current || event.pointerId !== current.pointerId) return;
-            const cell = cellAt(event);
-            if (cell !== null && cell !== current.end) setStroke({ ...current, end: cell });
-          }}
-          onPointerUp={(event) => {
-            if (event.pointerId === active.current?.pointerId) finish(true);
-          }}
-          onPointerCancel={() => finish(false)}
-          onLostPointerCapture={() => finish(true)}
-        >
-          <div className="nonogram-corner" />
-          {clues.cols.map((clue, c) => (
-            <div
-              key={`c${c}`}
-              className={[
-                "nonogram-clue col",
-                lineMatches(clue, colOfGrid(marks, size, c)) ? "done" : "",
-                c === selectedCol ? "active" : "",
-                c % 5 === 4 && c < size - 1 ? "group-end" : "",
-              ].join(" ")}
-              style={{ gridColumn: c + 2, gridRow: 1 }}
-              aria-label={`Column ${c + 1} clue: ${clue.join(" ") || "0"}`}
-            >
-              {(clue.length ? clue : [0]).map((n, i) => (
-                <span key={i}>{n}</span>
-              ))}
-            </div>
-          ))}
-          {clues.rows.map((clue, r) => (
-            <div
-              key={`r${r}`}
-              className={[
-                "nonogram-clue row",
-                lineMatches(clue, rowOfGrid(marks, size, r)) ? "done" : "",
-                r === selectedRow ? "active" : "",
-                r % 5 === 4 && r < size - 1 ? "group-end" : "",
-              ].join(" ")}
-              style={{ gridColumn: 1, gridRow: r + 2 }}
-              aria-label={`Row ${r + 1} clue: ${clue.join(" ") || "0"}`}
-            >
-              {(clue.length ? clue : [0]).map((n, i) => (
-                <span key={i}>{n}</span>
-              ))}
-            </div>
-          ))}
-          {shown.map((mark, cell) => {
-            const r = Math.floor(cell / size);
-            const c = cell % size;
-            const classes = [
-              "nonogram-cell",
-              mark === 1 ? "filled" : mark === 2 ? "crossed" : "",
-              locked.has(cell) ? "given" : "",
-              cell === selected && !solved ? "selected" : "",
-              (r === selectedRow || c === selectedCol) && !solved ? "related" : "",
-              c % 5 === 4 && c < size - 1 ? "group-right" : "",
-              r % 5 === 4 && r < size - 1 ? "group-bottom" : "",
-              r === 0 ? "edge-top" : "",
-              c === 0 ? "edge-left" : "",
-              c === size - 1 ? "edge-right" : "",
-              r === size - 1 ? "edge-bottom" : "",
-            ];
-            return (
-              <button
-                key={cell}
-                ref={(element) => {
-                  cells.current[cell] = element;
-                }}
-                type="button"
-                data-cell={cell}
-                className={classes.filter(Boolean).join(" ")}
-                style={{ gridColumn: c + 2, gridRow: r + 2 }}
-                tabIndex={cell === (selected ?? 0) ? 0 : -1}
-                aria-label={`Row ${r + 1}, column ${c + 1}: ${
-                  mark === 1 ? "filled" : mark === 2 ? "crossed out" : "empty"
-                }${locked.has(cell) ? ", given" : ""}`}
-                onPointerDown={(event) => {
-                  if (solved || preparing || event.button > 2) return;
-                  if (event.button === 1) return;
-                  onSelect(cell);
-                  if (locked.has(cell)) return;
-                  const as = event.button === 2 ? "cross" : mode;
-                  board.current?.setPointerCapture(event.pointerId);
-                  setStroke({
-                    start: cell,
-                    end: cell,
-                    value: strokeValue(marks[cell], as),
-                    startMark: marks[cell],
-                    pointerId: event.pointerId,
-                  });
-                }}
-                onClick={(event) => {
-                  // Pointer input is handled by strokes; this is Enter/Space.
-                  if (event.detail !== 0) return;
-                  onSelect(cell);
-                  onToggle(cell);
-                }}
+    <div className="board-fit" style={{ "--board-ratio": (size + left) / (size + top) } as CSSProperties}>
+      <div className={`board-frame ${solved ? "complete" : ""}`}>
+        <div className="nonogram-wrap">
+          <div
+            ref={board}
+            className={`nonogram-board ${preparing ? "preparing" : ""} ${solved ? "solved" : ""}`}
+            style={style}
+            role="group"
+            aria-label={`${size} by ${size} nonogram`}
+            aria-busy={preparing}
+            onContextMenu={(event) => event.preventDefault()}
+            onPointerMove={(event) => {
+              const current = active.current;
+              if (!current || event.pointerId !== current.pointerId) return;
+              const cell = cellAt(event);
+              if (cell !== null && cell !== current.end) setStroke({ ...current, end: cell });
+            }}
+            onPointerUp={(event) => {
+              if (event.pointerId === active.current?.pointerId) finish(true);
+            }}
+            onPointerCancel={() => finish(false)}
+            onLostPointerCapture={() => finish(true)}
+          >
+            <div className="nonogram-corner" />
+            {clues.cols.map((clue, c) => (
+              <div
+                key={`c${c}`}
+                className={[
+                  "nonogram-clue col",
+                  lineMatches(clue, colOfGrid(marks, size, c)) ? "done" : "",
+                  c === selectedCol ? "active" : "",
+                  c % 5 === 4 && c < size - 1 ? "group-end" : "",
+                ].join(" ")}
+                style={{ gridColumn: c + 2, gridRow: 1 }}
+                aria-label={`Column ${c + 1} clue: ${clue.join(" ") || "0"}`}
               >
-                {mark === 2 && <X className="nonogram-x" aria-hidden="true" />}
-              </button>
-            );
-          })}
-          {solved && pictureSrc && (
-            <img
-              className="nonogram-picture"
-              src={pictureSrc}
-              alt={`The finished picture: ${game.pictureName ?? "your picture"}`}
-              style={{ gridColumn: `2 / span ${size}`, gridRow: `2 / span ${size}` }}
-            />
-          )}
-          {solved && (
-            <div
-              className="nonogram-celebration"
-              style={{ gridColumn: `2 / span ${size}`, gridRow: `2 / span ${size}` }}
-            >
-              <CompletionCelebration />
-            </div>
-          )}
+                {(clue.length ? clue : [0]).map((n, i) => (
+                  <span key={i}>{n}</span>
+                ))}
+              </div>
+            ))}
+            {clues.rows.map((clue, r) => (
+              <div
+                key={`r${r}`}
+                className={[
+                  "nonogram-clue row",
+                  lineMatches(clue, rowOfGrid(marks, size, r)) ? "done" : "",
+                  r === selectedRow ? "active" : "",
+                  r % 5 === 4 && r < size - 1 ? "group-end" : "",
+                ].join(" ")}
+                style={{ gridColumn: 1, gridRow: r + 2 }}
+                aria-label={`Row ${r + 1} clue: ${clue.join(" ") || "0"}`}
+              >
+                {(clue.length ? clue : [0]).map((n, i) => (
+                  <span key={i}>{n}</span>
+                ))}
+              </div>
+            ))}
+            {shown.map((mark, cell) => {
+              const r = Math.floor(cell / size);
+              const c = cell % size;
+              const classes = [
+                "nonogram-cell",
+                mark === 1 ? "filled" : mark === 2 ? "crossed" : "",
+                locked.has(cell) ? "given" : "",
+                cell === selected && !solved ? "selected" : "",
+                (r === selectedRow || c === selectedCol) && !solved ? "related" : "",
+                c % 5 === 4 && c < size - 1 ? "group-right" : "",
+                r % 5 === 4 && r < size - 1 ? "group-bottom" : "",
+                r === 0 ? "edge-top" : "",
+                c === 0 ? "edge-left" : "",
+                c === size - 1 ? "edge-right" : "",
+                r === size - 1 ? "edge-bottom" : "",
+              ];
+              return (
+                <button
+                  key={cell}
+                  ref={(element) => {
+                    cells.current[cell] = element;
+                  }}
+                  type="button"
+                  data-cell={cell}
+                  className={classes.filter(Boolean).join(" ")}
+                  style={{ gridColumn: c + 2, gridRow: r + 2 }}
+                  tabIndex={cell === (selected ?? 0) ? 0 : -1}
+                  aria-label={`Row ${r + 1}, column ${c + 1}: ${
+                    mark === 1 ? "filled" : mark === 2 ? "crossed out" : "empty"
+                  }${locked.has(cell) ? ", given" : ""}`}
+                  onPointerDown={(event) => {
+                    if (solved || preparing || event.button > 2) return;
+                    if (event.button === 1) return;
+                    onSelect(cell);
+                    if (locked.has(cell)) return;
+                    const as = event.button === 2 ? "cross" : mode;
+                    board.current?.setPointerCapture(event.pointerId);
+                    setStroke({
+                      start: cell,
+                      end: cell,
+                      value: strokeValue(marks[cell], as),
+                      startMark: marks[cell],
+                      pointerId: event.pointerId,
+                    });
+                  }}
+                  onClick={(event) => {
+                    // Pointer input is handled by strokes; this is Enter/Space.
+                    if (event.detail !== 0) return;
+                    onSelect(cell);
+                    onToggle(cell);
+                  }}
+                >
+                  {mark === 2 && <X className="nonogram-x" aria-hidden="true" />}
+                </button>
+              );
+            })}
+            {solved && pictureSrc && (
+              <img
+                className="nonogram-picture"
+                src={pictureSrc}
+                alt={`The finished picture: ${game.pictureName ?? "your picture"}`}
+                style={{ gridColumn: `2 / span ${size}`, gridRow: `2 / span ${size}` }}
+              />
+            )}
+            {solved && (
+              <div
+                className="nonogram-celebration"
+                style={{ gridColumn: `2 / span ${size}`, gridRow: `2 / span ${size}` }}
+              >
+                <CompletionCelebration />
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </div>

@@ -16,11 +16,12 @@
     "check:dots": "node scripts/dots-check.mjs",
     "check:mines": "node scripts/mines-check.mjs",
     "check:nonogram": "node scripts/nonogram-check.mjs",
-    "check:all": "npm run check:slide && npm run check:jigsaw && npm run check:sudoku && npm run check:cages && npm run check:garden && npm run check:mines && npm run check:nonogram && npm run check:pipes && npm run check:dots && npm run check:words && npm run check:daily && npm run check:guides",
+    "check:all": "npm run check:slide && npm run check:jigsaw && npm run check:sudoku && npm run check:cages && npm run check:garden && npm run check:mines && npm run check:nonogram && npm run check:pipes && npm run check:dots && npm run check:words && npm run check:daily && npm run check:guides && npm run check:layout",
     "check:pipes": "node scripts/pipes-check.mjs",
     "check:words": "node scripts/words-check.mjs",
     "check:daily": "node scripts/daily-check.mjs",
     "check:guides": "node scripts/guides-check.mjs",
+    "check:layout": "node scripts/layout-check.mjs",
     "check:offline": "node scripts/offline-check.mjs"
   },
   "dependencies": {

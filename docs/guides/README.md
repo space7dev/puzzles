@@ -21,7 +21,7 @@ Ten calm puzzles, each with its own guide: the rules, the controls, and how to s
 
 **Difficulty.** Each puzzle has Easy, Medium and Hard. The choice applies to your next puzzle, so you can change it at any time without losing the one in front of you.
 
-**Today's puzzle.** Every puzzle has a daily puzzle: switch between **Free play** and **Today's puzzle** at the top of the game, or start from the **Today** section on the home screen. Everyone gets the same puzzle on the same date, and a new one arrives at midnight. Your daily puzzle and your free-play puzzle are saved separately, so switching never loses either one.
+**Today's puzzle.** Every puzzle has a daily puzzle: switch between **Free play** and **Today's puzzle** at the top of the game, or press **Today** on the puzzle's card on the home screen (it turns green once today's is solved). Everyone gets the same puzzle on the same date, and a new one arrives at midnight. Your daily puzzle and your free-play puzzle are saved separately, so switching never loses either one.
 
 **Your streak and stats.** Solve at least one daily puzzle a day to grow your streak. A day you haven't played yet doesn't break it until the day is over. **Your stats** (from the home screen) shows puzzles solved, best and average times per difficulty, and a calendar of your daily puzzles. Best times only count puzzles finished without hints (or, in Mine Finder, without undoing a mistake).
 
@@ -32,3 +32,5 @@ Ten calm puzzles, each with its own guide: the rules, the controls, and how to s
 **Offline and installing.** Once the app has been opened, every puzzle works without a connection. Where your browser offers it, **Install** puts it on your home screen or desktop like an app (on iPhone and iPad: Share, then Add to Home Screen).
 
 **Sound** is off by default; turn it on in any puzzle's settings.
+
+**On a phone.** Each puzzle fills the screen, with its board as big as it fits. The settings (difficulty, pictures, helpers, New puzzle) open from the **Settings** button at the top; press **Done** to go back to the board. Upright tablets work the same way.

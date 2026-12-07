@@ -25,10 +25,6 @@
   border-color: var(--theme-border-strong, #a7b98c);
   box-shadow: 0 10px 28px #313d2612;
 }
-.game-card:focus-visible {
-  outline: 3px solid #8bae59;
-  outline-offset: 4px;
-}
 .game-card-top {
   display: flex;
   align-items: flex-start;

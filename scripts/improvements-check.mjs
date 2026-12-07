@@ -22,6 +22,8 @@ await page.getByRole("combobox", { name: "Shuffle difficulty" }).click();
 await page.getByRole("option", { name: /^Easy/ }).click();
 await page.getByRole("button", { name: "Sound off", exact: true }).click();
 await page.getByRole("button", { name: "Shuffle & play" }).click();
+// Let the shuffled tiles finish sliding before measuring one.
+await page.waitForTimeout(400);
 
 // Drag an adjacent tile toward the gap; a generated click must not move it twice.
 const before = await state();

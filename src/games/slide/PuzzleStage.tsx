@@ -3,6 +3,7 @@ import {
   Maximize2,
   MousePointer2,
   RotateCcw,
+  Shuffle,
   Sparkles,
   Timer,
   Undo2,
@@ -132,6 +133,13 @@ export function PuzzleStage({
           </>
         )}
       </div>
+      {/* Phones keep the settings in a sheet, so the start button is here too. */}
+      {puzzle.status === "ready" && (
+        <button className="primary-button stage-start" onClick={shuffle}>
+          <Shuffle size={18} />
+          {daily ? "Start today's puzzle" : "Shuffle & play"}
+        </button>
+      )}
       {puzzle.status === "solved" && !daily && (
         <CompletionActions onNext={onNext} onReplay={shuffle} />
       )}

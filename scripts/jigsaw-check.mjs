@@ -208,7 +208,7 @@ await page.screenshot({ path: "output/checks/jigsaw-hard.png", fullPage: true })
 await page.getByRole("link", { name: "All puzzles" }).click();
 await page.locator(".game-card-status").first().waitFor();
 assert.match(await page.locator(".game-card", { hasText: "Jigsaw" }).innerText(), /In progress/);
-assert.equal(await page.locator(".today-item", { hasText: "Jigsaw" }).count(), 1);
+assert.equal(await page.locator(".game-card", { hasText: "Jigsaw" }).locator(".game-card-daily").count(), 1);
 
 // Phone: the tray goes under the board; a touch drag places a piece; the layout fits.
 const touch = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 360, height: 800 } });

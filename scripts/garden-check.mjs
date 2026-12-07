@@ -147,7 +147,7 @@ assert.equal(await page.locator(".garden-cell").count(), 64);
 await page.getByRole("link", { name: "All puzzles" }).click();
 await page.locator(".game-card-status").first().waitFor();
 assert.match(await page.locator(".game-card", { hasText: "Garden Plots" }).innerText(), /In progress/);
-assert.equal(await page.locator(".today-item", { hasText: "Garden Plots" }).count(), 1);
+assert.equal(await page.locator(".game-card", { hasText: "Garden Plots" }).locator(".game-card-daily").count(), 1);
 
 // Phone: tap twice to plant; a touch drag crosses cells; layout fits.
 const touch = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 360, height: 800 } });

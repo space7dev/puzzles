@@ -1,5 +1,5 @@
-import { Suspense, useEffect, useState } from "react";
-import { BookOpen, CalendarDays, ChevronLeft, Heart, Puzzle, Shuffle } from "lucide-react";
+import { Suspense, useEffect, useRef, useState } from "react";
+import { BookOpen, CalendarDays, ChevronLeft, Puzzle, Settings2, Shuffle } from "lucide-react";
 import { GameHub } from "./components/GameHub";
 import { StatsPage } from "./components/StatsPage";
 import { HelpModal } from "./components/HelpModal";
@@ -11,6 +11,9 @@ import { ThemeToggle } from "./components/ThemeToggle";
 import { findGame, gameHref } from "./games/registry";
 import { useHashRoute } from "./hooks/useHashRoute";
 
+/** Screens where a game's settings open as a sheet (as in fit.css). */
+const COMPACT = "(max-width: 760px), (max-width: 1000px) and (orientation: portrait)";
+
 /** App shell: header, routing between the home screen and each game. */
 export default function App() {
   const route = useHashRoute();
@@ -19,6 +22,10 @@ export default function App() {
   const [help, setHelp] = useState(false);
   /** The open player guide, if any. */
   const [guide, setGuide] = useState<string | null>(null);
+  /** Phones only: the game's settings open as a sheet over the board. */
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const settingsButton = useRef<HTMLButtonElement>(null);
+  const doneButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     document.title = game
@@ -28,12 +35,46 @@ export default function App() {
         : "Piece by Piece — Calm puzzles";
     setHelp(false);
     setGuide(null);
-    window.scrollTo(0, 0);
+    setSettingsOpen(false);
   }, [game, daily, route.page]);
+
+  // The sheet only exists on phones and upright tablets; close it if the screen changes.
+  useEffect(() => {
+    const compact = window.matchMedia(COMPACT);
+    const close = () => !compact.matches && setSettingsOpen(false);
+    compact.addEventListener("change", close);
+    return () => compact.removeEventListener("change", close);
+  }, []);
+
+  useEffect(() => {
+    if (!settingsOpen) return;
+    doneButton.current?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeSettings();
+    };
+    // Starting a new puzzle from the sheet goes straight back to the board.
+    const onClick = (event: MouseEvent) => {
+      if ((event.target as Element | null)?.closest(".control-panel .primary-button"))
+        setSettingsOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    document.addEventListener("click", onClick);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("click", onClick);
+    };
+  }, [settingsOpen]);
+
+  function closeSettings() {
+    setSettingsOpen(false);
+    settingsButton.current?.focus();
+  }
+
+  const page = game ? "game" : route.page === "stats" ? "stats" : "home";
 
   const Help = game?.Help ?? HubHelp;
   return (
-    <div className="app-shell">
+    <div className={`app-shell page-${page}${settingsOpen ? " settings-open" : ""}`}>
       <header>
         <a className="brand" href="#/">
           <span className="brand-icon">
@@ -56,27 +97,47 @@ export default function App() {
           <>
             <nav className="game-nav" aria-label="Puzzle navigation">
               <div className="game-nav-start">
-                <a href="#/">
-                  <ChevronLeft size={15} /> All puzzles
+                {/* Phones show shorter words; the full names stay as the labels. */}
+                <a href="#/" aria-label="All puzzles">
+                  <ChevronLeft size={15} /> <span className="nav-long">All puzzles</span>
+                  <span className="nav-short">All</span>
                 </a>
-                <button type="button" className="guide-button" onClick={() => setGuide(game.guide)}>
-                  <BookOpen size={14} /> Guide
+                <button
+                  type="button"
+                  className="guide-button"
+                  aria-label="Guide"
+                  onClick={() => setGuide(game.guide)}
+                >
+                  <BookOpen size={14} /> <span className="nav-long">Guide</span>
                 </button>
               </div>
               <div className="mode-switch play-mode" aria-label="Puzzle type">
                 <a
                   href={gameHref(game.id)}
+                  aria-label="Free play"
                   aria-current={daily ? undefined : "page"}
                 >
-                  <Shuffle size={14} /> Free play
+                  <Shuffle size={14} /> <span className="nav-long">Free play</span>
+                  <span className="nav-short">Free</span>
                 </a>
                 <a
                   href={gameHref(game.id, true)}
+                  aria-label="Today's puzzle"
                   aria-current={daily ? "page" : undefined}
                 >
-                  <CalendarDays size={14} /> Today's puzzle
+                  <CalendarDays size={14} /> <span className="nav-long">Today's puzzle</span>
+                  <span className="nav-short">Today</span>
                 </a>
               </div>
+              <button
+                ref={settingsButton}
+                type="button"
+                className="settings-button"
+                aria-expanded={settingsOpen}
+                onClick={() => setSettingsOpen(true)}
+              >
+                <Settings2 size={15} /> Settings
+              </button>
             </nav>
             <Suspense
               fallback={
@@ -87,7 +148,7 @@ export default function App() {
             >
               <game.Component
                 key={`${game.id}:${daily}`}
-                keyboardBlocked={help || guide !== null}
+                keyboardBlocked={help || guide !== null || settingsOpen}
                 daily={daily}
               />
             </Suspense>
@@ -97,19 +158,18 @@ export default function App() {
         ) : (
           <GameHub />
         )}
-        <div className="bottom-note">
-          <span className="note-star">✳</span>
-          <span>No rush. No pressure. Just the next piece.</span>
-          <span className="note-line" />
-          <span>MADE FOR YOUR MOMENT OF CALM</span>
-        </div>
       </main>
-      <footer>
-        <span>A fresh perspective, one piece at a time.</span>
-        <span>
-          Made for curious minds <Heart size={13} />
-        </span>
-      </footer>
+      {settingsOpen && (
+        <>
+          <div className="settings-scrim" onClick={closeSettings} />
+          <div className="settings-bar">
+            <strong>{game?.name} settings</strong>
+            <button ref={doneButton} type="button" className="primary-button" onClick={closeSettings}>
+              Done
+            </button>
+          </div>
+        </>
+      )}
       {help && (
         <HelpModal
           onClose={() => setHelp(false)}

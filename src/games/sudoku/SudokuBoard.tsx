@@ -37,66 +37,68 @@ export function SudokuBoard({
 
   const selectedValue = selected !== null ? values[selected] : 0;
   return (
-    <div className={`board-frame ${solved ? "complete" : ""}`}>
-      <div
-        ref={board}
-        className={`sudoku-board ${preparing ? "preparing" : ""}`}
-        role="group"
-        aria-label="Sudoku board"
-        aria-busy={preparing}
-      >
-        {values.map((value, cell) => {
-          const row = rowOf(cell);
-          const col = colOf(cell);
-          const related =
-            selected !== null &&
-            cell !== selected &&
-            (rowOf(selected) === row ||
-              colOf(selected) === col ||
-              boxOf(selected) === boxOf(cell));
-          const classes = [
-            "sudoku-cell",
-            givens[cell] ? "given" : value ? "entry" : "",
-            cell === selected && !solved ? "selected" : "",
-            related && !solved ? "related" : "",
-            value && value === selectedValue && cell !== selected && !solved
-              ? "same-digit"
-              : "",
-            conflicts.has(cell) ? "conflict" : "",
-            col % 3 === 2 && col < 8 ? "box-right" : "",
-            row % 3 === 2 && row < 8 ? "box-bottom" : "",
-          ];
-          const marks = DIGITS.filter((d) => notes[cell] & (1 << d));
-          return (
-            <button
-              key={cell}
-              ref={(element) => {
-                cells.current[cell] = element;
-              }}
-              type="button"
-              className={classes.filter(Boolean).join(" ")}
-              tabIndex={cell === focusCell ? 0 : -1}
-              aria-current={cell === selected ? "true" : undefined}
-              aria-label={`Row ${row + 1}, column ${col + 1}: ${
-                value || "empty"
-              }${givens[cell] ? ", given" : ""}${
-                conflicts.has(cell) ? ", conflict" : ""
-              }${!value && marks.length ? `, notes ${marks.join(" ")}` : ""}`}
-              onClick={() => onSelect(cell)}
-            >
-              {value ? (
-                <span className="sudoku-digit">{value}</span>
-              ) : marks.length ? (
-                <span className="sudoku-notes" aria-hidden="true">
-                  {DIGITS.map((d) => (
-                    <span key={d}>{notes[cell] & (1 << d) ? d : ""}</span>
-                  ))}
-                </span>
-              ) : null}
-            </button>
-          );
-        })}
-        {solved && <CompletionCelebration />}
+    <div className="board-fit">
+      <div className={`board-frame ${solved ? "complete" : ""}`}>
+        <div
+          ref={board}
+          className={`sudoku-board ${preparing ? "preparing" : ""}`}
+          role="group"
+          aria-label="Sudoku board"
+          aria-busy={preparing}
+        >
+          {values.map((value, cell) => {
+            const row = rowOf(cell);
+            const col = colOf(cell);
+            const related =
+              selected !== null &&
+              cell !== selected &&
+              (rowOf(selected) === row ||
+                colOf(selected) === col ||
+                boxOf(selected) === boxOf(cell));
+            const classes = [
+              "sudoku-cell",
+              givens[cell] ? "given" : value ? "entry" : "",
+              cell === selected && !solved ? "selected" : "",
+              related && !solved ? "related" : "",
+              value && value === selectedValue && cell !== selected && !solved
+                ? "same-digit"
+                : "",
+              conflicts.has(cell) ? "conflict" : "",
+              col % 3 === 2 && col < 8 ? "box-right" : "",
+              row % 3 === 2 && row < 8 ? "box-bottom" : "",
+            ];
+            const marks = DIGITS.filter((d) => notes[cell] & (1 << d));
+            return (
+              <button
+                key={cell}
+                ref={(element) => {
+                  cells.current[cell] = element;
+                }}
+                type="button"
+                className={classes.filter(Boolean).join(" ")}
+                tabIndex={cell === focusCell ? 0 : -1}
+                aria-current={cell === selected ? "true" : undefined}
+                aria-label={`Row ${row + 1}, column ${col + 1}: ${
+                  value || "empty"
+                }${givens[cell] ? ", given" : ""}${
+                  conflicts.has(cell) ? ", conflict" : ""
+                }${!value && marks.length ? `, notes ${marks.join(" ")}` : ""}`}
+                onClick={() => onSelect(cell)}
+              >
+                {value ? (
+                  <span className="sudoku-digit">{value}</span>
+                ) : marks.length ? (
+                  <span className="sudoku-notes" aria-hidden="true">
+                    {DIGITS.map((d) => (
+                      <span key={d}>{notes[cell] & (1 << d) ? d : ""}</span>
+                    ))}
+                  </span>
+                ) : null}
+              </button>
+            );
+          })}
+          {solved && <CompletionCelebration />}
+        </div>
       </div>
     </div>
   );
