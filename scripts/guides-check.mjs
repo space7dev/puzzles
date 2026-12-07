@@ -24,6 +24,9 @@ const games = [
   ["nonogram", "Nonogram"],
   ["pipes", "Pipe Connect"],
   ["dots", "Link the Dots"],
+  ["bridges", "Number Bridges"],
+  ["light", "Lamplight"],
+  ["sums", "Cross Sums"],
   ["words", "Word Search"],
 ];
 const dialog = (p = page) => p.getByRole("dialog");
@@ -114,6 +117,6 @@ await phone.close();
 
 assert.deepEqual(errors, []);
 console.log(
-  "PASS: guide button on all 10 games, keys blocked while open, focus trap, links between guides with Back, How to play → guide, home → index, phone layout and diagrams; no browser errors.",
+  "PASS: guide button on all 13 games, keys blocked while open, focus trap, links between guides with Back, How to play → guide, home → index, phone layout and diagrams; no browser errors.",
 );
 await browser.close();

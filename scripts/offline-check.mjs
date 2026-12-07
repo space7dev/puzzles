@@ -63,8 +63,8 @@ assert.equal(await page.evaluate(() => window.__prompted), true, "Install opens 
 await context.setOffline(true);
 await page.reload();
 await page.locator(".game-card").first().waitFor();
-assert.equal(await page.locator(".game-card").count(), 10);
-assert.equal(await page.locator(".game-card-daily").count(), 10);
+assert.equal(await page.locator(".game-card").count(), 13);
+assert.equal(await page.locator(".game-card-daily").count(), 13);
 const screens = [
   ["#/slide", ".puzzle-board, .board-frame", 1],
   ["#/jigsaw", ".jigsaw-piece", 16],
@@ -75,6 +75,9 @@ const screens = [
   ["#/nonogram", ".nonogram-cell", 25],
   ["#/pipes", ".pipes-cell", 25],
   ["#/dots", ".dots-cell", 25],
+  ["#/bridges", ".bridges-hit", 8],
+  ["#/light", ".light-cell", 20],
+  ["#/sums", ".sums-cell", 10],
   ["#/words", ".words-cell", 64],
   ["#/words/daily", ".words-cell", 121],
   ["#/stats", ".stat-tile", 4],

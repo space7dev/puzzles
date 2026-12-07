@@ -1,5 +1,5 @@
 import { lazy } from "react";
-import { Calculator, Flag, Flower2, Grid2x2Check, Grid3X3, Move, Puzzle, Route as RouteIcon, TextSearch, Waypoints } from "lucide-react";
+import { Calculator, Flag, Flower2, Grid2x2Check, Grid3X3, Lamp, Move, Network, Puzzle, Route as RouteIcon, Sigma, TextSearch, Waypoints } from "lucide-react";
 import { SlideHelp } from "./slide/Help";
 import { JigsawHelp } from "./jigsaw/Help";
 import { SudokuHelp } from "./sudoku/Help";
@@ -9,6 +9,9 @@ import { MinesHelp } from "./mines/Help";
 import { NonogramHelp } from "./nonogram/Help";
 import { PipesHelp } from "./pipes/Help";
 import { DotsHelp } from "./dots/Help";
+import { BridgesHelp } from "./bridges/Help";
+import { LightHelp } from "./light/Help";
+import { SumsHelp } from "./sums/Help";
 import { WordsHelp } from "./words/Help";
 import type {
   GameDefinition,
@@ -91,6 +94,22 @@ export const games: readonly GameDefinition[] = [
     Help: CagesHelp,
   },
   {
+    id: "sums",
+    guide: "cross-sums",
+    name: "Cross Sums",
+    category: "Logic",
+    tagline: "Fill the runs with digits that add up to their clues, none twice in a run.",
+    details: "5×5 to 8×8 · No guessing needed",
+    icon: Sigma,
+    saveKeys: ["game:sums"],
+    progress: (saved) =>
+      playingOrSolved(
+        (saved as { game?: { status?: unknown } } | undefined)?.game?.status,
+      ),
+    Component: lazy(() => import("./sums/SumsGame")),
+    Help: SumsHelp,
+  },
+  {
     id: "garden",
     guide: "garden-plots",
     name: "Garden Plots",
@@ -105,6 +124,22 @@ export const games: readonly GameDefinition[] = [
       ),
     Component: lazy(() => import("./garden/GardenGame")),
     Help: GardenHelp,
+  },
+  {
+    id: "light",
+    guide: "lamplight",
+    name: "Lamplight",
+    category: "Logic",
+    tagline: "Place lamps until every square is lit, with no lamp shining on another.",
+    details: "7×7 to 13×13 · No guessing needed",
+    icon: Lamp,
+    saveKeys: ["game:light"],
+    progress: (saved) =>
+      playingOrSolved(
+        (saved as { game?: { status?: unknown } } | undefined)?.game?.status,
+      ),
+    Component: lazy(() => import("./light/LightGame")),
+    Help: LightHelp,
   },
   {
     id: "mines",
@@ -174,6 +209,22 @@ export const games: readonly GameDefinition[] = [
       ),
     Component: lazy(() => import("./dots/DotsGame")),
     Help: DotsHelp,
+  },
+  {
+    id: "bridges",
+    guide: "number-bridges",
+    name: "Number Bridges",
+    category: "Spatial",
+    tagline: "Join the islands with bridges until each has its number, all in one network.",
+    details: "7×7 to 12×12 · No guessing needed",
+    icon: Network,
+    saveKeys: ["game:bridges"],
+    progress: (saved) =>
+      playingOrSolved(
+        (saved as { game?: { status?: unknown } } | undefined)?.game?.status,
+      ),
+    Component: lazy(() => import("./bridges/BridgesGame")),
+    Help: BridgesHelp,
   },
   {
     id: "words",

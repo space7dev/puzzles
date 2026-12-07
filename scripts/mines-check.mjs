@@ -97,7 +97,7 @@ assert.equal(s.size, 14);
 assert.equal(s.status, "ready");
 await page.getByRole("link", { name: "All puzzles" }).click();
 await page.locator(".game-card", { hasText: "Mine Finder" }).waitFor();
-assert.equal(await page.locator(".game-card").count(), 10);
+assert.equal(await page.locator(".game-card").count(), 13);
 
 // Touch: a long press places a flag; a tap opens.
 const touch = await browser.newContext({

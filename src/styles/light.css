@@ -1,0 +1,116 @@
+/* Lamplight board. Loaded with the game. */
+.light-board {
+  --glow: #f6c94c;
+  --white: var(--theme-surface, #fdfdf9);
+  --lit: color-mix(in srgb, var(--glow) 34%, var(--white));
+  --wall: #35402f;
+  --grid: rgba(61, 74, 53, 0.16);
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n, 7), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--n, 7), minmax(0, 1fr));
+  aspect-ratio: 1;
+  container-type: inline-size;
+  border: 2px solid var(--wall);
+  border-radius: 6px;
+  background: var(--white);
+  overflow: hidden;
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: opacity 0.25s;
+}
+:root[data-theme="dark"] .light-board {
+  --glow: #f0c24a;
+  --white: #3a4739;
+  --lit: color-mix(in srgb, var(--glow) 52%, var(--white));
+  --wall: #0b0f0b;
+  --grid: rgba(232, 237, 223, 0.14);
+}
+.light-board.preparing {
+  opacity: 0.45;
+}
+.light-cell,
+.light-wall {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  border-right: 1px solid var(--grid);
+  border-bottom: 1px solid var(--grid);
+}
+.light-cell {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.25s;
+}
+.light-cell:disabled {
+  cursor: default;
+  opacity: 1;
+}
+.light-cell.lit {
+  background: var(--lit);
+}
+.light-wall {
+  display: grid;
+  place-items: center;
+  background: var(--wall);
+  color: #f5f3e8;
+  font-family: "Manrope", sans-serif;
+  font-size: calc(46cqi / var(--n));
+  font-weight: 750;
+  transition: color 0.2s;
+}
+/* A number with exactly its lamps fades; too many turns red. */
+.light-wall.done {
+  color: color-mix(in srgb, #f5f3e8 40%, var(--wall));
+}
+.light-wall.over {
+  color: #ff9c86;
+}
+.light-lamp {
+  width: 58%;
+  height: 58%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 34%, #fffbe9 0 18%, var(--glow) 55%, #d59a1c 100%);
+  box-shadow: 0 0 0 1.5px #b67f12, 0 0 12px color-mix(in srgb, var(--glow) 80%, transparent);
+}
+.light-cell.clash .light-lamp {
+  background: radial-gradient(circle at 38% 34%, #ffe9e4 0 18%, #ee7a64 55%, #b8442e 100%);
+  box-shadow: 0 0 0 1.5px #a33a25, 0 0 10px #ee7a6488;
+}
+.light-dot {
+  width: 16%;
+  height: 16%;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--theme-text, #3d4a35) 45%, transparent);
+}
+.light-cell.selected {
+  box-shadow: inset 0 0 0 2.5px var(--theme-accent, #5e783e);
+}
+.light-cell:focus-visible {
+  outline: 3px solid #8bae59;
+  outline-offset: -3px;
+  z-index: 3;
+}
+.light-tools {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+.light-tools .tool-button {
+  flex: 1;
+}
+.light-board .celebration {
+  bottom: 50%;
+  transform: translate(-50%, 50%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .light-cell,
+  .light-wall {
+    transition: none;
+  }
+}

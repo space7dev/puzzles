@@ -7,6 +7,8 @@ export type NumberPadProps = {
   max?: number;
   /** How many of each number are on the board (index 1..max). */
   counts: number[];
+  /** Show how many of each number are left (Sudoku-style puzzles, where each appears max times). */
+  showLeft?: boolean;
   notesMode: boolean;
   disabled: boolean;
   canUndo: boolean;
@@ -21,6 +23,7 @@ export type NumberPadProps = {
 export function NumberPad({
   max = 9,
   counts,
+  showLeft = true,
   notesMode,
   disabled,
   canUndo,
@@ -40,13 +43,13 @@ export function NumberPad({
             <button
               key={digit}
               type="button"
-              className={left === 0 ? "done" : ""}
+              className={showLeft && left === 0 ? "done" : ""}
               disabled={disabled}
-              aria-label={`${notesMode ? "Note" : "Enter"} ${digit}, ${left} left`}
+              aria-label={`${notesMode ? "Note" : "Enter"} ${digit}${showLeft ? `, ${left} left` : ""}`}
               onClick={() => onDigit(digit)}
             >
               <strong>{digit}</strong>
-              <small aria-hidden="true">{left}</small>
+              {showLeft && <small aria-hidden="true">{left}</small>}
             </button>
           );
         })}

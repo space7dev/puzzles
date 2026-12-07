@@ -1,6 +1,6 @@
 # Piece by Piece: puzzle guides
 
-Ten calm puzzles, each with its own guide: the rules, the controls, and how to solve it, from your first moves to the clever ones.
+Thirteen calm puzzles, each with its own guide: the rules, the controls, and how to solve it, from your first moves to the clever ones.
 
 | Puzzle | In one line |
 | --- | --- |
@@ -8,16 +8,19 @@ Ten calm puzzles, each with its own guide: the rules, the controls, and how to s
 | [Jigsaw](jigsaw.md) | Drag interlocking pieces into place to rebuild a photo |
 | [Sudoku](sudoku.md) | 1 to 9 in every row, column and box |
 | [Math Cages](math-cages.md) | Every cage's numbers make its target |
+| [Cross Sums](cross-sums.md) | Every run of digits adds up to its clue |
 | [Garden Plots](garden-plots.md) | One flower per row, column and bed, none touching |
+| [Lamplight](lamplight.md) | Light every square, no lamp shining on another |
 | [Mine Finder](mine-finder.md) | Use the number clues to find every mine |
 | [Nonogram](nonogram.md) | Fill cells to match the clues and uncover a picture |
 | [Pipe Connect](pipe-connect.md) | Turn tiles until water reaches every pipe |
 | [Link the Dots](link-the-dots.md) | Join every pair of dots, filling the whole board |
+| [Number Bridges](number-bridges.md) | Join the islands with the right number of bridges |
 | [Word Search](word-search.md) | Find the themed words hidden in the grid |
 
 ## Things every puzzle shares
 
-**No guessing, ever.** Every logic puzzle here (Sudoku, Math Cages, Garden Plots, Mine Finder, Nonogram) is checked before you see it: a solver that reasons like a person has to finish it without guessing. So there is always exactly one answer, and there is always a next step you can work out. If you feel stuck, there is something you haven't spotted yet, not a coin toss. Link the Dots boards are checked too: a solver tries every way of filling the board and keeps only boards with exactly one.
+**No guessing, ever.** Every logic puzzle here (Sudoku, Math Cages, Cross Sums, Garden Plots, Lamplight, Mine Finder, Nonogram, Number Bridges) is checked before you see it: a solver that reasons like a person has to finish it without guessing. So there is always exactly one answer, and there is always a next step you can work out. If you feel stuck, there is something you haven't spotted yet, not a coin toss. Link the Dots boards are checked too: a solver tries every way of filling the board and keeps only boards with exactly one.
 
 **Difficulty.** Each puzzle has Easy, Medium and Hard. The choice applies to your next puzzle, so you can change it at any time without losing the one in front of you.
 

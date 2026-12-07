@@ -8,11 +8,14 @@ A small collection of calm puzzle games built with React and TypeScript. Everyth
 - **Jigsaw**: drag interlocking pieces into place to rebuild a picture (16, 36 or 64 pieces, from the same picture library).
 - **Sudoku**: easy, medium and hard puzzles, generated in the browser.
 - **Math Cages**: fill a 4×4 to 6×6 grid so every row and column holds each number once and every outlined cage makes its target (add, subtract, multiply or divide).
+- **Cross Sums**: fill the runs of a number crossword with digits that add up to their clues, no digit twice in a run.
 - **Garden Plots**: plant one flower in every row, column and garden bed, with no two flowers touching.
+- **Lamplight**: place lamps until every white square is lit, with no lamp shining on another and every numbered wall's count met.
 - **Mine Finder**: find the hidden mines from the number clues; every field can be cleared without guessing.
 - **Nonogram**: fill cells to match row and column clues and uncover a picture, either a random pattern or one made from your own photos.
 - **Pipe Connect**: turn tiles until water flows from the spring to every pipe.
 - **Link the Dots**: join every pair of matching dots with lines that don't cross and together fill the whole board.
+- **Number Bridges**: join numbered islands with bridges until each has its number and they all form one network.
 - **Word Search**: find themed words hidden in a letter grid.
 
 **New to a puzzle?** The [player guides](docs/guides/README.md) explain the rules, the controls and how to solve each one, from first moves to the clever ones. In the app, open them with **Guide** at the top of any puzzle (or **Read the full guide** in How to play). The app renders these same files, so editing a guide here updates it in the app too.
@@ -24,7 +27,7 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite. Every page fits the window with no scrolling, on desktops, tablets and phones. The home screen shows today's progress and a card for each game, with a **Today** button for its daily puzzle; each game has its own address (`/#/slide`, `/#/jigsaw`, `/#/sudoku`, `/#/cages`, `/#/garden`, `/#/mines`, `/#/nonogram`, `/#/pipes`, `/#/dots`, `/#/words`), its daily puzzle adds `/daily` (`/#/sudoku/daily`), and your stats are at `/#/stats`.
+Open the local URL printed by Vite. Every page fits the window with no scrolling, on desktops, tablets and phones. The home screen shows today's progress and a card for each game, with a **Today** button for its daily puzzle; each game has its own address (`/#/slide`, `/#/jigsaw`, `/#/sudoku`, `/#/cages`, `/#/sums`, `/#/garden`, `/#/light`, `/#/mines`, `/#/nonogram`, `/#/pipes`, `/#/dots`, `/#/bridges`, `/#/words`), its daily puzzle adds `/daily` (`/#/sudoku/daily`), and your stats are at `/#/stats`.
 
 | Command | What it does |
 | --- | --- |
@@ -40,6 +43,9 @@ Open the local URL printed by Vite. Every page fits the window with no scrolling
 | `npm run check:nonogram` | Browser checks for Nonogram, including picture puzzles (needs `npm run dev`) |
 | `npm run check:pipes` | Browser checks for Pipe Connect, including touch long-press (needs `npm run dev`) |
 | `npm run check:dots` | Browser checks for Link the Dots, including keyboard drawing and touch drag (needs `npm run dev`) |
+| `npm run check:bridges` | Browser checks for Number Bridges, including keyboard building and touch drag (needs `npm run dev`) |
+| `npm run check:light` | Browser checks for Lamplight, including keyboard marks and a dark-mode phone (needs `npm run dev`) |
+| `npm run check:sums` | Browser checks for Cross Sums, including notes and the combinations helper (needs `npm run dev`) |
 | `npm run check:words` | Browser checks for Word Search, including touch drag (needs `npm run dev`) |
 | `npm run check:daily` | Browser checks for daily puzzles, streaks and the stats page (needs `npm run dev`) |
 | `npm run check:guides` | Browser checks for the in-app guides on every puzzle, including phone layout (needs `npm run dev`) |
@@ -123,6 +129,38 @@ Drag from a dot to the other dot of the same colour and number. Lines go up, dow
 
 Every board has exactly one answer. The generator starts from random dominoes and keeps joining the shortest path to a neighbouring path end, as long as the joined path never runs alongside itself. Random paths that touch themselves almost always leave a second way to fill the board (in a test, 6 of 769 such 7×7 boards had one answer). Boards whose paths don't touch themselves usually have one answer. A solver then grows every path from both of its dots, always at the end with the fewest choices, and prunes a step that leaves an empty square with fewer than two ways in, a pair whose ends can no longer meet, or an empty pocket that no pair can reach. It keeps a board only if it finds exactly one answer. The unit tests check that answer count against an independent brute force. Generation takes about 1 ms for Medium and 5 ms for Hard typically (rarely up to about 0.3 s), behind a short "Preparing…" state. It's an original take on the classic path-linking puzzle type, with its own name and look.
 
+## Number Bridges
+
+Drag from an island towards another to build a bridge; drag the same way again for a double, and a third time to take it away. Tapping a bridge does the same. Bridges run straight along rows and columns, can't cross, and two islands share at most two. An island turns green with exactly its number and gets a red ring with too many. Keyboard: arrows move between islands, Shift+arrow builds a bridge that way, Delete clears the island's bridges. A hint fixes one bridge, a wrong one first.
+
+- **Easy**: 7×7 with 8 to 12 islands.
+- **Medium**: 9×9 with 14 to 20 islands (also the daily puzzle).
+- **Hard**: 12×12 with 24 to 34 islands.
+
+Boards grow from one island: a bridge goes out from a random island in a random direction to a new island, never crossing or touching what's there, and a few extra bridges close loops. Each island's number is the bridges it ended up with. A solver keeps each link's possible bridge count (0 to 2) and narrows it with the reasoning a person uses: an island's number against what its links can still carry, bridges ruling out the links they cross, and no group of islands closing itself off. A board is kept only if that reasoning alone finds the answer, and a full search confirms there's no other. About half of all layouts qualify, so a board takes a millisecond or two. The unit tests check the solver's answer count against brute force on random small boards.
+
+## Lamplight
+
+Tap a white square for a lamp, again for a dot (a note that no lamp goes there), again to clear; right-click marks a dot. Lit squares glow, a lamp shining on another turns red, and a numbered wall fades when it has exactly its lamps beside it. Keyboard: arrows move (skipping walls), L places a lamp, X a dot, Delete clears, Enter cycles. A hint fixes one square.
+
+- **Easy**: 7×7, solvable with the basic moves (lamps darken their lines, numbers that are full or need all their sides, squares with one way to be lit).
+- **Medium**: 10×10 with fewer numbers; may need thinking one step ahead (also the daily puzzle).
+- **Hard**: 13×13.
+
+Walls are laid with a half-turn symmetry, the board is lit with random lamps, and every wall gets its number. Numbers are then removed one at a time, in random order, as long as the board still has one answer that the solver finds without guessing. Its "one step ahead" reasoning tries a lamp or a dot on each open square and rules out any that breaks a rule further on. The quick basic check runs first, so the slower one is needed only when it runs dry: a Hard board takes about 30 ms typically and under 0.3 s at worst. The unit tests check the solver against brute force on random small boards, with and without the step ahead.
+
+## Cross Sums
+
+Select a white square and tap a number (or type it). **Notes** pencils in possibilities, and entering a digit removes it from the notes along both of its runs. A digit repeated in a run turns red; a clue fades when its run is right and turns red when it can't add up. **Show combinations** (a helper, on by default) lists the digit sets that could still make the selected square's runs. Keyboard: arrows move (skipping dark squares), 1 to 9 enter, N toggles notes, Delete erases.
+
+- **Easy**: 5×5 playing squares, runs of 2 to 4.
+- **Medium**: 7×7, runs up to 5 (also the daily puzzle).
+- **Hard**: 8×8.
+
+The solver works like a person with the combination tables: for each run, only digit sets that make its sum and can actually be placed survive, and each square keeps only the digits that appear in one of those placements. A board is kept only if that alone fills every square, so it never needs a guess. Random fillings rarely qualify, so the generator repairs them: while the solver finds a second answer, it changes a digit where the two answers differ, and while the board needs a guess, it changes a digit that the combinations couldn't settle. Boards with plenty of walls (about 30%) and runs of at most 5 settle far more often than open ones. Generation takes about 40 to 150 ms typically and under half a second at worst. The unit tests check the solver against brute force on random small boards.
+
+These three are original takes on classic puzzle types (bridge-building, lighting and number-crossword puzzles), with their own names and look.
+
 ## Word Search
 
 Drag from a word's first letter to its last, or tap the first letter and then the last (either way round). Keyboard: arrows move, Enter marks each end, Escape cancels. A hint highlights the first letter of a word. Choose one of eight themes or "Surprise me".
@@ -135,7 +173,7 @@ Every solved puzzle ends with a celebration over the board: fireworks, confetti,
 
 ## Daily puzzles and stats
 
-Every game has a **daily puzzle**: switch between **Free play** and **Today's puzzle** at the top of any game, or press **Today** on the game's card on the home screen. The puzzle comes from a seed made from the game and the date, so everyone gets the same one on the same (local) date, with no server, and a new one arrives at midnight. Daily puzzles use fixed settings: Sudoku medium, Math Cages 5×5, Garden Plots 7×7, Mine Finder medium (the middle cell starts open), Nonogram 10×10, Pipe Connect 7×7, Link the Dots 7×7, Word Search medium with a theme chosen by the date, Sliding Picture 4×4 with one of the sample photos, and Jigsaw with 36 pieces of a sample photo. The daily puzzle is saved separately from free play, so you can switch back and forth without losing either one.
+Every game has a **daily puzzle**: switch between **Free play** and **Today's puzzle** at the top of any game, or press **Today** on the game's card on the home screen. The puzzle comes from a seed made from the game and the date, so everyone gets the same one on the same (local) date, with no server, and a new one arrives at midnight. Daily puzzles use fixed settings: Sudoku medium, Math Cages 5×5, Cross Sums 7×7, Garden Plots 7×7, Lamplight 10×10, Mine Finder medium (the middle cell starts open), Nonogram 10×10, Pipe Connect 7×7, Link the Dots 7×7, Number Bridges 9×9, Word Search medium with a theme chosen by the date, Sliding Picture 4×4 with one of the sample photos, and Jigsaw with 36 pieces of a sample photo. The daily puzzle is saved separately from free play, so you can switch back and forth without losing either one.
 
 **Your stats** (`/#/stats`) counts every puzzle you finish: totals, solves, and best and average times per game and difficulty or size. It also shows your **streak** (days in a row with at least one daily puzzle solved; today not being done yet doesn't break it) and a five-week calendar of daily puzzles. Best times only count puzzles finished without hints or undone mistakes. A solve is never counted twice, even after a reload or with two tabs open. Stats can be reset from the stats page (it asks for a second tap).
 

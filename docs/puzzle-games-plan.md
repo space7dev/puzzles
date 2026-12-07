@@ -148,5 +148,6 @@ export type GameDefinition<State, Settings> = {
 | 5 | Stats, streaks, a **daily puzzle** for each game (same seed for everyone on a date, works offline) **(done)** | Gives players a reason to come back |
 | 6 | Bigger games: **Jigsaw** **(done)**, **Math Cages** **(done)**, **Letter Wheel**, **Link the Dots** **(done)** |
 | 6b | **Garden Plots** (one flower per row, column and bed; none touching) **(done)** | Added on request; a daily-friendly logic puzzle | Larger projects on a stable base |
+| 7 | **Number Bridges**, **Lamplight**, **Cross Sums** (original takes on bridge-building, lighting and number-crossword puzzles) **(done)** | Requested together; each board has one answer found without guessing |
 
 **If you want only three new games:** Sudoku, Mine-finding and Nonogram. Together with the sliding puzzle they cover the biggest audiences, share most of their code (grid, solver, generation off the main thread), and Nonogram keeps the "your own pictures" idea alive.

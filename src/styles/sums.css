@@ -1,0 +1,162 @@
+/* Cross Sums board. Loaded with the game. */
+.sums-workspace .settings {
+  margin-top: 4px;
+}
+.sums-board {
+  --line: var(--theme-border, #dde3d2);
+  --block: #3a4634;
+  --clue: #f3f1e4;
+  --white: var(--theme-surface, #fdfdf9);
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--n, 6), minmax(0, 1fr));
+  aspect-ratio: 1;
+  container-type: inline-size;
+  background: var(--block);
+  border: 2px solid var(--block);
+  border-radius: 6px;
+  overflow: hidden;
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: opacity 0.25s;
+}
+:root[data-theme="dark"] .sums-board {
+  --block: #0b0f0b;
+  --clue: #dfe6d4;
+  --white: #3a4739;
+  --line: #4b5a49;
+}
+.sums-board.preparing {
+  opacity: 0.45;
+}
+.sums-block,
+.sums-clue {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  background: var(--block);
+  border-right: 1px solid color-mix(in srgb, var(--clue) 12%, var(--block));
+  border-bottom: 1px solid color-mix(in srgb, var(--clue) 12%, var(--block));
+}
+.sums-clue svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sums-clue line {
+  stroke: color-mix(in srgb, var(--clue) 45%, var(--block));
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+/* Across clue top right, down clue bottom left, either side of the diagonal. */
+.sums-across,
+.sums-down {
+  position: absolute;
+  color: var(--clue);
+  font-family: "Manrope", sans-serif;
+  font-weight: 750;
+  font-size: calc(30cqi / var(--n));
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.2s;
+}
+.sums-across {
+  top: 12%;
+  right: 10%;
+}
+.sums-down {
+  bottom: 10%;
+  left: 12%;
+}
+.sums-across.done,
+.sums-down.done {
+  color: color-mix(in srgb, var(--clue) 40%, var(--block));
+}
+.sums-across.over,
+.sums-down.over {
+  color: #ff9c86;
+}
+.sums-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--white);
+  color: var(--theme-accent, #5e783e);
+  font-family: "Manrope", sans-serif;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.sums-cell:disabled {
+  opacity: 1;
+}
+.sums-cell:hover {
+  background: color-mix(in srgb, var(--theme-accent, #5e783e) 8%, var(--white));
+}
+.sums-cell.related {
+  background: color-mix(in srgb, var(--theme-accent, #5e783e) 12%, var(--white));
+}
+.sums-cell.selected {
+  background: var(--theme-selected, #dbe7c9);
+  box-shadow: inset 0 0 0 2px var(--theme-accent, #789651);
+}
+.sums-cell:focus-visible {
+  outline: 3px solid #8bae59;
+  outline-offset: -3px;
+  z-index: 1;
+}
+.sums-digit {
+  font-size: calc(56cqi / var(--n));
+  font-weight: 600;
+  line-height: 1;
+}
+.sums-cell.conflict .sums-digit {
+  color: var(--theme-error, #b5452f);
+}
+.sums-cell.conflict {
+  background: color-mix(in srgb, var(--theme-error, #b5452f) 14%, var(--white));
+}
+.sums-notes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+  height: 100%;
+  padding: 6%;
+  font-family: "DM Sans", sans-serif;
+  font-size: calc(20cqi / var(--n));
+  line-height: 1;
+  color: var(--theme-muted, #7e8b6f);
+}
+.sums-notes > span {
+  display: grid;
+  place-items: center;
+}
+/* The digit sets for the selected square's runs, one line each. */
+.sums-combos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 18px;
+  min-height: 34px;
+  padding: 8px 4px 0;
+  font-size: 11px;
+  color: var(--theme-muted, #6f7c61);
+  font-variant-numeric: tabular-nums;
+}
+.sums-combos strong {
+  font-weight: 650;
+  color: var(--theme-text, #29352e);
+}
+.sums-board .celebration {
+  bottom: 50%;
+  transform: translate(-50%, 50%);
+}

@@ -1,0 +1,105 @@
+/* Number Bridges board. Loaded with the game. */
+.bridges-board {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  background: color-mix(in srgb, #3b7dd8 7%, var(--theme-surface, #fdfdf9));
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+:root[data-theme="dark"] .bridges-board {
+  background: color-mix(in srgb, #6aa2ee 9%, var(--theme-surface, #202921));
+}
+.bridges-board.dragging {
+  cursor: grabbing;
+}
+.bridges-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.bridges-dot {
+  fill: color-mix(in srgb, var(--theme-text, #3d4a35) 22%, transparent);
+}
+.bridges-bridge line {
+  stroke: var(--theme-text, #3d4a35);
+  stroke-width: 0.075;
+  stroke-linecap: round;
+}
+.bridges-preview {
+  stroke: var(--theme-accent, #5e783e);
+  stroke-width: 0.09;
+  stroke-dasharray: 0.12 0.1;
+  stroke-linecap: round;
+}
+.bridges-preview.blocked {
+  stroke: var(--theme-error, #a54c39);
+}
+.bridges-island circle {
+  fill: var(--theme-surface, #fdfdf9);
+  stroke: var(--theme-text, #3d4a35);
+  stroke-width: 0.06;
+  transition:
+    fill 0.2s,
+    stroke 0.2s;
+}
+.bridges-island text {
+  fill: var(--theme-text, #29352e);
+  font-family: "Manrope", sans-serif;
+  font-size: 0.42px;
+  font-weight: 750;
+  text-anchor: middle;
+  dominant-baseline: central;
+  transition: fill 0.2s;
+}
+/* Exactly its number: filled in. Too many: an error ring. */
+.bridges-island.done circle {
+  fill: var(--theme-accent, #5e783e);
+  stroke: var(--theme-accent, #5e783e);
+}
+.bridges-island.done text {
+  fill: var(--theme-surface, #fdfdf9);
+}
+.bridges-island.over circle {
+  stroke: var(--theme-error, #a54c39);
+  stroke-width: 0.09;
+}
+.bridges-island.over text {
+  fill: var(--theme-error, #a54c39);
+}
+.bridges-island.selected circle {
+  stroke: #8bae59;
+  stroke-width: 0.11;
+}
+/* Invisible buttons over the islands, for the keyboard and screen readers. */
+.bridges-hit {
+  position: absolute;
+  width: calc(100% / var(--n));
+  height: calc(100% / var(--n));
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: grab;
+}
+.bridges-hit:focus-visible {
+  outline: 3px solid #8bae59;
+  outline-offset: -2px;
+}
+.bridges-tools {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+.bridges-tools .tool-button {
+  flex: 1;
+}
+.bridges-board .celebration {
+  bottom: 50%;
+  transform: translate(-50%, 50%);
+}
