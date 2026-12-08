@@ -21,6 +21,8 @@ Number clues around a grid tell you which cells to fill. Fill the right ones and
 | Use the keyboard | Arrows move; **F** fills; **X** crosses; Delete clears |
 | Take back a move | **Undo** or Ctrl/Cmd+Z (a whole drag is one step) |
 | Start over | **Clear** |
+| Zoom in on a small screen | The magnifier in the board's top corner (it appears when the squares would be small to tap) |
+| Move around while zoomed | Drag the clues, use two fingers, or drag a stroke towards the edge |
 
 A clue turns pale when its line matches. **Hint** first fixes a wrong mark if you have one; otherwise it reveals a cell that line-by-line logic can work out.
 

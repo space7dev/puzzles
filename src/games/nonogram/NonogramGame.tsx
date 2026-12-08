@@ -111,6 +111,10 @@ function NonogramPlay({
   const saveFailed = useAutosave(record, useCallback(save, []), storageAvailable);
 
   const solved = game?.status === "solved";
+  // Zooming is offered only when the whole board's squares would be small.
+  const [zoomable, setZoomable] = useState(false);
+  const zoomed = settings.zoom && zoomable && !solved;
+  const zoom = useCallback((next: boolean) => update({ zoom: next }), []);
   useRecordSolve(
     game &&
       solveOf("nonogram", solved, {
@@ -271,6 +275,9 @@ function NonogramPlay({
                 mode={nonogram.mode}
                 preparing={preparing}
                 pictureSrc={picture?.src}
+                zoomed={zoomed}
+                onZoom={zoom}
+                onZoomable={setZoomable}
                 onSelect={nonogram.setSelected}
                 onPaint={nonogram.paint}
                 onToggle={nonogram.toggle}
@@ -359,9 +366,11 @@ function NonogramPlay({
             <>
               <MousePointer2 size={16} />
               <span>
-                {nonogram.mode === "cross"
-                  ? "Cross mode: mark cells you know are empty."
-                  : "Tap or drag along a line to fill. Right-drag or Cross mode marks empty cells."}
+                {zoomed
+                  ? "Zoomed in: drag the clues or use two fingers to move around."
+                  : nonogram.mode === "cross"
+                    ? "Cross mode: mark cells you know are empty."
+                    : "Tap or drag along a line to fill. Right-drag or Cross mode marks empty cells."}
               </span>
             </>
           )}

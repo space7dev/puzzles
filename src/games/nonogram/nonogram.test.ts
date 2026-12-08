@@ -136,6 +136,10 @@ test("saved puzzles are validated", () => {
   });
   assert.equal(saved.settings.source, "picture");
   assert.equal(saved.settings.pictureId, "x");
+  assert.equal(saved.settings.zoom, false, "zoom is off unless saved on");
+  const zoomed = parseSavedNonogram({ version: 1, settings: { zoom: true } });
+  assert.equal(zoomed.settings.zoom, true);
+  assert.equal(parseSavedNonogram({ version: 1, settings: { zoom: "yes" } }).settings.zoom, false);
   assert.deepEqual(saved.game, game);
   assert.equal(parseNonogramGame({ ...game, size: 5 }), undefined);
   assert.equal(parseNonogramGame({ ...game, marks: game.marks.slice(1) }), undefined);

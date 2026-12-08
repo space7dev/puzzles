@@ -24,6 +24,10 @@ export function NonogramHelp() {
           Choose <strong>From a picture</strong> to turn one of your photos into
           a puzzle; the photo appears when you solve it.
         </li>
+        <li>
+          On a small screen, the magnifier in the top corner zooms in. Drag the
+          clues, or use two fingers, to move around.
+        </li>
       </ol>
       <p>
         Every puzzle can be solved line by line without guessing; a few cells

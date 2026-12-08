@@ -15,6 +15,7 @@ export const defaultNonogramSettings: NonogramSettings = {
   sound: false,
   source: "random",
   pictureId: null,
+  zoom: false,
 };
 
 const difficulties: readonly Difficulty[] = ["easy", "medium", "hard"];
@@ -96,6 +97,7 @@ export function parseSavedNonogram(value: unknown): SavedNonogram {
         : defaultNonogramSettings.source,
       pictureId:
         typeof settings.pictureId === "string" ? settings.pictureId : null,
+      zoom: settings.zoom === true,
     },
     game: parseNonogramGame(saved.game),
     daily: parseDaily(saved.daily, parseNonogramGame),

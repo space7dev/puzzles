@@ -8,7 +8,7 @@
   position: relative;
   display: grid;
   width: 100%;
-  font-size: calc(var(--cell) * 0.46);
+  font-size: calc(var(--clue) * 0.46);
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
@@ -118,6 +118,93 @@
   bottom: 50%;
   transform: translate(-50%, 50%);
 }
+/* Zoom: shown in the empty corner when the squares would be small. */
+.nonogram-corner {
+  display: grid;
+  place-items: center;
+}
+.nonogram-zoom {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  color: var(--theme-text, #29352e);
+  background: var(--theme-surface, #fdfdf9);
+  border: 1px solid var(--theme-border, #dde3d2);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.nonogram-zoom[aria-pressed="true"] {
+  background: var(--theme-selected, #e2ebd4);
+  border-color: var(--theme-border-strong, #8fa572);
+}
+.nonogram-zoom svg {
+  width: 18px;
+  height: 18px;
+}
+.nonogram-zoom:focus-visible {
+  outline: 3px solid #8bae59;
+  outline-offset: 1px;
+}
+/* Zoomed: big squares in a panning view, with the clues pinned to its edges.
+   The clues span the whole board, so they can stay pinned however far it scrolls. */
+.board-fit.zoomed {
+  position: relative;
+}
+.board-fit.zoomed > .board-frame {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  width: auto;
+}
+.nonogram-wrap.zoomed {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.nonogram-board.zoomed {
+  width: max-content;
+  touch-action: pan-x pan-y;
+}
+.nonogram-board.zoomed .nonogram-cell {
+  touch-action: none;
+}
+.nonogram-board.zoomed .nonogram-clue,
+.nonogram-board.zoomed .nonogram-corner {
+  position: sticky;
+  background: var(--theme-frame, #fbfcf7);
+}
+.nonogram-board.zoomed .nonogram-clue.active {
+  background: var(--theme-selected, #e2ebd4);
+}
+.nonogram-board.zoomed .nonogram-clue.col {
+  top: 0;
+  z-index: 5;
+  align-self: start;
+  height: var(--clue-top);
+  border-radius: 0;
+  box-shadow: 0 1px 0 var(--line-strong);
+}
+.nonogram-board.zoomed .nonogram-clue.row {
+  left: 0;
+  z-index: 5;
+  justify-self: start;
+  width: var(--clue-left);
+  border-radius: 0;
+  box-shadow: 1px 0 0 var(--line-strong);
+}
+.nonogram-board.zoomed .nonogram-corner {
+  top: 0;
+  left: 0;
+  z-index: 6;
+  align-self: start;
+  justify-self: start;
+  width: var(--clue-left);
+  height: var(--clue-top);
+}
 .nonogram-placeholder {
   aspect-ratio: 1;
 }
@@ -165,6 +252,6 @@
     padding: 4px;
   }
   .nonogram-board {
-    font-size: calc(var(--cell) * 0.5);
+    font-size: calc(var(--clue) * 0.5);
   }
 }

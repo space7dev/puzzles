@@ -29,6 +29,8 @@ export type NonogramSettings = {
   sound: boolean;
   source: NonogramSource;
   pictureId: string | null;
+  /** Big squares that pan, offered when the whole board would be too small to tap. */
+  zoom: boolean;
 };
 
 export type SavedNonogram = {

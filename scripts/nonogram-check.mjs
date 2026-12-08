@@ -164,8 +164,120 @@ assert.equal(
 const tiny = await cell(0).boundingBox();
 console.log(`15×15 cell size at 360px wide: ${tiny.width.toFixed(1)}px`);
 
+// Phone zoom: 15×15 squares are too small to tap, so the board offers a zoom
+// with big squares, clues pinned to the edges, and touch panning.
+const touch = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+const phone = await touch.newPage();
+phone.on("pageerror", (error) => errors.push(error.message));
+phone.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+const phoneState = () => phone.evaluate(() => JSON.parse(window.render_game_to_text()));
+await phone.goto(`${BASE}/#/nonogram`);
+await ready(phone);
+const zoomButton = phone.getByRole("button", { name: "Zoom in" });
+assert.equal(await zoomButton.count(), 0, "5×5 squares are big enough already");
+await phone.getByRole("button", { name: "Settings" }).tap();
+await phone.getByRole("combobox", { name: "Size" }).click();
+await phone.getByRole("option", { name: /^Hard/ }).click();
+await phone.locator(".control-panel .primary-button").click();
+await phone.waitForFunction(() => {
+  const s = JSON.parse(window.render_game_to_text());
+  return !s.preparing && s.size === 15;
+});
+const phoneCell = (i) => phone.locator(".nonogram-cell").nth(i);
+assert.ok((await phoneCell(0).boundingBox()).width < 24);
+await zoomButton.tap();
+assert.equal(await zoomButton.getAttribute("aria-pressed"), "true");
+assert.ok((await phoneCell(0).boundingBox()).width >= 28, "zoomed squares are big");
+const view = () =>
+  phone.evaluate(() => {
+    const wrap = document.querySelector(".nonogram-wrap");
+    const box = wrap.getBoundingClientRect();
+    const pinned = (s) => document.querySelectorAll(s)[0].getBoundingClientRect();
+    return {
+      left: wrap.scrollLeft,
+      top: wrap.scrollTop,
+      maxTop: wrap.scrollHeight - wrap.clientHeight,
+      box: { x: box.x, y: box.y, right: box.right, bottom: box.bottom },
+      colClueTop: pinned(".nonogram-clue.col").top,
+      rowClueLeft: pinned(".nonogram-clue.row").left,
+      page: document.documentElement.scrollHeight - innerHeight,
+    };
+  });
+let v = await view();
+assert.equal(v.page, 0, "the page itself still doesn't scroll");
+const cdp = await touch.newCDPSession(phone);
+const fingers = (type, points) =>
+  cdp.send("Input.dispatchTouchEvent", {
+    type,
+    touchPoints: points.map(([x, y], id) => ({ x, y, id })),
+  });
+// Two fingers pan; the first finger's mark is dropped.
+const before = (await phoneState()).marks.join("");
+const [ax, ay] = await (async () => {
+  const b = await phoneCell(5 * 15 + 3).boundingBox();
+  return [b.x + b.width / 2, b.y + b.height / 2];
+})();
+await fingers("touchStart", [[ax, ay]]);
+await fingers("touchStart", [[ax, ay], [ax + 40, ay + 40]]);
+for (let step = 1; step <= 10; step++)
+  await fingers("touchMove", [
+    [ax - step * 10, ay - step * 6],
+    [ax + 40 - step * 10, ay + 40 - step * 6],
+  ]);
+await fingers("touchEnd", []);
+v = await view();
+assert.ok(
+  v.left >= 90 && v.top >= Math.min(50, v.maxTop),
+  `two fingers pan the board (${v.left}, ${v.top} of ${v.maxTop})`,
+);
+assert.equal((await phoneState()).marks.join(""), before, "panning draws nothing");
+// The clues stay pinned to the edges of the view.
+assert.ok(Math.abs(v.colClueTop - v.box.y) < 2 && Math.abs(v.rowClueLeft - v.box.x) < 2);
+// Dragging along a row towards the edge scrolls on and keeps drawing.
+await phone.evaluate(() => {
+  const wrap = document.querySelector(".nonogram-wrap");
+  wrap.scrollLeft = 0;
+  wrap.scrollTop = 0;
+});
+// A row with no given squares, so every square it crosses gets filled.
+const { givens: given } = await phoneState();
+const line = [...Array(15).keys()].find((r) => !given.some((g) => Math.floor(g / 15) === r));
+await phone.evaluate((r) => {
+  document.querySelector(".nonogram-wrap").scrollTop = r * 30;
+}, line);
+const start = await phoneCell(line * 15).boundingBox();
+let x = start.x + start.width / 2;
+const y = start.y + start.height / 2;
+await fingers("touchStart", [[x, y]]);
+while (x < v.box.right - 6) await fingers("touchMove", [[(x += 15), y]]);
+for (let i = 0; i < 40; i++) await fingers("touchMove", [[(x += i % 2 ? 1 : -0.5), y]]);
+await fingers("touchEnd", []);
+v = await view();
+assert.ok(v.left > 100, `dragging to the edge scrolls the board (${v.left})`);
+const filled = (await phoneState()).marks.slice(line * 15, line * 15 + 15).filter((m) => m === 1).length;
+// The finger ends just past the board's edge; the stroke still reaches the end of the row.
+assert.equal(filled, 15, `the stroke kept going past the first view (${filled} filled)`);
+await phone.getByRole("button", { name: "Undo" }).tap();
+// The keyboard keeps the selected square in view.
+await phoneCell(0).focus();
+for (let i = 0; i < 14; i++) await phone.keyboard.press("ArrowDown");
+for (let i = 0; i < 14; i++) await phone.keyboard.press("ArrowRight");
+const corner = await phoneCell(15 * 15 - 1).boundingBox();
+v = await view();
+assert.ok(corner.x + corner.width <= v.box.right + 1 && corner.y + corner.height <= v.box.bottom + 1);
+await phone.screenshot({ path: "output/checks/nonogram-zoomed.png" });
+// Zoom is remembered, and zooming out shows the whole board again.
+await phone.waitForTimeout(400);
+await phone.reload();
+await ready(phone);
+assert.equal(await zoomButton.getAttribute("aria-pressed"), "true");
+await zoomButton.tap();
+assert.equal(await zoomButton.getAttribute("aria-pressed"), "false");
+assert.ok((await phoneCell(0).boundingBox()).width < 24);
+await touch.close();
+
 assert.deepEqual(errors, []);
 console.log(
-  "PASS: drag fill, undo, right-drag cross, keyboard, hints, reload, solve with clue states, picture puzzle reveal, mobile 15×15 dark; no browser errors.",
+  "PASS: drag fill, undo, right-drag cross, keyboard, hints, reload, solve with clue states, picture puzzle reveal, mobile 15×15 dark, phone zoom (two-finger pan, pinned clues, drag to the edge, keyboard, remembered); no browser errors.",
 );
 await browser.close();
