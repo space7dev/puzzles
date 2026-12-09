@@ -144,8 +144,8 @@ const givens = await page.evaluate(async () => {
 });
 console.log("givens needed for sample photos:", JSON.stringify(givens));
 
-// Mobile 15×15 in dark mode: everything fits.
-await page.getByRole("button", { name: "Switch to dark theme" }).click();
+// Mobile 15×15 in the light theme: everything fits.
+await page.getByRole("button", { name: "Switch to light theme" }).click();
 await page.getByRole("button", { name: "Random" }).click();
 await page.getByRole("combobox", { name: "Size" }).click();
 await page.getByRole("option", { name: /^Hard/ }).click();
@@ -156,7 +156,7 @@ await page.waitForFunction(() => {
 });
 await page.setViewportSize({ width: 360, height: 800 });
 await page.waitForTimeout(300);
-await page.screenshot({ path: "output/checks/nonogram-mobile-dark.png", fullPage: true });
+await page.screenshot({ path: "output/checks/nonogram-mobile-light.png", fullPage: true });
 assert.equal(
   await page.evaluate(() => document.documentElement.scrollWidth > innerWidth),
   false,
@@ -278,6 +278,6 @@ await touch.close();
 
 assert.deepEqual(errors, []);
 console.log(
-  "PASS: drag fill, undo, right-drag cross, keyboard, hints, reload, solve with clue states, picture puzzle reveal, mobile 15×15 dark, phone zoom (two-finger pan, pinned clues, drag to the edge, keyboard, remembered); no browser errors.",
+  "PASS: drag fill, undo, right-drag cross, keyboard, hints, reload, solve with clue states, picture puzzle reveal, mobile 15×15 light, phone zoom (two-finger pan, pinned clues, drag to the edge, keyboard, remembered); no browser errors.",
 );
 await browser.close();

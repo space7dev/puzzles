@@ -136,7 +136,7 @@ await page.getByRole("button", { name: "Shuffle & play" }).click();
 await page.getByRole("combobox", { name: "Shuffle difficulty" }).click();
 await page.getByRole("option", { name: /^Medium/ }).click();
 assert.equal((await state()).status, "playing");
-await page.getByRole("button", { name: "Switch to dark theme" }).click();
+await page.getByRole("button", { name: "Switch to light theme" }).click();
 await page.setViewportSize({ width: 390, height: 844 });
 await page.waitForTimeout(400);
 await page.screenshot({
@@ -218,6 +218,6 @@ await blocked
 await blocked.getByRole("button", { name: "Shuffle & play" }).click();
 assert.equal(await blocked.locator(".tile").count(), 8);
 console.log(
-  "PASS: swipe, sound/mute, exact crop pixels, image/game/undo persistence, difficulty, replay/next, mobile dark mode, storage failure fallback.",
+  "PASS: swipe, sound/mute, exact crop pixels, image/game/undo persistence, difficulty, replay/next, mobile light theme, storage failure fallback.",
 );
 await browser.close();

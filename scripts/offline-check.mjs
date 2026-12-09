@@ -22,17 +22,14 @@ await page.waitForFunction(() => navigator.serviceWorker?.controller !== null, n
 const precache = JSON.parse((await (await fetch(`${BASE}/sw.js`)).text()).match(/const PRECACHE = (\[.*\]);/)[1]);
 const cached = await page.evaluate(async () => {
   const names = await caches.keys();
-  const app = await caches.open(names.find((n) => n.startsWith("piece-by-piece-") && !n.endsWith("fonts")));
-  const fonts = await caches.open("piece-by-piece-fonts");
-  return {
-    app: (await app.keys()).map((r) => new URL(r.url).pathname.slice(1)),
-    fonts: (await fonts.keys()).length,
-  };
+  const app = await caches.open(names.find((n) => n.startsWith("piece-by-piece-")));
+  return { app: (await app.keys()).map((r) => new URL(r.url).pathname.slice(1)), names };
 });
 assert.deepEqual([...cached.app].sort(), [...precache].sort(), "every app file is cached");
 assert.ok(precache.some((f) => f.startsWith("assets/WordsGame")), "games load lazily but are cached up front");
 assert.ok(precache.includes("images/forest.jpg"));
-const fontsCached = cached.fonts > 1;
+assert.equal(cached.names.length, 1, "one cache, nothing fetched from other sites");
+assert.ok(precache.some((f) => f.endsWith(".woff2")), "the fonts are app files, cached with the rest");
 
 // The browser sees an installable app with a valid manifest.
 const cdp = await context.newCDPSession(page);
@@ -115,16 +112,16 @@ await later.goto(`${BASE}/#/stats`);
 await later.locator(".stat-tile").first().waitFor();
 await later.close();
 
-// Fonts: offline pages still use the web fonts when they could be cached.
-const fontFamily = await page.evaluate(async () => {
+// Fonts: offline pages still use the app's own fonts.
+const fonts = await page.evaluate(async () => {
   await document.fonts.ready;
-  return document.fonts.check('16px "DM Sans"');
+  return [document.fonts.check('16px "Manrope Variable"'), document.fonts.check('600 16px "Barlow"')];
 });
-if (fontsCached) assert.ok(fontFamily, "web fonts load offline");
+assert.deepEqual(fonts, [true, true], "the app's fonts load offline");
 await context.setOffline(false);
 
 assert.deepEqual(errors, []);
 console.log(
-  `PASS: all ${precache.length} app files cached, manifest valid, installable, every game + daily + stats + guides offline, sample pictures offline, saves offline, new tab offline${fontsCached ? ", web fonts offline" : " (web fonts not reachable; system fonts used)"}; no browser errors.`,
+  `PASS: all ${precache.length} app files cached, manifest valid, installable, every game + daily + stats + guides offline, sample pictures offline, saves offline, new tab offline, fonts offline; no browser errors.`,
 );
 await browser.close();

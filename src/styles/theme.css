@@ -1,26 +1,86 @@
+/*
+ * Midnight Garden: the colours for both themes.
+ * Dark ("Midnight") is the default; light ("Daylight") is the same design by day.
+ * Every stylesheet reads these variables, so this file sets the whole palette.
+ */
 :root {
   color-scheme: light;
+  --font-body: "Manrope Variable", "Manrope", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Barlow", "Bahnschrift", "Segoe UI", system-ui, sans-serif;
+
+  --theme-page: #eef0f9;
+  --theme-surface: #ffffff;
+  --theme-panel: #ffffffb8;
+  --theme-inset: #eef1f9;
+  --theme-hover: #e5eafa;
+  --theme-selected: #dcebfb;
+  --theme-border: #dde2f0;
+  --theme-border-strong: #94a3cf;
+  --theme-text: #182035;
+  --theme-muted: #626c8c;
+  --theme-accent: #1d72b8;
+  --theme-accent-strong: #0f4f86;
+  --theme-track: #d6dcec;
+  --theme-frame: #ffffff;
+  --theme-success: #d5f3e6;
+  --theme-reveal: #ffffffe8;
+  --theme-error: #cf2f55;
+
+  /* Glass panels, glows and the two gradients of the design. */
+  --theme-glass: #ffffffb3;
+  --theme-glass-strong: #ffffffe0;
+  --theme-glass-border: #ffffff;
+  --theme-shadow: 0 10px 30px #3b4a8a14, 0 1px 2px #3b4a8a0f;
+  --theme-glow-1: #b7a6ff59;
+  --theme-glow-2: #7fe3d455;
+  --theme-glow-3: #ffb3d64d;
+  --theme-brand: #6d5ef5;
+  --theme-brand-2: #e0559f;
+  --theme-go-1: #22c493;
+  --theme-go-2: #1f9fe0;
+  --theme-go-text: #ffffff;
+  --theme-mint: #0f9f73;
+  --theme-gold: #c48a0a;
+  --theme-focus: #4a7dff;
+  --theme-hero: linear-gradient(150deg, #ffffff, #f1edff 55%, #e7f7f6);
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --theme-page: #171e19;
-  --theme-surface: #202921;
-  --theme-panel: #253026;
-  --theme-inset: #1b241d;
-  --theme-hover: #303f2e;
-  --theme-selected: #34462e;
-  --theme-border: #3b493b;
-  --theme-border-strong: #6d8459;
-  --theme-text: #e8eddf;
-  --theme-muted: #adb9a3;
-  --theme-accent: #b6cf90;
-  --theme-accent-strong: #d2e6b4;
-  --theme-track: #465340;
-  --theme-frame: #303d2f;
-  --theme-success: #344c2b;
-  --theme-reveal: #25351fed;
-  --theme-error: #ffad95;
+  --theme-page: #0b0f1a;
+  --theme-surface: #161d31;
+  --theme-panel: #121829cc;
+  --theme-inset: #0e1424;
+  --theme-hover: #1f2842;
+  --theme-selected: #1b3552;
+  --theme-border: #262f49;
+  --theme-border-strong: #4d5d8c;
+  --theme-text: #eef1f8;
+  --theme-muted: #929bb7;
+  --theme-accent: #67cdf5;
+  --theme-accent-strong: #a8e6ff;
+  --theme-track: #2a3452;
+  --theme-frame: #10162a;
+  --theme-success: #123b33;
+  --theme-reveal: #0d1424ee;
+  --theme-error: #ff8aa1;
+
+  --theme-glass: #131a2dcc;
+  --theme-glass-strong: #161e34f2;
+  --theme-glass-border: #ffffff14;
+  --theme-shadow: 0 18px 50px #0007, inset 0 1px 0 #ffffff0d;
+  --theme-glow-1: #3b2a7a70;
+  --theme-glow-2: #0e6b6b5c;
+  --theme-glow-3: #a2366629;
+  --theme-brand: #8b9cff;
+  --theme-brand-2: #e879b9;
+  --theme-go-1: #6ee7b7;
+  --theme-go-2: #38bdf8;
+  --theme-go-text: #04121a;
+  --theme-mint: #6ee7b7;
+  --theme-gold: #f7c76b;
+  --theme-focus: #8fb4ff;
+  --theme-hero: linear-gradient(160deg, #2a2160, #171c33 55%, #102431);
 }
 
 .theme-toggle {
@@ -31,19 +91,19 @@
   width: 38px;
   height: 38px;
   padding: 0;
-  border: 1px solid var(--theme-border, #dce1d3);
-  border-radius: 50%;
-  color: var(--theme-accent, #657c47);
-  background: var(--theme-surface, #fdfdf9);
+  border: 1px solid var(--theme-glass-border);
+  border-radius: 12px;
+  color: var(--theme-text);
+  background: var(--theme-glass);
 }
 
 .theme-toggle:hover {
-  background: var(--theme-hover, #eaf0df);
+  background: var(--theme-hover);
 }
 
 @media (max-width: 760px) {
   .header-right {
-    gap: 12px;
+    gap: 8px;
   }
   .theme-toggle {
     width: 34px;

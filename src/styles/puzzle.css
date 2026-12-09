@@ -17,7 +17,7 @@
   letter-spacing: 1.6px;
 }
 .puzzle-heading h2 {
-  font-family: "Manrope", sans-serif;
+  font-family: var(--font-display);
   font-size: 21px;
   font-weight: 600;
   letter-spacing: -0.6px;
@@ -43,7 +43,7 @@
 .status-pill > span {
   height: 5px;
   width: 5px;
-  background: #97ad7a;
+  background: var(--theme-brand);
   border-radius: 50%;
 }
 .status-pill.playing {
@@ -67,7 +67,7 @@
   background: var(--theme-frame, #fbfcf7);
   border: 1px solid var(--theme-border, #e1e6d7);
   border-radius: 12px;
-  box-shadow: 0 8px 22px #3e4d2c0b;
+  box-shadow: 0 8px 22px #0508140f;
   transition: box-shadow 0.7s;
 }
 .board-frame.complete {
@@ -105,7 +105,7 @@
   box-shadow: inset 0 0 0 2px #ffffff90;
 }
 .tile:focus-visible {
-  outline: 3px solid #d7e9ad;
+  outline: 3px solid var(--theme-focus);
   outline-offset: -6px;
   z-index: 3;
 }
@@ -113,7 +113,7 @@
   position: absolute;
   left: 9px;
   top: 9px;
-  background: #25391c77;
+  background: #0b0f1a99;
   backdrop-filter: blur(6px);
   color: #fff;
   min-width: 23px;
@@ -165,7 +165,7 @@
   align-items: center;
   gap: 9px;
   background: var(--theme-reveal, #f9fff0ed);
-  box-shadow: 0 6px 22px #1f341b33;
+  box-shadow: 0 6px 22px #05081440;
   color: var(--theme-accent, #59703e);
   padding: 13px 18px;
   border-radius: 30px;
@@ -219,7 +219,7 @@
   color: var(--theme-muted, #a1ad90);
 }
 .stat strong {
-  font-family: "Manrope", sans-serif;
+  font-family: var(--font-display);
   font-size: 23px;
   letter-spacing: -1px;
   line-height: 1;

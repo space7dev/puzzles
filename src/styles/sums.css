@@ -4,8 +4,8 @@
 }
 .sums-board {
   --line: var(--theme-border, #dde3d2);
-  --block: #3a4634;
-  --clue: #f3f1e4;
+  --block: #222a45;
+  --clue: #f3f4fb;
   --white: var(--theme-surface, #fdfdf9);
   position: relative;
   display: grid;
@@ -23,10 +23,10 @@
   transition: opacity 0.25s;
 }
 :root[data-theme="dark"] .sums-board {
-  --block: #0b0f0b;
-  --clue: #dfe6d4;
-  --white: #3a4739;
-  --line: #4b5a49;
+  --block: #070a14;
+  --clue: #e6ebf8;
+  --white: #1f2944;
+  --line: #36446a;
 }
 .sums-board.preparing {
   opacity: 0.45;
@@ -56,7 +56,7 @@
 .sums-down {
   position: absolute;
   color: var(--clue);
-  font-family: "Manrope", sans-serif;
+  font-family: var(--font-display);
   font-weight: 750;
   font-size: calc(30cqi / var(--n));
   line-height: 1;
@@ -92,7 +92,7 @@
   border-bottom: 1px solid var(--line);
   background: var(--white);
   color: var(--theme-accent, #5e783e);
-  font-family: "Manrope", sans-serif;
+  font-family: var(--font-display);
   cursor: pointer;
   transition: background 0.12s;
 }
@@ -107,10 +107,10 @@
 }
 .sums-cell.selected {
   background: var(--theme-selected, #dbe7c9);
-  box-shadow: inset 0 0 0 2px var(--theme-accent, #789651);
+  box-shadow: inset 0 0 0 2px var(--theme-accent, var(--theme-accent));
 }
 .sums-cell:focus-visible {
-  outline: 3px solid #8bae59;
+  outline: 3px solid var(--theme-focus);
   outline-offset: -3px;
   z-index: 1;
 }
@@ -131,7 +131,7 @@
   width: 100%;
   height: 100%;
   padding: 6%;
-  font-family: "DM Sans", sans-serif;
+  font-family: var(--font-body);
   font-size: calc(20cqi / var(--n));
   line-height: 1;
   color: var(--theme-muted, #7e8b6f);

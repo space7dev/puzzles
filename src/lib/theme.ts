@@ -9,16 +9,15 @@ export function getInitialTheme(): Theme {
   } catch {
     // Theme switching still works when browser storage is unavailable.
   }
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
+  // Midnight (dark) is the design's home; Daylight is a click away.
+  return "dark";
 }
 
 export function applyTheme(theme: Theme) {
   document.documentElement.dataset.theme = theme;
   document
     .querySelector('meta[name="theme-color"]')
-    ?.setAttribute("content", theme === "dark" ? "#171e19" : "#f7f8f2");
+    ?.setAttribute("content", theme === "dark" ? "#0b0f1a" : "#eef0f9");
 }
 
 export function saveTheme(theme: Theme) {

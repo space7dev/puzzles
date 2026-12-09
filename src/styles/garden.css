@@ -13,8 +13,8 @@
   --bed-5: #c9e8dc;
   --bed-6: #f3d0da;
   --bed-7: #e3dccb;
-  --edge: #3d4a35;
-  --line: rgba(61, 74, 53, 0.16);
+  --edge: #2b3557;
+  --line: rgba(24, 32, 53, 0.14);
   --petal: #d4685f;
   --heart: #f2bf45;
   position: relative;
@@ -32,16 +32,17 @@
   transition: opacity 0.25s;
 }
 :root[data-theme="dark"] .garden-board {
-  --bed-0: #5a463a;
-  --bed-1: #3f5236;
-  --bed-2: #34495a;
-  --bed-3: #4c3f5a;
-  --bed-4: #5a5233;
-  --bed-5: #2f5248;
-  --bed-6: #5a3a44;
-  --bed-7: #4e4a3e;
-  --edge: #c9d3bd;
-  --line: rgba(232, 237, 223, 0.12);
+  /* Jewel tones on the midnight blue. */
+  --bed-0: #5b3550;
+  --bed-1: #22504a;
+  --bed-2: #2c3f6e;
+  --bed-3: #4a3570;
+  --bed-4: #5c4a24;
+  --bed-5: #1f4f62;
+  --bed-6: #5e2f3f;
+  --bed-7: #3c4562;
+  --edge: #c7d0ea;
+  --line: rgba(238, 241, 248, 0.12);
   --petal: #f2958a;
   --heart: #f5cf6a;
 }
@@ -74,7 +75,7 @@
   box-shadow: inset 0 0 0 2.5px var(--theme-accent, #5e783e);
 }
 .garden-cell:focus-visible {
-  outline: 3px solid #8bae59;
+  outline: 3px solid var(--theme-focus);
   outline-offset: -3px;
   z-index: 1;
 }

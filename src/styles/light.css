@@ -3,8 +3,8 @@
   --glow: #f6c94c;
   --white: var(--theme-surface, #fdfdf9);
   --lit: color-mix(in srgb, var(--glow) 34%, var(--white));
-  --wall: #35402f;
-  --grid: rgba(61, 74, 53, 0.16);
+  --wall: #222a45;
+  --grid: rgba(24, 32, 53, 0.14);
   position: relative;
   display: grid;
   grid-template-columns: repeat(var(--n, 7), minmax(0, 1fr));
@@ -22,10 +22,10 @@
 }
 :root[data-theme="dark"] .light-board {
   --glow: #f0c24a;
-  --white: #3a4739;
-  --lit: color-mix(in srgb, var(--glow) 52%, var(--white));
-  --wall: #0b0f0b;
-  --grid: rgba(232, 237, 223, 0.14);
+  --white: #1f2944;
+  --lit: color-mix(in srgb, var(--glow) 50%, var(--white));
+  --wall: #070a14;
+  --grid: rgba(238, 241, 248, 0.12);
 }
 .light-board.preparing {
   opacity: 0.45;
@@ -59,7 +59,7 @@
   place-items: center;
   background: var(--wall);
   color: #f5f3e8;
-  font-family: "Manrope", sans-serif;
+  font-family: var(--font-display);
   font-size: calc(46cqi / var(--n));
   font-weight: 750;
   transition: color 0.2s;
@@ -92,7 +92,7 @@
   box-shadow: inset 0 0 0 2.5px var(--theme-accent, #5e783e);
 }
 .light-cell:focus-visible {
-  outline: 3px solid #8bae59;
+  outline: 3px solid var(--theme-focus);
   outline-offset: -3px;
   z-index: 3;
 }

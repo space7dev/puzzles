@@ -8,16 +8,19 @@ import fs from "node:fs";
 // lucide "Puzzle" (ISC licence), the header's brand icon.
 const PUZZLE =
   "M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z";
-const BACKGROUND = "#e4edda";
-const INK = "#547538";
+// Midnight Garden: the header's brand tile, an indigo-to-pink gradient.
+const FROM = "#8b9cff";
+const TO = "#e879b9";
+const INK = "#0b0f1a";
 
 /** The icon on a 512 square. `glyph` is the puzzle's width; `radius` rounds the corners. */
 const svg = ({ glyph, radius }) => {
   const scale = glyph / 24;
   const offset = (512 - glyph) / 2;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="${radius}" fill="${BACKGROUND}"/>
-  <g transform="translate(${offset} ${offset}) scale(${scale})" fill="none" stroke="${INK}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${FROM}"/><stop offset="1" stop-color="${TO}"/></linearGradient></defs>
+  <rect width="512" height="512" rx="${radius}" fill="url(#g)"/>
+  <g transform="translate(${offset} ${offset}) scale(${scale})" fill="none" stroke="${INK}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
     <path d="${PUZZLE}"/>
   </g>
 </svg>

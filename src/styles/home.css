@@ -1,0 +1,665 @@
+/*
+ * Home screen (Midnight Garden). A bento layout that fits one screen:
+ * a large "Today" tile, a tile for each puzzle with a drawing in its own
+ * colour, your stats and the guides.
+ *   Desktops:  six columns, three rows; "Today" takes a 2 × 2 corner.
+ *   Tablets:   "Today" as a band on top, five columns of tiles below.
+ *   Phones:    a compact "Today", three columns of tiles.
+ */
+.page-home main {
+  max-width: 1440px;
+}
+.hub {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.game-grid {
+  display: contents;
+}
+
+/* ---------- Today ---------- */
+.hub-hero {
+  grid-column: 1 / span 2;
+  grid-row: 1 / span 2;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 26px;
+  border-radius: 24px;
+  background: var(--theme-hero);
+  border: 1px solid var(--theme-glass-border);
+  box-shadow: var(--theme-shadow);
+}
+.hub-hero::after {
+  content: "";
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  right: -140px;
+  top: -160px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--theme-brand-2) 34%, transparent), transparent 65%);
+  pointer-events: none;
+}
+.hub-hero > * {
+  position: relative;
+  z-index: 1;
+}
+.hub-kicker {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--theme-brand);
+}
+.hub-hero h1 {
+  margin: 10px 0 8px;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 2.9vw, 46px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+.hub-hero h1 em {
+  font-style: normal;
+  background: linear-gradient(90deg, var(--theme-brand), var(--theme-brand-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hub-lede {
+  margin: 0;
+  max-width: 36ch;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--theme-muted);
+}
+.hub-progress {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-top: 16px;
+}
+.hub-ring {
+  position: relative;
+  flex: none;
+  width: 104px;
+  height: 104px;
+}
+.hub-ring svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.hub-ring circle {
+  fill: none;
+  stroke-width: 8;
+}
+.hub-ring-track {
+  stroke: color-mix(in srgb, var(--theme-text) 12%, transparent);
+}
+.hub-ring-value {
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--theme-go-1) 60%, transparent));
+}
+.hub-ring-label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  line-height: 1;
+}
+.hub-ring-label strong {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 600;
+}
+.hub-ring-label small {
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--theme-muted);
+}
+.hub-progress-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.hub-count {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--theme-muted);
+}
+.hub-count strong {
+  color: var(--theme-text);
+}
+.hub-pips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hub-pips li {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--theme-text) 14%, transparent);
+}
+.hub-pips li.solved {
+  background: var(--hue);
+  box-shadow: 0 0 8px var(--hue);
+}
+.hub-pips li.playing {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--hue);
+}
+.today-streak {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--theme-mint) 14%, transparent);
+  color: var(--theme-mint);
+  font-size: 12px;
+  font-weight: 600;
+}
+.today-streak strong {
+  font-family: var(--font-display);
+  font-size: 15px;
+}
+.hub-cta {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 11px 18px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, var(--theme-go-1), var(--theme-go-2));
+  color: var(--theme-go-text);
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--theme-go-2) 35%, transparent);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.hub-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px color-mix(in srgb, var(--theme-go-2) 45%, transparent);
+}
+
+/* ---------- Puzzle tiles ---------- */
+.game-card,
+.hub-tile {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 11px;
+  border-radius: 20px;
+  background: var(--theme-glass);
+  border: 1px solid var(--theme-glass-border);
+  box-shadow: var(--theme-shadow);
+  backdrop-filter: blur(14px);
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s,
+    border-color 0.25s;
+}
+.game-card:hover,
+.hub-tile:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--hue, var(--theme-brand)) 55%, transparent);
+  box-shadow: 0 14px 40px color-mix(in srgb, var(--hue, var(--theme-brand)) 26%, transparent);
+}
+.game-card-art {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--hue, var(--theme-brand)) 32%, transparent), transparent 70%),
+    var(--art-bg);
+  /* Colours the drawing uses (see GameArt). */
+  --art-bg: #0a0e19;
+  --art-fill: color-mix(in srgb, var(--hue, var(--theme-brand)) 20%, transparent);
+  --art-soft: color-mix(in srgb, var(--hue, var(--theme-brand)) 36%, transparent);
+  --art-accent: #ffffff;
+  color: var(--hue, var(--theme-brand));
+}
+.game-art {
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--hue, var(--theme-brand)) 55%, transparent));
+}
+.game-card-body {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0 3px 1px;
+}
+.game-card strong,
+.hub-tile strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.game-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+.game-card-category {
+  min-width: 0;
+  font-size: 11.5px;
+  color: var(--theme-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* The name's link covers the whole tile. */
+.game-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.game-card-link:focus-visible {
+  outline: none;
+}
+.game-card:has(.game-card-link:focus-visible) {
+  outline: 3px solid var(--theme-focus);
+  outline-offset: 3px;
+}
+.game-card-daily {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--theme-text) 7%, transparent);
+  color: var(--theme-muted);
+}
+.game-card-daily:hover {
+  background: color-mix(in srgb, var(--hue) 22%, transparent);
+  color: var(--theme-text);
+}
+.game-card-daily.playing {
+  background: color-mix(in srgb, var(--theme-gold) 16%, transparent);
+  color: var(--theme-gold);
+}
+.game-card-daily.solved {
+  background: color-mix(in srgb, var(--theme-mint) 16%, transparent);
+  color: var(--theme-mint);
+}
+/* Free play in progress or solved: a badge on the drawing. */
+.game-card-status {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 1;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #0b0f1a;
+  background: var(--theme-gold);
+  pointer-events: none;
+}
+.game-card-status.solved {
+  background: var(--theme-mint);
+}
+.hub-tile {
+  cursor: pointer;
+}
+.hub-stats .game-card-art,
+.hub-guides .game-card-art {
+  background:
+    radial-gradient(circle at 70% 20%, color-mix(in srgb, var(--theme-brand-2) 30%, transparent), transparent 70%),
+    radial-gradient(circle at 20% 90%, color-mix(in srgb, var(--theme-brand) 30%, transparent), transparent 70%),
+    var(--art-bg);
+  color: var(--theme-brand);
+  --art-accent: var(--theme-brand-2);
+}
+.hub-tile:focus-visible {
+  outline: 3px solid var(--theme-focus);
+  outline-offset: 3px;
+}
+/* The desktop bento has room for 14 tiles; the guides are in the header there. */
+.hub-guides {
+  display: none;
+}
+
+/* Daylight: lighter drawings on soft tinted panels. */
+:root:not([data-theme="dark"]) .game-card-art {
+  --art-bg: color-mix(in srgb, var(--hue, var(--theme-brand)) 9%, #ffffff);
+  --art-fill: color-mix(in srgb, var(--hue, var(--theme-brand)) 22%, #ffffff);
+  --art-soft: color-mix(in srgb, var(--hue, var(--theme-brand)) 40%, #ffffff);
+  --art-accent: color-mix(in srgb, var(--hue, var(--theme-brand)) 55%, #1b1440);
+  color: color-mix(in srgb, var(--hue, var(--theme-brand)) 62%, #10183a);
+  background:
+    radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--hue, var(--theme-brand)) 22%, transparent), transparent 70%),
+    var(--art-bg);
+}
+:root:not([data-theme="dark"]) .game-art {
+  filter: none;
+}
+:root:not([data-theme="dark"]) .hub-stats .game-card-art,
+:root:not([data-theme="dark"]) .hub-guides .game-card-art {
+  color: var(--theme-brand);
+  --art-accent: var(--theme-brand-2);
+}
+
+/* ---------- Laptops with short screens ---------- */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .hub {
+    gap: 12px;
+  }
+  .hub-hero {
+    padding: 22px;
+  }
+  .hub-lede {
+    display: none;
+  }
+  .hub-ring {
+    width: 88px;
+    height: 88px;
+  }
+}
+
+/* ---------- Tablets and small laptops: "Today" as a band on top ---------- */
+@media (max-width: 1023px), (max-width: 1100px) and (orientation: portrait) {
+  .hub {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .hub-hero {
+    flex: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto auto;
+    column-gap: 20px;
+    align-items: center;
+    padding: 18px 22px;
+  }
+  .hub-kicker,
+  .hub-hero h1 {
+    grid-column: 1;
+  }
+  .hub-hero h1 {
+    margin: 6px 0 0;
+    font-size: 32px;
+  }
+  .hub-lede {
+    display: none;
+  }
+  .hub-progress {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    margin: 0;
+    padding: 0;
+  }
+  .hub-cta {
+    grid-column: 1;
+    margin-top: 12px;
+  }
+  .game-grid {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-auto-rows: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .hub-guides {
+    display: flex;
+  }
+  .game-card .game-card-category {
+    display: none;
+  }
+  .game-card-meta {
+    justify-content: flex-start;
+  }
+}
+
+/* ---------- Phones: compact "Today", three columns of tiles ---------- */
+@media (max-width: 760px) {
+  .hub {
+    gap: 10px;
+  }
+  .hub-hero {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 14px;
+    row-gap: 10px;
+    padding: 14px 16px;
+    border-radius: 20px;
+  }
+  .hub-kicker {
+    grid-column: 1 / -1;
+    font-size: 10.5px;
+  }
+  .hub-hero h1 {
+    display: none;
+  }
+  .hub-progress {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    gap: 14px;
+  }
+  .hub-ring {
+    width: 66px;
+    height: 66px;
+  }
+  .hub-ring-label strong {
+    font-size: 22px;
+  }
+  .hub-ring-label small {
+    font-size: 10px;
+  }
+  .hub-progress-text {
+    gap: 7px;
+  }
+  .hub-count {
+    font-size: 12.5px;
+  }
+  .hub-pips {
+    gap: 4px;
+  }
+  .hub-pips li {
+    width: 8px;
+    height: 8px;
+  }
+  .today-streak {
+    padding: 3px 9px;
+  }
+  .hub-cta {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    justify-content: center;
+    width: 100%;
+    margin: 0;
+    padding: 10px 14px;
+  }
+  .game-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .game-card,
+  .hub-tile {
+    gap: 5px;
+    padding: 6px 6px 7px;
+    border-radius: 16px;
+  }
+  .game-card-art {
+    padding: 6px;
+    border-radius: 11px;
+  }
+  .game-card-body {
+    padding: 0;
+  }
+  .game-card strong,
+  .hub-tile strong {
+    font-size: 12.5px;
+    text-align: center;
+  }
+  .game-card-category {
+    display: none;
+  }
+  /* "Today" becomes a round button on the drawing's corner. */
+  .game-card-meta {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+  }
+  .game-card-daily {
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    justify-content: center;
+    font-size: 0;
+    background: color-mix(in srgb, var(--theme-page) 70%, transparent);
+    backdrop-filter: blur(6px);
+  }
+  .game-card-daily svg {
+    width: 14px;
+    height: 14px;
+  }
+  .game-card-status {
+    top: 10px;
+    left: 10px;
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    font-size: 0;
+    box-shadow: 0 0 0 2px var(--theme-page);
+  }
+}
+
+/* Short phones: a single-line "Today". */
+@media (max-width: 760px) and (max-height: 700px) {
+  .hub-hero {
+    row-gap: 8px;
+    padding: 10px 12px;
+  }
+  .hub-ring {
+    width: 52px;
+    height: 52px;
+  }
+  .hub-ring-label strong {
+    font-size: 18px;
+  }
+  .hub-ring-label small {
+    display: none;
+  }
+  .hub-pips {
+    display: none;
+  }
+  .hub-cta {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  .game-card strong,
+  .hub-tile strong {
+    font-size: 11.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-card,
+  .game-card:hover,
+  .hub-tile,
+  .hub-tile:hover,
+  .hub-cta,
+  .hub-cta:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* "Up next" in the Today tile (desktops with room for it). */
+.hub-next {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+  padding: 12px 16px 12px 12px;
+  border: 1px solid var(--theme-glass-border);
+  place-items: initial;
+}
+.hub-next .game-art {
+  flex: none;
+  width: 64px;
+  height: 64px;
+}
+.hub-next > span {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--theme-text);
+}
+.hub-next small {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--hue);
+}
+.hub-next strong {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+}
+.hub-next span span {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--theme-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+:root:not([data-theme="dark"]) .hub-next small {
+  color: color-mix(in srgb, var(--hue) 62%, #10183a);
+}
+@media (max-height: 740px), (max-width: 1023px), (max-width: 1100px) and (orientation: portrait) {
+  .hub-next {
+    display: none;
+  }
+}

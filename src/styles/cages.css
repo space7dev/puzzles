@@ -37,7 +37,7 @@
   border-bottom: 1px solid var(--line);
   background: transparent;
   color: var(--theme-text, #29352e);
-  font-family: "Manrope", sans-serif;
+  font-family: var(--font-display);
   cursor: pointer;
   transition: background 0.12s;
 }
@@ -58,10 +58,10 @@
 }
 .cages-cell.selected {
   background: var(--theme-selected, #dbe7c9);
-  box-shadow: inset 0 0 0 2px var(--theme-accent, #789651);
+  box-shadow: inset 0 0 0 2px var(--theme-accent, var(--theme-accent));
 }
 .cages-cell:focus-visible {
-  outline: 3px solid #8bae59;
+  outline: 3px solid var(--theme-focus);
   outline-offset: -3px;
   z-index: 1;
 }
@@ -69,7 +69,7 @@
   position: absolute;
   top: 4%;
   left: 6%;
-  font-family: "DM Sans", sans-serif;
+  font-family: var(--font-body);
   /* Never below a readable size on small phones. */
   font-size: max(10px, calc(17cqi / var(--n, 4)));
   font-weight: 700;
@@ -105,7 +105,7 @@
   inset: 30% 6% 6%;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  font-family: "DM Sans", sans-serif;
+  font-family: var(--font-body);
   font-size: max(8.5px, calc(15cqi / var(--n, 4)));
   line-height: 1;
   color: var(--theme-muted, #7e8b6f);

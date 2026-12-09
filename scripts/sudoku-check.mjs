@@ -157,19 +157,19 @@ assert.match(
   /In progress/,
 );
 
-// Mobile layout in dark mode: no sideways scrolling.
+// Mobile layout in the light theme: no sideways scrolling.
 await page.goto(`${BASE}/#/sudoku`);
 await ready();
-await page.getByRole("button", { name: "Switch to dark theme" }).click();
+await page.getByRole("button", { name: "Switch to light theme" }).click();
 await page.setViewportSize({ width: 360, height: 800 });
 await page.waitForTimeout(300);
-await page.screenshot({ path: "output/checks/sudoku-mobile-dark.png", fullPage: true });
+await page.screenshot({ path: "output/checks/sudoku-mobile-light.png", fullPage: true });
 assert.equal(
   await page.evaluate(() => document.documentElement.scrollWidth > innerWidth),
   false,
 );
 await page.goto(BASE);
-await page.screenshot({ path: "output/checks/hub-mobile-dark.png", fullPage: true });
+await page.screenshot({ path: "output/checks/hub-mobile-light.png", fullPage: true });
 assert.equal(
   await page.evaluate(() => document.documentElement.scrollWidth > innerWidth),
   false,
@@ -193,6 +193,6 @@ await blocked.goto(BASE);
 assert.equal(await blocked.locator(".game-card").count(), 13);
 
 console.log(
-  "PASS: home screen, routing, conflicts, erase, undo, notes, arrows, hint, reload, help, full solve, new hard puzzle, progress badge, mobile dark, blocked storage; no browser errors.",
+  "PASS: home screen, routing, conflicts, erase, undo, notes, arrows, hint, reload, help, full solve, new hard puzzle, progress badge, mobile light theme, blocked storage; no browser errors.",
 );
 await browser.close();

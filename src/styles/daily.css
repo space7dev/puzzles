@@ -37,14 +37,6 @@
   .brand {
     font-size: 18px;
   }
-  /* Just the "?" (the words stay for screen readers). */
-  .help-button {
-    font-size: 0;
-    gap: 0;
-  }
-  .help-button > span {
-    font-size: 11px;
-  }
 }
 
 /* Free play / Today's puzzle switch in the game header. */
@@ -67,7 +59,7 @@
   background: var(--theme-surface, #fdfdf9);
   color: var(--theme-accent, #5e783e);
   font-weight: 650;
-  box-shadow: 0 1px 4px #2a3a1f1a;
+  box-shadow: 0 1px 4px #0508141f;
 }
 
 /* Shown in a game's control panel while playing the daily puzzle. */
@@ -96,7 +88,7 @@
   color: var(--theme-accent, #5e783e);
 }
 .daily-panel > strong {
-  font-family: "Manrope", sans-serif;
+  font-family: var(--font-display);
   font-size: 17px;
   letter-spacing: -0.3px;
 }
@@ -144,33 +136,6 @@
   background: var(--theme-hover, #eaf0df);
 }
 
-/* Home screen: today's daily puzzles. */
-.today {
-  max-width: 860px;
-  margin: 0 auto 28px;
-  padding: 22px 24px;
-  border: 1px solid var(--theme-border, #e4e7dd);
-  border-radius: 18px;
-  background: var(--theme-surface, #fdfdf9);
-}
-.today-streak {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 12px;
-  border-radius: 999px;
-  background: var(--theme-success, #dcebc8);
-  font-size: 12px;
-  color: var(--theme-text, #29352e);
-}
-.today-streak svg {
-  color: var(--theme-accent, #5e783e);
-}
-.today-streak strong {
-  font-family: "Manrope", sans-serif;
-  font-size: 16px;
-}
-
 /* Stats page. */
 .stats-page {
   max-width: 860px;
@@ -199,7 +164,7 @@
   color: var(--theme-accent, #5e783e);
 }
 .stat-tile strong {
-  font-family: "Manrope", sans-serif;
+  font-family: var(--font-display);
   font-size: 30px;
   letter-spacing: -1px;
   line-height: 1.1;
@@ -292,7 +257,7 @@
 }
 .stats-game h3 {
   margin: 0;
-  font-family: "Manrope", sans-serif;
+  font-family: var(--font-display);
   font-size: 15px;
 }
 .stats-game-head span {
@@ -349,9 +314,6 @@
 }
 
 @media (max-width: 760px) {
-  .today {
-    padding: 18px 16px;
-  }
   .stat-tiles {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

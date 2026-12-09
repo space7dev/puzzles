@@ -1,36 +1,4 @@
-/* Home screen and shell-level navigation for the puzzle collection. */
-.game-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 22px;
-  max-width: 860px;
-  margin: 0 auto;
-}
-.game-card {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 26px;
-  border: 1px solid var(--theme-border, #e4e7dd);
-  background: var(--theme-surface, #fdfdf9);
-  border-radius: 18px;
-  box-shadow: 0 4px 18px #313d2603;
-  transition:
-    transform 0.2s,
-    box-shadow 0.2s,
-    border-color 0.2s;
-}
-.game-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--theme-border-strong, #a7b98c);
-  box-shadow: 0 10px 28px #313d2612;
-}
-.game-card-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  margin-bottom: 8px;
-}
+/* Shell navigation and shared game controls. (The home screen is in home.css.) */
 .game-card-icon {
   display: inline-grid;
   place-items: center;
@@ -40,48 +8,6 @@
   background: var(--theme-selected, #e4edda);
   color: var(--theme-accent, #547538);
   transform: rotate(-4deg);
-}
-.game-card-status {
-  font-size: 10px;
-  padding: 5px 10px;
-  border-radius: 20px;
-  background: var(--theme-selected, #e4eadb);
-  color: var(--theme-accent, #657c47);
-}
-.game-card-status.solved {
-  background: var(--theme-success, #dcebc8);
-}
-.game-card strong {
-  font-family: "Manrope", sans-serif;
-  font-size: 22px;
-  font-weight: 650;
-  letter-spacing: -0.6px;
-}
-.game-card-tagline {
-  color: var(--theme-muted, #7d8573);
-  font-size: 13px;
-  line-height: 1.55;
-}
-.game-card-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: auto;
-  padding-top: 16px;
-  border-top: 1px solid var(--theme-border, #e9ecdf);
-}
-.game-card-footer small {
-  font-size: 10px;
-  color: var(--theme-muted, #9aa28b);
-}
-.game-card-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  font-weight: 650;
-  color: var(--theme-accent, #5e783e);
 }
 .game-nav {
   display: flex;
@@ -115,22 +41,8 @@
   color: var(--theme-muted, #7e8b6f);
 }
 @media (max-width: 760px) {
-  .game-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-  .game-card {
-    padding: 22px;
-  }
   .game-nav {
     margin-bottom: 16px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .game-card,
-  .game-card:hover {
-    transition: none;
-    transform: none;
   }
 }
 
@@ -162,7 +74,7 @@
   background: var(--theme-surface, #fdfdf9);
   color: var(--theme-accent, #5e783e);
   font-weight: 650;
-  box-shadow: 0 1px 4px #2a3a1f1a;
+  box-shadow: 0 1px 4px #0508141f;
 }
 .tool-button {
   border: 1px solid var(--theme-border, #dce1d3);

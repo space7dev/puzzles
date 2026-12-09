@@ -1,5 +1,5 @@
 import { Suspense, useEffect, useRef, useState } from "react";
-import { BookOpen, CalendarDays, ChevronLeft, Puzzle, Settings2, Shuffle } from "lucide-react";
+import { BarChart3, BookOpen, CalendarDays, ChevronLeft, Puzzle, Settings2, Shuffle } from "lucide-react";
 import { GameHub } from "./components/GameHub";
 import { StatsPage } from "./components/StatsPage";
 import { HelpModal } from "./components/HelpModal";
@@ -81,14 +81,16 @@ export default function App() {
             <Puzzle size={23} />
           </span>
           piece<span className="brand-light">by</span>piece
-          <span className="brand-dot">.</span>
         </a>
         <div className="header-right">
           <span>A small pause. A satisfying puzzle.</span>
+          <a className="header-link" href="#/stats" aria-label="Stats">
+            <BarChart3 size={16} /> <span className="nav-long">Stats</span>
+          </a>
           <InstallButton />
           <ThemeToggle />
-          <button className="help-button" onClick={() => setHelp(true)}>
-            How to play <span>?</span>
+          <button className="help-button" aria-label="How to play" onClick={() => setHelp(true)}>
+            <span className="nav-long">How to play</span> <span aria-hidden="true">?</span>
           </button>
         </div>
       </header>
@@ -156,7 +158,7 @@ export default function App() {
         ) : route.page === "stats" ? (
           <StatsPage />
         ) : (
-          <GameHub />
+          <GameHub onGuide={() => setGuide(GUIDE_INDEX)} />
         )}
       </main>
       {settingsOpen && (

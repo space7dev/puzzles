@@ -47,7 +47,7 @@
 .band.c6 { stroke: var(--c6); }
 .band.c7 { stroke: var(--c7); }
 .band.selecting {
-  stroke: var(--theme-accent, #789651);
+  stroke: var(--theme-accent, var(--theme-accent));
   opacity: 0.35;
 }
 .band.miss {
@@ -65,17 +65,17 @@
   border: 0;
   border-radius: 50%;
   background: transparent;
-  font-family: "Manrope", sans-serif;
+  font-family: var(--font-display);
   font-weight: 650;
   font-size: 4.1cqi;
   color: var(--theme-text, #29352e);
   cursor: pointer;
 }
 .words-cell.cursor {
-  box-shadow: inset 0 0 0 2px var(--theme-accent, #789651);
+  box-shadow: inset 0 0 0 2px var(--theme-accent, var(--theme-accent));
 }
 .words-cell:focus-visible {
-  outline: 3px solid #8bae59;
+  outline: 3px solid var(--theme-focus);
   outline-offset: -3px;
 }
 .words-cell.hinted {

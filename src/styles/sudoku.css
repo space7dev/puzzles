@@ -35,7 +35,7 @@
   border-bottom: 1px solid var(--line);
   background: transparent;
   color: var(--theme-text, #29352e);
-  font-family: "Manrope", sans-serif;
+  font-family: var(--font-display);
   cursor: pointer;
   transition: background 0.12s;
 }
@@ -62,10 +62,10 @@
 }
 .sudoku-cell.selected {
   background: var(--theme-selected, #dbe7c9);
-  box-shadow: inset 0 0 0 2px var(--theme-accent, #789651);
+  box-shadow: inset 0 0 0 2px var(--theme-accent, var(--theme-accent));
 }
 .sudoku-cell:focus-visible {
-  outline: 3px solid #8bae59;
+  outline: 3px solid var(--theme-focus);
   outline-offset: -3px;
   z-index: 1;
 }
@@ -92,7 +92,7 @@
   width: 100%;
   height: 100%;
   padding: 6%;
-  font-family: "DM Sans", sans-serif;
+  font-family: var(--font-body);
   font-size: 2.3cqi;
   line-height: 1;
   color: var(--theme-muted, #7e8b6f);
