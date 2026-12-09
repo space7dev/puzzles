@@ -1,6 +1,5 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap");
 :root {
-  font-family: "DM Sans", sans-serif;
+  font-family: var(--font-body);
   color: var(--theme-text, #29352e);
   background: var(--theme-page, #f7f8f2);
   font-synthesis: none;
@@ -31,7 +30,7 @@ button {
 }
 button:focus-visible,
 a:focus-visible {
-  outline: 3px solid #8bae59;
+  outline: 3px solid var(--theme-focus);
   outline-offset: 4px;
 }
 button:disabled {
@@ -57,7 +56,7 @@ header {
   display: flex;
   align-items: center;
   gap: 5px;
-  font-family: "Manrope", sans-serif;
+  font-family: var(--font-display);
   font-size: 23px;
   font-weight: 800;
   letter-spacing: -1px;
@@ -98,7 +97,7 @@ header {
   font-size: 12px;
   font-weight: 600;
 }
-.help-button > span {
+.help-button > span[aria-hidden] {
   border: 1px solid var(--theme-border-strong, #aab29f);
   border-radius: 50%;
   width: 17px;
@@ -130,11 +129,11 @@ main {
 .eyebrow > span {
   width: 6px;
   height: 6px;
-  background: #9cb777;
+  background: var(--theme-brand);
   border-radius: 100%;
 }
 h1 {
-  font-family: "Manrope", sans-serif;
+  font-family: var(--font-display);
   font-weight: 500;
   font-size: 49px;
   letter-spacing: -2.6px;
@@ -161,7 +160,7 @@ h1 em {
   background: var(--theme-surface, #fdfdf9);
   padding: 26px;
   border-radius: 18px;
-  box-shadow: 0 4px 18px #313d2603;
+  box-shadow: 0 4px 18px #05081408;
 }
 .error {
   color: var(--theme-error, #a54c39) !important;

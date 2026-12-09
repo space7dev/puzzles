@@ -1,7 +1,7 @@
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: #27302560;
+  background: #04060c99;
   backdrop-filter: blur(6px);
   z-index: 10;
   display: grid;
@@ -14,7 +14,7 @@
   border-radius: 20px;
   max-width: 440px;
   position: relative;
-  box-shadow: 0 30px 100px #14200e40;
+  box-shadow: 0 30px 100px #0508144d;
 }
 .close-modal {
   position: absolute;

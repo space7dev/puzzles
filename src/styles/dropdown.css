@@ -45,7 +45,7 @@
   border: 1px solid var(--theme-border, #dce1d3);
   border-radius: 11px;
   background: var(--theme-surface, #fdfdf9);
-  box-shadow: 0 12px 30px #14200e25;
+  box-shadow: 0 12px 30px #05081433;
   animation: dropdown-open 0.15s ease-out;
 }
 .dropdown-option {

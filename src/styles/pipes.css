@@ -35,15 +35,15 @@
   background: color-mix(in srgb, var(--water-soft) 55%, var(--theme-surface, #fdfdf9));
 }
 .pipes-cell.locked {
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--theme-accent, #789651) 45%, transparent);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--theme-accent, var(--theme-accent)) 45%, transparent);
 }
 .pipes-cell.selected {
-  outline: 2px solid var(--theme-accent, #789651);
+  outline: 2px solid var(--theme-accent, var(--theme-accent));
   outline-offset: -2px;
   z-index: 1;
 }
 .pipes-cell:focus-visible {
-  outline: 3px solid #8bae59;
+  outline: 3px solid var(--theme-focus);
   outline-offset: -3px;
   z-index: 1;
 }

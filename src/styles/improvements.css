@@ -51,7 +51,7 @@
   margin-top: 18px;
 }
 .completion-actions > .primary-button {
-  background: #718c50;
+  background: var(--theme-go-2);
   width: auto;
 }
 .crop-modal {
@@ -80,7 +80,7 @@
 }
 .crop-slider input {
   width: 100%;
-  accent-color: #718c50;
+  accent-color: var(--theme-go-2);
 }
 .tile.movable {
   touch-action: none;

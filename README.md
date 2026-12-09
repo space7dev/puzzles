@@ -27,7 +27,7 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite. Every page fits the window with no scrolling, on desktops, tablets and phones. The home screen shows today's progress and a card for each game, with a **Today** button for its daily puzzle; each game has its own address (`/#/slide`, `/#/jigsaw`, `/#/sudoku`, `/#/cages`, `/#/sums`, `/#/garden`, `/#/light`, `/#/mines`, `/#/nonogram`, `/#/pipes`, `/#/dots`, `/#/bridges`, `/#/words`), its daily puzzle adds `/daily` (`/#/sudoku/daily`), and your stats are at `/#/stats`.
+Open the local URL printed by Vite. Every page fits the window with no scrolling, on desktops, tablets and phones. The home screen shows today's progress (a ring, a dot per puzzle and your streak, with a button to carry on) and a tile for each game with a drawing of it in its own colour and a **Today** button for its daily puzzle; each game has its own address (`/#/slide`, `/#/jigsaw`, `/#/sudoku`, `/#/cages`, `/#/sums`, `/#/garden`, `/#/light`, `/#/mines`, `/#/nonogram`, `/#/pipes`, `/#/dots`, `/#/bridges`, `/#/words`), its daily puzzle adds `/daily` (`/#/sudoku/daily`), and your stats are at `/#/stats`.
 
 | Command | What it does |
 | --- | --- |
@@ -200,4 +200,8 @@ Each game is loaded only when it is opened, so adding games doesn't slow down th
 
 ## Credits
 
-Sample photographs are served locally and sourced from Unsplash. Google Fonts are optional; system fonts are used if unavailable.
+Sample photographs are served locally and sourced from Unsplash. The fonts, Manrope and Barlow (both SIL Open Font License), are bundled from the `@fontsource` packages, so the app never contacts a font server.
+
+## Look
+
+The design is called **Midnight Garden**: deep navy with soft aurora light, glass panels, a colour per puzzle and gradient buttons. The dark theme ("Midnight") is the default; the sun button switches to **Daylight**, the same design on a light background, and the choice is remembered. All colours live in `src/styles/theme.css` as variables for both themes; `src/styles/midnight.css` styles the shared parts (header, panels, buttons, boards) and `src/styles/home.css` the home screen. The puzzle drawings on the home screen are in `src/components/GameArt.tsx`, and `node scripts/make-icons.mjs` redraws the app icons.

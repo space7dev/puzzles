@@ -1,0 +1,379 @@
+/*
+ * Midnight Garden: the look of the whole app (colours are in theme.css).
+ * Soft aurora light behind glass panels, a colour per puzzle, gradient
+ * buttons. Loaded last, so these rules win over the older shared styles.
+ */
+:root {
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+body {
+  background: var(--theme-page);
+}
+.app-shell {
+  background:
+    radial-gradient(900px 520px at 8% -12%, var(--theme-glow-1), transparent 62%),
+    radial-gradient(820px 620px at 102% 112%, var(--theme-glow-2), transparent 62%),
+    radial-gradient(520px 420px at 72% 6%, var(--theme-glow-3), transparent 62%),
+    var(--theme-page);
+}
+h1,
+h2,
+h3 {
+  letter-spacing: -0.01em;
+}
+::selection {
+  background: color-mix(in srgb, var(--theme-brand) 40%, transparent);
+}
+
+/* ---------- Header ---------- */
+header {
+  border-bottom: 0;
+  padding: 0 32px;
+}
+.brand {
+  gap: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  margin-right: 10px;
+  border-radius: 11px;
+  transform: none;
+  color: #0b0f1a;
+  background: linear-gradient(135deg, var(--theme-brand), var(--theme-brand-2));
+  box-shadow: 0 6px 22px color-mix(in srgb, var(--theme-brand) 45%, transparent);
+}
+.brand-icon svg {
+  width: 21px;
+  height: 21px;
+}
+.brand-light {
+  margin: 0 0.28em;
+  font-weight: 600;
+  background: linear-gradient(90deg, var(--theme-brand), var(--theme-brand-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.header-right {
+  gap: 8px;
+}
+.header-right > span {
+  margin-right: 10px;
+  font-size: 12.5px;
+}
+.header-link,
+.help-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 13px;
+  border-radius: 11px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--theme-muted);
+}
+.header-link:hover,
+.help-button:hover {
+  background: color-mix(in srgb, var(--theme-text) 7%, transparent);
+  color: var(--theme-text);
+}
+.help-button > span[aria-hidden] {
+  display: inline-grid;
+  place-items: center;
+  border-color: currentColor;
+  color: inherit;
+}
+button:focus-visible,
+a:focus-visible {
+  outline-color: var(--theme-focus);
+}
+
+/* ---------- Panels: glass ---------- */
+.control-panel,
+.play-panel,
+.stats-games,
+.stat-tile,
+.stats-calendar,
+.daily-panel,
+.today-panel {
+  background: var(--theme-glass);
+  border: 1px solid var(--theme-glass-border);
+  border-radius: 24px;
+  box-shadow: var(--theme-shadow);
+  backdrop-filter: blur(16px);
+}
+.play-panel {
+  border-radius: 24px;
+}
+.section-heading h2,
+.puzzle-heading h2,
+.intro h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.puzzle-heading h2 {
+  font-size: 24px;
+}
+.intro h1 em {
+  background: linear-gradient(90deg, var(--theme-brand), var(--theme-brand-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.eyebrow {
+  color: var(--theme-brand);
+  letter-spacing: 0.12em;
+}
+.puzzle-heading .eyebrow {
+  font-size: 10px;
+}
+.puzzle-heading p {
+  font-size: 12px;
+}
+.panel-intro {
+  font-size: 12.5px;
+}
+.status-pill {
+  padding: 6px 11px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 0;
+  background: color-mix(in srgb, var(--theme-text) 7%, transparent);
+}
+.status-pill > span {
+  background: currentColor;
+}
+.status-pill.playing {
+  color: var(--theme-gold);
+  background: color-mix(in srgb, var(--theme-gold) 14%, transparent);
+}
+.status-pill.solved {
+  color: var(--theme-mint);
+  background: color-mix(in srgb, var(--theme-mint) 14%, transparent);
+}
+
+/* ---------- Buttons ---------- */
+.primary-button {
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--theme-go-text);
+  background: linear-gradient(135deg, var(--theme-go-1), var(--theme-go-2));
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--theme-go-2) 30%, transparent);
+}
+.primary-button:hover {
+  background: linear-gradient(135deg, var(--theme-go-1), var(--theme-go-2));
+  filter: brightness(1.06);
+  box-shadow: 0 14px 34px color-mix(in srgb, var(--theme-go-2) 42%, transparent);
+}
+.switch {
+  width: 38px;
+  height: 22px;
+}
+.switch > span {
+  width: 16px;
+  height: 16px;
+}
+.switch.on {
+  background: linear-gradient(90deg, var(--theme-go-1), var(--theme-go-2));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--theme-go-1) 40%, transparent);
+}
+.switch.on > span {
+  transform: translateX(16px);
+}
+.mode-switch {
+  border-radius: 13px;
+  border-color: var(--theme-glass-border);
+  background: color-mix(in srgb, var(--theme-text) 5%, transparent);
+}
+.mode-switch button,
+.mode-switch a {
+  border-radius: 10px;
+  font-size: 12.5px;
+}
+.mode-switch button.pressed,
+.mode-switch a[aria-current="page"] {
+  background: color-mix(in srgb, var(--theme-text) 12%, transparent);
+  color: var(--theme-text);
+  box-shadow: none;
+}
+.tool-button {
+  border-radius: 12px;
+  border-color: var(--theme-glass-border);
+  background: color-mix(in srgb, var(--theme-text) 5%, transparent);
+  font-size: 12.5px;
+  color: var(--theme-text);
+}
+.tool-button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--theme-accent) 16%, transparent);
+  color: var(--theme-text);
+}
+.size-options button {
+  border-radius: 10px;
+}
+.size-options button.active {
+  color: var(--theme-text);
+  border-color: transparent;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--theme-go-1) 40%, transparent), color-mix(in srgb, var(--theme-go-2) 40%, transparent));
+}
+
+/* ---------- Game navigation ---------- */
+.game-nav a,
+.guide-button,
+.settings-button {
+  border-radius: 11px;
+  color: var(--theme-text);
+}
+.game-nav-start > a,
+.guide-button,
+.settings-button {
+  border: 1px solid var(--theme-glass-border);
+  background: var(--theme-glass);
+  padding: 7px 12px;
+}
+.game-nav-start > a:hover,
+.guide-button:hover,
+.settings-button:hover {
+  background: var(--theme-hover);
+}
+
+/* ---------- Boards ---------- */
+.board-frame {
+  border-radius: 18px;
+  border-color: var(--theme-glass-border);
+  background: var(--theme-frame);
+  box-shadow:
+    0 18px 50px #0508143d,
+    inset 0 1px 0 #ffffff0d;
+}
+.board-frame.complete {
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--theme-go-1) 70%, transparent),
+    0 0 40px color-mix(in srgb, var(--theme-go-1) 30%, transparent);
+}
+.stats {
+  font-family: var(--font-body);
+}
+.stat strong {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+/* ---------- Phone settings sheet ---------- */
+.settings-bar {
+  background: var(--theme-glass-strong);
+  backdrop-filter: blur(16px);
+  border-bottom-color: var(--theme-glass-border);
+}
+.settings-open .control-panel {
+  background: var(--theme-glass-strong);
+}
+
+/* ---------- Dialogs and menus ---------- */
+.dropdown-menu {
+  border-radius: 16px;
+  border-color: var(--theme-glass-border);
+  background: var(--theme-glass-strong);
+  backdrop-filter: blur(18px);
+}
+.dropdown-trigger {
+  border-radius: 12px;
+}
+
+/* ---------- Easier small print ---------- */
+.solvable-note,
+.save-note {
+  font-size: 11.5px;
+}
+.setting-label,
+.number-setting strong,
+.library > p,
+.upload-zone > span:not(.upload-icon) {
+  font-size: 12.5px;
+}
+.number-setting p,
+.setting-label small {
+  font-size: 11.5px;
+}
+.library-label {
+  font-size: 10.5px;
+}
+.stat span {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+.play-hint {
+  font-size: 12.5px;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 760px) {
+  header {
+    padding: 0 12px 0 14px;
+  }
+  .brand {
+    font-size: 19px;
+  }
+  .brand-icon {
+    width: 32px;
+    height: 32px;
+    margin-right: 8px;
+  }
+  .header-link {
+    display: none;
+  }
+  .help-button {
+    padding: 8px;
+  }
+  .puzzle-heading h2 {
+    font-size: 20px;
+  }
+}
+
+/* ---------- Boards in Midnight ---------- */
+/* Mine Finder: covered squares stand up from the board. */
+:root[data-theme="dark"] .mines-cell.hidden {
+  background: linear-gradient(180deg, #26304e, #1b233b);
+  box-shadow:
+    inset 0 1px 0 #ffffff14,
+    0 1px 2px #0008;
+}
+:root[data-theme="dark"] .mines-cell.hidden:hover {
+  background: linear-gradient(180deg, #2e3a5e, #222b48);
+}
+:root:not([data-theme="dark"]) .mines-cell.hidden {
+  background: linear-gradient(180deg, #ffffff, #e8ecf8);
+  box-shadow:
+    inset 0 -2px 0 #1820351f,
+    0 1px 2px #18203514;
+}
+:root:not([data-theme="dark"]) .mines-board {
+  background: #dfe4f2;
+}
+
+/* Sliding Picture has the most settings: a little less space between them
+   so they fit beside the board on laptop screens. */
+@media (min-width: 761px) and (max-height: 999px) {
+  .slide-workspace .control-panel {
+    padding-block: 18px;
+  }
+  .slide-workspace .settings {
+    margin-top: 16px;
+    padding-top: 16px;
+  }
+}
+/* Jigsaw on short laptop screens: drop the small print. */
+@media (min-width: 761px) and (max-height: 820px) {
+  .jigsaw-workspace .jigsaw-picture .panel-intro + .panel-intro,
+  .jigsaw-workspace .play-preferences p,
+  .jigsaw-workspace .jigsaw-helpers p {
+    display: none;
+  }
+}

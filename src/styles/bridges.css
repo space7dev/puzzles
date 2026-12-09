@@ -50,7 +50,7 @@
 }
 .bridges-island text {
   fill: var(--theme-text, #29352e);
-  font-family: "Manrope", sans-serif;
+  font-family: var(--font-display);
   font-size: 0.42px;
   font-weight: 750;
   text-anchor: middle;
@@ -73,7 +73,7 @@
   fill: var(--theme-error, #a54c39);
 }
 .bridges-island.selected circle {
-  stroke: #8bae59;
+  stroke: var(--theme-focus);
   stroke-width: 0.11;
 }
 /* Invisible buttons over the islands, for the keyboard and screen readers. */
@@ -88,7 +88,7 @@
   cursor: grab;
 }
 .bridges-hit:focus-visible {
-  outline: 3px solid #8bae59;
+  outline: 3px solid var(--theme-focus);
   outline-offset: -2px;
 }
 .bridges-tools {
