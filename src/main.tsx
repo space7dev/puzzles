@@ -21,6 +21,7 @@ import "./styles/daily.css";
 import "./styles/fit.css";
 import "./styles/home.css";
 import "./styles/midnight.css";
+import "./styles/pages.css";
 
 applyTheme(getInitialTheme());
 setUpApp();

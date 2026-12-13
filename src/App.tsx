@@ -6,6 +6,7 @@ import { HelpModal } from "./components/HelpModal";
 import { GuideModal } from "./components/GuideModal";
 import { GUIDE_INDEX } from "./lib/guides";
 import { HubHelp } from "./components/HubHelp";
+import { GameArt, hueStyle } from "./components/GameArt";
 import { InstallButton } from "./components/InstallButton";
 import { ThemeToggle } from "./components/ThemeToggle";
 import { findGame, gameHref } from "./games/registry";
@@ -74,7 +75,10 @@ export default function App() {
 
   const Help = game?.Help ?? HubHelp;
   return (
-    <div className={`app-shell page-${page}${settingsOpen ? " settings-open" : ""}`}>
+    <div
+      className={`app-shell page-${page}${settingsOpen ? " settings-open" : ""}`}
+      style={game ? hueStyle(game.id) : undefined}
+    >
       <header>
         <a className="brand" href="#/">
           <span className="brand-icon">
@@ -112,6 +116,15 @@ export default function App() {
                 >
                   <BookOpen size={14} /> <span className="nav-long">Guide</span>
                 </button>
+                <span className="game-badge" aria-hidden="true">
+                  <span className="game-badge-art game-card-art">
+                    <GameArt id={game.id} />
+                  </span>
+                  <span>
+                    <strong>{game.name}</strong>
+                    <small>{game.category}</small>
+                  </span>
+                </span>
               </div>
               <div className="mode-switch play-mode" aria-label="Puzzle type">
                 <a

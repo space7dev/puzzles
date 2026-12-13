@@ -3,6 +3,8 @@ import { ArrowLeft, BookOpen, X } from "lucide-react";
 import { useDialogFocus } from "../hooks/useDialogFocus";
 import { Markdown } from "../lib/markdown";
 import { hasGuide, loadGuide } from "../lib/guides";
+import { games } from "../games/registry";
+import { GameArt, hueStyle } from "./GameArt";
 import "../styles/guide.css";
 
 /**
@@ -34,12 +36,15 @@ export function GuideModal({ guide, onClose }: { guide: string; onClose: () => v
     if (hasGuide(name) && name !== current) setTrail((t) => [...t, name]);
   };
   const ready = content?.name === current ? content : undefined;
+  // A puzzle's guide wears that puzzle's colour and drawing.
+  const game = games.find((g) => g.guide === current);
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
       <section
         ref={ref}
-        className="guide-modal"
+        className={`guide-modal${game ? " has-game" : ""}`}
+        style={game ? hueStyle(game.id) : undefined}
         role="dialog"
         aria-modal="true"
         aria-labelledby="guide-title"
@@ -54,6 +59,14 @@ export function GuideModal({ guide, onClose }: { guide: string; onClose: () => v
           ) : (
             <span className="guide-badge">
               <BookOpen size={15} /> Player guide
+            </span>
+          )}
+          {game && (
+            <span className="guide-game" aria-hidden="true">
+              <span className="guide-game-art game-card-art">
+                <GameArt id={game.id} />
+              </span>
+              {game.category}
             </span>
           )}
           <button type="button" className="guide-close" aria-label="Close guide" onClick={onClose}>

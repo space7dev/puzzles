@@ -173,3 +173,11 @@ Three new puzzles, bringing the collection to 13. Each is an original take on a 
 - **Boards.** Cross Sums and Lamplight use navy instead of green for walls and squares; Garden Plots' dark beds are jewel tones; Mine Finder's covered squares now stand out in both themes.
 - **Icons.** `scripts/make-icons.mjs` draws the new indigo-to-pink brand tile.
 - **Tests.** The Sudoku, Nonogram and Sliding Picture checks now switch to the light theme (dark is the default). The home markup keeps the class names the checks rely on.
+
+## 2026-12-13: Midnight Garden on every page
+
+- The first pass restyled colours everywhere but only rebuilt the home screen; the user pointed out that the other pages still looked the same. Now:
+- **Puzzle pages** take their puzzle's colour (`--hue` on the app shell): a badge with the puzzle's drawing in the top bar, a soft glow behind the board and around its frame, tinted panel corners, numbered section badges, stat cards in a column beside the board (a row on phones), glass number pad and tools, a hint bar, and a glowing selection in Sudoku, Math Cages and Cross Sums.
+- **Stats page** rebuilt: a header tile with the four totals, a larger calendar (one hue, dim to bright), and "By puzzle": a bar per puzzle (two columns on short screens; hidden on phones, where the list is used) above the picked puzzle's times in its colour. The bars use one colour checked with the dataviz validator for both themes (`--theme-chart`); 13 categorical hues would be too many to tell apart.
+- **Guides**: a puzzle's guide shows its drawing and colour in the header; dialogs are glass with a blurred backdrop.
+- Removed the old stats layout rules from `fit.css` and `daily.css`. The checks' selectors (`.stat-tile`, `.stats-games .dropdown-trigger`, `.stats-game`, calendar classes) are unchanged.

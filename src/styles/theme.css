@@ -43,6 +43,8 @@
   --theme-gold: #c48a0a;
   --theme-focus: #4a7dff;
   --theme-hero: linear-gradient(150deg, #ffffff, #f1edff 55%, #e7f7f6);
+  /* Chart bars (checked for lightness and contrast on the panels). */
+  --theme-chart: #1d72b8;
 }
 
 :root[data-theme="dark"] {
@@ -81,6 +83,7 @@
   --theme-gold: #f7c76b;
   --theme-focus: #8fb4ff;
   --theme-hero: linear-gradient(160deg, #2a2160, #171c33 55%, #102431);
+  --theme-chart: #3aa8e0;
 }
 
 .theme-toggle {
