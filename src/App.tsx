@@ -6,7 +6,8 @@ import { HelpModal } from "./components/HelpModal";
 import { GuideModal } from "./components/GuideModal";
 import { GUIDE_INDEX } from "./lib/guides";
 import { HubHelp } from "./components/HubHelp";
-import { GameArt, hueStyle } from "./components/GameArt";
+import { GAME_HUES, GameArt, hueStyle } from "./components/GameArt";
+import { GardenBackdrop } from "./components/GardenBackdrop";
 import { InstallButton } from "./components/InstallButton";
 import { ThemeToggle } from "./components/ThemeToggle";
 import { findGame, gameHref } from "./games/registry";
@@ -79,6 +80,7 @@ export default function App() {
       className={`app-shell page-${page}${settingsOpen ? " settings-open" : ""}`}
       style={game ? hueStyle(game.id) : undefined}
     >
+      <GardenBackdrop hue={game ? GAME_HUES[game.id] : undefined} calm={page === "game"} />
       <header>
         <a className="brand" href="#/">
           <span className="brand-icon">

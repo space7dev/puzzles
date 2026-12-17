@@ -22,6 +22,7 @@ import "./styles/fit.css";
 import "./styles/home.css";
 import "./styles/midnight.css";
 import "./styles/pages.css";
+import "./styles/garden3d.css";
 
 applyTheme(getInitialTheme());
 setUpApp();

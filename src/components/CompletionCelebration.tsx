@@ -6,6 +6,7 @@ import {
   particlesFor,
   rememberCelebration,
 } from "../lib/celebrations";
+import { BlossomBurst } from "./BlossomBurst";
 
 /**
  * The finish: one of several effects over the board (a different one from
@@ -25,6 +26,7 @@ export function CompletionCelebration() {
     <>
       {playing && (
         <div className={`celebration-effect ${effect}`} data-effect={effect} aria-hidden="true">
+          {effect === "blossom" && <BlossomBurst />}
           {particles.map((particle, index) => (
             <span key={index} className={particle.className} style={particle.style} />
           ))}

@@ -1,11 +1,11 @@
-import type { CSSProperties } from "react";
+﻿import type { CSSProperties } from "react";
 
 /**
  * The effects that play when a puzzle is solved. One is picked at random
  * each time, never the same as the time before, so finishing a puzzle
  * doesn't always look the same.
  */
-export const CELEBRATIONS = ["fireworks", "confetti", "petals", "bubbles", "stars", "ripples"] as const;
+export const CELEBRATIONS = ["fireworks", "confetti", "petals", "bubbles", "stars", "ripples", "blossom"] as const;
 export type Celebration = (typeof CELEBRATIONS)[number];
 
 const LAST_KEY = "celebration:last";
@@ -55,6 +55,7 @@ export const CELEBRATION_DURATION: Record<Celebration, number> = {
   bubbles: 6200,
   stars: 5200,
   ripples: 6400,
+  blossom: 6500,
 };
 
 const PALETTE = ["#ffd36b", "#9ce9dc", "#f8a6cd", "#b9d98b", "#b6bbff", "#ffb38a", "#a6efd3"];
@@ -195,5 +196,25 @@ export function particlesFor(effect: Celebration, random: () => number = Math.ra
           },
         }));
       }).flat();
+    case "blossom":
+      // Petals bloom out of the board in 3D (BlossomBurst); this is the glowing
+      // pollen that rises after them, and all there is without WebGL.
+      return Array.from({ length: 26 }, () => {
+        const size = px(between(5, 11, random));
+        return {
+          className: "effect-particle pollen",
+          style: {
+            left: pct(between(22, 78, random)),
+            top: pct(between(40, 80, random)),
+            width: size,
+            height: size,
+            animationDuration: ms(between(2400, 3700, random)),
+            animationDelay: ms(between(700, 2700, random)),
+            "--color": pick(["#ffd36b", "#9ce9dc", "#f8a6cd", "#b6bbff", "#ffe9a8"], random),
+            "--drift": px(between(-50, 50, random)),
+            "--rise": px(between(70, 190, random)),
+          },
+        };
+      });
   }
 }

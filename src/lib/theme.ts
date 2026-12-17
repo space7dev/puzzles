@@ -13,6 +13,9 @@ export function getInitialTheme(): Theme {
   return "dark";
 }
 
+/** The theme showing now (as set on <html>). */
+export const isDarkTheme = () => document.documentElement.dataset.theme === "dark";
+
 export function applyTheme(theme: Theme) {
   document.documentElement.dataset.theme = theme;
   document

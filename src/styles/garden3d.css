@@ -1,0 +1,53 @@
+/*
+ * The 3D parts of Midnight Garden (three.js, see src/three/).
+ * The backdrop sits behind every page: .app-shell is its own stacking
+ * context, so z-index -1 puts the canvas above the shell's painted glow
+ * and below everything else, without changing how panels and sheets layer.
+ */
+.app-shell {
+  isolation: isolate;
+}
+.garden-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.8s ease;
+}
+.garden-backdrop.ready {
+  opacity: 1;
+}
+.garden-backdrop canvas,
+.blossom-burst canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Blossom finish: petals in 3D over the board, then pollen rising. */
+.blossom-burst {
+  position: absolute;
+  inset: 0;
+}
+.pollen {
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 22%, var(--color) 48%, transparent 72%);
+  box-shadow: 0 0 10px var(--color);
+  animation-name: pollen;
+  animation-timing-function: cubic-bezier(0.25, 0.6, 0.4, 1);
+}
+@keyframes pollen {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.4);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--drift), calc(-1 * var(--rise))) scale(1);
+  }
+}
