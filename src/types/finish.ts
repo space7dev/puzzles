@@ -22,4 +22,15 @@ export type SolveFinish =
       islands: { cell: number; count: number }[];
       /** The built bridges: islands a and b (indexes), and 1 or 2 bridges. */
       bridges: { a: number; b: number; count: number }[];
-    };
+    }
+  /* Grid puzzles: their squares are read from the board itself (src/three/grid.ts). */
+  | { kind: "sudoku"; size: number }
+  | { kind: "cages"; size: number; cages: { cells: number[]; target: number }[] }
+  | {
+      kind: "sums";
+      size: number;
+      /** Each sum: its clue square and its squares, in reading order. */
+      runs: { clue: number; cells: number[] }[];
+    }
+  | { kind: "light"; size: number; lamps: number[] }
+  | { kind: "mines"; size: number; mines: number[] };

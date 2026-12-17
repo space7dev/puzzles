@@ -6,6 +6,11 @@ const SCENES = {
   nonogram: () => import("../three/nonogramFinish"),
   garden: () => import("../three/gardenFinish"),
   bridges: () => import("../three/bridgesFinish"),
+  sudoku: () => import("../three/sudokuFinish"),
+  cages: () => import("../three/cagesFinish"),
+  sums: () => import("../three/sumsFinish"),
+  light: () => import("../three/lightFinish"),
+  mines: () => import("../three/minesFinish"),
 } as const;
 
 /** How long a 3D finish plays, in milliseconds (the scenes run 7 seconds). */

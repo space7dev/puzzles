@@ -101,7 +101,7 @@ export function SumsBoard({ game, selected, preparing, onSelect }: SumsBoardProp
               </button>
             );
           })}
-          {solved && <CompletionCelebration />}
+          {solved && <CompletionCelebration finish={{ kind: "sums", size: n, runs: shape.runs }} />}
         </div>
       </div>
     </div>

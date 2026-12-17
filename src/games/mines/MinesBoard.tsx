@@ -108,7 +108,11 @@ export function MinesBoard({ game, selected, onSelect, onAct, onFlag }: MinesBoa
               </button>
             );
           })}
-          {status === "won" && <CompletionCelebration />}
+          {status === "won" && (
+            <CompletionCelebration
+              finish={{ kind: "mines", size, mines: (mines ?? []).flatMap((mine, cell) => (mine ? [cell] : [])) }}
+            />
+          )}
         </div>
       </div>
     </div>

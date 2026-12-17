@@ -89,7 +89,11 @@ export function LightBoard({ game, selected, preparing, onSelect, onCycle, onMar
               </button>
             );
           })}
-          {solved && <CompletionCelebration />}
+          {solved && (
+            <CompletionCelebration
+              finish={{ kind: "light", size: n, lamps: marks.flatMap((mark, cell) => (mark === LAMP ? [cell] : [])) }}
+            />
+          )}
         </div>
       </div>
     </div>

@@ -1,7 +1,10 @@
 import {
   AdditiveBlending,
+  BufferAttribute,
+  BufferGeometry,
   Color,
   NormalBlending,
+  Points,
   Shape,
   ShapeGeometry,
   ShaderMaterial,
@@ -138,3 +141,38 @@ export function disposeRenderer(renderer: WebGLRenderer) {
 
 /** A random number in a range. */
 export const between = (low: number, high: number) => low + Math.random() * (high - low);
+
+/**
+ * Glowing points for the 3D finishes (lanterns, lamps, seeds …), sized in
+ * pixels for the finish stage's camera (3000 units away).
+ */
+export function glowPoints(count: number, colors: readonly string[], size: number, dark: boolean) {
+  const positions = new Float32Array(count * 3);
+  const colorValues = new Float32Array(count * 3);
+  fillColors(colorValues, colors, count);
+  const geometry = new BufferGeometry();
+  geometry.setAttribute("position", new BufferAttribute(positions, 3));
+  geometry.setAttribute("aPhase", new BufferAttribute(new Float32Array(count).map(() => Math.random()), 1));
+  geometry.setAttribute("aSize", new BufferAttribute(new Float32Array(count).map(() => between(0.75, 1.2)), 1));
+  geometry.setAttribute("aColor", new BufferAttribute(colorValues, 3));
+  const material = glowMaterial(dark);
+  material.uniforms.uCameraZ.value = 1e7;
+  material.uniforms.uSize.value = 3000 * size;
+  material.uniforms.uPixelRatio.value = Math.min(window.devicePixelRatio || 1, 2);
+  const points = new Points(geometry, material);
+  points.frustumCulled = false;
+  return {
+    points,
+    set(i: number, x: number, y: number, z: number) {
+      positions[i * 3] = x;
+      positions[i * 3 + 1] = y;
+      positions[i * 3 + 2] = z;
+    },
+    /** After moving points: the time (for twinkling) and how strongly they glow. */
+    commit(time: number, opacity: number) {
+      geometry.attributes.position.needsUpdate = true;
+      material.uniforms.uTime.value = time;
+      material.uniforms.uOpacity.value = opacity;
+    },
+  };
+}

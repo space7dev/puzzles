@@ -117,7 +117,7 @@ export function CagesBoard({
               </button>
             );
           })}
-          {solved && <CompletionCelebration />}
+          {solved && <CompletionCelebration finish={{ kind: "cages", size, cages }} />}
         </div>
       </div>
     </div>

@@ -141,7 +141,8 @@ for (let i = 0; i < 16; i++) {
 s = await state();
 assert.equal(s.status, "solved");
 await page.getByText(/Solved in/).waitFor();
-assert.ok((await page.locator(".effect-particle").count()) > 0);
+// A finish plays: the shared effects, or (with WebGL) the puzzle's own 3D finish.
+assert.ok((await page.locator(".effect-particle, .solve-stage").count()) > 0);
 await page.waitForTimeout(900);
 await page.screenshot({ path: "output/checks/cages-solved.png", fullPage: true });
 

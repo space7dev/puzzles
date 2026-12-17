@@ -97,7 +97,7 @@ export function SudokuBoard({
               </button>
             );
           })}
-          {solved && <CompletionCelebration />}
+          {solved && <CompletionCelebration finish={{ kind: "sudoku", size: 9 }} />}
         </div>
       </div>
     </div>

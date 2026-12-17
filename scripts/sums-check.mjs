@@ -98,7 +98,8 @@ for (const cell of whites) {
 s = await state();
 assert.equal(s.status, "solved");
 await page.getByText("All adds up!").waitFor();
-assert.ok((await page.locator(".effect-particle").count()) > 0);
+// A finish plays: the shared effects, or (with WebGL) the puzzle's own 3D finish.
+assert.ok((await page.locator(".effect-particle, .solve-stage").count()) > 0);
 assert.equal(await page.locator(".sums-across.over, .sums-down.over").count(), 0);
 await page.waitForTimeout(900);
 await page.screenshot({ path: "output/checks/sums-solved.png" });
