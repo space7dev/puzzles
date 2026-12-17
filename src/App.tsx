@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { BarChart3, BookOpen, CalendarDays, ChevronLeft, Puzzle, Settings2, Shuffle } from "lucide-react";
 import { GameHub } from "./components/GameHub";
 import { StatsPage } from "./components/StatsPage";
@@ -8,6 +8,8 @@ import { GUIDE_INDEX } from "./lib/guides";
 import { HubHelp } from "./components/HubHelp";
 import { GAME_HUES, GameArt, hueStyle } from "./components/GameArt";
 import { GardenBackdrop } from "./components/GardenBackdrop";
+import { GardenEffectsToggle } from "./components/GardenEffectsToggle";
+import { gardenEffectsOn, subscribeGardenEffects } from "./lib/gardenEffects";
 import { InstallButton } from "./components/InstallButton";
 import { ThemeToggle } from "./components/ThemeToggle";
 import { findGame, gameHref } from "./games/registry";
@@ -19,6 +21,8 @@ const COMPACT = "(max-width: 760px), (max-width: 1000px) and (orientation: portr
 /** App shell: header, routing between the home screen and each game. */
 export default function App() {
   const route = useHashRoute();
+  /** Off: no 3D backdrop at all (its scene and graphics memory are let go). */
+  const gardenEffects = useSyncExternalStore(subscribeGardenEffects, gardenEffectsOn);
   const game = route.page === "game" ? findGame(route.id) : undefined;
   const daily = route.page === "game" && route.daily;
   const [help, setHelp] = useState(false);
@@ -80,7 +84,7 @@ export default function App() {
       className={`app-shell page-${page}${settingsOpen ? " settings-open" : ""}`}
       style={game ? hueStyle(game.id) : undefined}
     >
-      <GardenBackdrop hue={game ? GAME_HUES[game.id] : undefined} calm={page === "game"} />
+      {gardenEffects && <GardenBackdrop hue={game ? GAME_HUES[game.id] : undefined} calm={page === "game"} />}
       <header>
         <a className="brand" href="#/">
           <span className="brand-icon">
@@ -94,6 +98,7 @@ export default function App() {
             <BarChart3 size={16} /> <span className="nav-long">Stats</span>
           </a>
           <InstallButton />
+          <GardenEffectsToggle />
           <ThemeToggle />
           <button className="help-button" aria-label="How to play" onClick={() => setHelp(true)}>
             <span className="nav-long">How to play</span> <span aria-hidden="true">?</span>

@@ -1,4 +1,5 @@
-﻿import type { CSSProperties } from "react";
+import type { CSSProperties } from "react";
+import { gardenEffectsOn } from "./gardenEffects";
 
 /**
  * The effects that play when a puzzle is solved. One is picked at random
@@ -22,19 +23,30 @@ function read(key: string): string | null {
   }
 }
 
-/** A random effect, different from `last`. `random` is injectable for tests. */
-export function pickCelebration(last: unknown, random: () => number = Math.random): Celebration {
-  const choices = CELEBRATIONS.filter((effect) => effect !== last);
+/** Effects that need the garden effects switch on (they use 3D). */
+const GARDEN_ONLY: readonly Celebration[] = ["blossom"];
+
+/** A random effect from `allowed`, different from `last`. `random` is injectable for tests. */
+export function pickCelebration(
+  last: unknown,
+  random: () => number = Math.random,
+  allowed: readonly Celebration[] = CELEBRATIONS,
+): Celebration {
+  const choices = allowed.filter((effect) => effect !== last);
   return choices[Math.floor(random() * choices.length) % choices.length];
 }
 
-/** The effect for this solve, avoiding the one shown last time (remembered across visits). */
+/**
+ * The effect for this solve, avoiding the one shown last time (remembered
+ * across visits), and without the 3D one when garden effects are off.
+ */
 export function nextCelebration(): Celebration {
   if (import.meta.env?.DEV) {
     const forced = read(FORCE_KEY);
     if (isCelebration(forced)) return forced;
   }
-  return pickCelebration(read(LAST_KEY));
+  const allowed = gardenEffectsOn() ? CELEBRATIONS : CELEBRATIONS.filter((effect) => !GARDEN_ONLY.includes(effect));
+  return pickCelebration(read(LAST_KEY), Math.random, allowed);
 }
 
 export function rememberCelebration(effect: Celebration) {

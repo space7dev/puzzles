@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { CELEBRATIONS, CELEBRATION_DURATION, particlesFor, pickCelebration } from "./celebrations";
+import { CELEBRATIONS, CELEBRATION_DURATION, nextCelebration, particlesFor, pickCelebration } from "./celebrations";
+import { setGardenEffects } from "./gardenEffects";
 import { createRng } from "./rng";
 
 test("a different effect from last time, and every effect gets picked", () => {
@@ -19,6 +20,21 @@ test("a different effect from last time, and every effect gets picked", () => {
   assert.ok(CELEBRATIONS.includes(pickCelebration("old-effect")));
   // Even a random source returning 1 stays in range.
   assert.ok(CELEBRATIONS.includes(pickCelebration("confetti", () => 0.9999999)));
+});
+
+test("with garden effects off, the 3D blossom is never picked", () => {
+  setGardenEffects(false);
+  try {
+    for (let i = 0; i < 300; i++) assert.notEqual(nextCelebration(), "blossom");
+    const rng = createRng(3);
+    const allowed = CELEBRATIONS.filter((effect) => effect !== "blossom");
+    for (let i = 0; i < 300; i++) assert.notEqual(pickCelebration(null, rng, allowed), "blossom");
+  } finally {
+    setGardenEffects(true);
+  }
+  // Back on, it's one of the choices again.
+  const seen = new Set(Array.from({ length: 300 }, () => nextCelebration()));
+  assert.ok(seen.has("blossom"));
 });
 
 test("every effect has pieces that finish before the effect is removed", () => {

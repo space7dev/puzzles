@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { GardenLook, GardenScene } from "../three/gardenScene";
 import { isDarkTheme } from "../lib/theme";
 

@@ -25,6 +25,31 @@
   height: 100%;
 }
 
+/* Header switch for the garden effects: glowing when on, struck through when off. */
+.garden-toggle {
+  position: relative;
+}
+.garden-toggle[aria-pressed="true"] {
+  color: var(--theme-gold);
+}
+.garden-toggle[aria-pressed="true"] svg {
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--theme-gold) 60%, transparent));
+}
+.garden-toggle[aria-pressed="false"] {
+  color: var(--theme-muted);
+}
+.garden-toggle[aria-pressed="false"]::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  /* A thin edge in the button's colour, so the slash cuts across the sparkle. */
+  box-shadow: 0 0 0 1.5px var(--theme-surface);
+  transform: rotate(45deg);
+}
+
 /* Blossom finish: petals in 3D over the board, then pollen rising. */
 .blossom-burst {
   position: absolute;
