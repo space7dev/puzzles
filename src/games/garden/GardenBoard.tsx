@@ -124,7 +124,7 @@ export function GardenBoard({ game, selected, conflicts, blocked, preparing, onT
               </button>
             );
           })}
-          {solved && <CompletionCelebration />}
+          {solved && <CompletionCelebration finish={{ kind: "garden", size, flowers: game.solution }} />}
         </div>
       </div>
     </div>

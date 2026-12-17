@@ -50,6 +50,28 @@
   transform: rotate(45deg);
 }
 
+/* A puzzle's own 3D finish (src/three/stage.ts), exactly over its squares.
+   The curtain hides the flat board while the 3D one is tilted. */
+.solve-stage,
+.solve-curtain,
+.solve-stage canvas {
+  position: absolute;
+  inset: 0;
+}
+.solve-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.solve-curtain {
+  background: var(--theme-frame);
+}
+/* The message waits until the 3D has settled, so it doesn't cover the show
+   (screen readers still hear it straight away). */
+.celebration-effect.solve-finish ~ .celebration {
+  animation-delay: 5.9s;
+}
+
 /* Blossom finish: petals in 3D over the board, then pollen rising. */
 .blossom-burst {
   position: absolute;

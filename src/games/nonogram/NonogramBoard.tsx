@@ -389,7 +389,7 @@ export function NonogramBoard({
                 className="nonogram-celebration"
                 style={{ gridColumn: `2 / span ${size}`, gridRow: `2 / span ${size}` }}
               >
-                <CompletionCelebration />
+                <CompletionCelebration finish={{ kind: "nonogram", size, solution: game.solution, pictureSrc }} />
               </div>
             )}
           </div>

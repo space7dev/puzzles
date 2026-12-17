@@ -185,7 +185,16 @@ export function BridgesBoard({ game, links, selected, onSelect, onCycle }: Bridg
               onFocus={() => onSelect(i)}
             />
           ))}
-          {solved && <CompletionCelebration />}
+          {solved && (
+            <CompletionCelebration
+              finish={{
+                kind: "bridges",
+                size: n,
+                islands,
+                bridges: links.flatMap(({ a, b }, i) => (bridges[i] ? [{ a, b, count: bridges[i] }] : [])),
+              }}
+            />
+          )}
         </div>
       </div>
     </div>

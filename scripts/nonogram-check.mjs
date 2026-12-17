@@ -110,7 +110,8 @@ s = await state();
 assert.equal(s.status, "solved");
 await page.getByText("Solved!", { exact: true }).waitFor();
 assert.equal(await page.locator(".nonogram-clue.done").count(), 10);
-assert.ok((await page.locator(".effect-particle").count()) > 0);
+// A finish plays: the shared effects, or (with WebGL) the puzzle's own 3D finish.
+assert.ok((await page.locator(".effect-particle, .solve-stage").count()) > 0);
 
 // Picture puzzles: pick a photo, solve, see the photo.
 await page.getByRole("button", { name: "From a picture" }).click();
