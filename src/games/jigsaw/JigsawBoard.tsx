@@ -151,7 +151,7 @@ export function JigsawBoard({ game, layout, src, guide, selected, onSelect, onDr
           {drag && order.filter((i) => held.has(i)).map(renderPiece)}
           {solved && <use className="jigsaw-finished" href={`#${id}-picture`} />}
         </svg>
-        {solved && <CompletionCelebration />}
+        {solved && <CompletionCelebration finish={{ kind: "jigsaw", size: n, src, paths }} />}
       </div>
     </div>
   );

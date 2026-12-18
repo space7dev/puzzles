@@ -11,6 +11,11 @@ const SCENES = {
   sums: () => import("../three/sumsFinish"),
   light: () => import("../three/lightFinish"),
   mines: () => import("../three/minesFinish"),
+  slide: () => import("../three/slideFinish"),
+  jigsaw: () => import("../three/jigsawFinish"),
+  pipes: () => import("../three/pipesFinish"),
+  dots: () => import("../three/dotsFinish"),
+  words: () => import("../three/wordsFinish"),
 } as const;
 
 /** How long a 3D finish plays, in milliseconds (the scenes run 7 seconds). */

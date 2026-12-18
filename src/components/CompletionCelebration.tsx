@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Sparkles } from "lucide-react";
 import {
   CELEBRATION_DURATION,
+  forcedCelebration,
   nextCelebration,
   particlesFor,
   rememberCelebration,
@@ -19,7 +20,11 @@ import { FINISH_DURATION, SolveStage } from "./SolveStage";
  */
 export function CompletionCelebration({ finish }: { finish?: SolveFinish }) {
   const [own] = useState(
-    () => !!finish && gardenEffectsOn() && !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    () =>
+      !!finish &&
+      !forcedCelebration() &&
+      gardenEffectsOn() &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
   /** The 3D finish couldn't play (no WebGL): use a shared effect instead. */
   const [failed, setFailed] = useState(false);

@@ -68,7 +68,7 @@ export function PuzzleBoard({
             src={image.src}
             alt={`Complete ${image.name} reference`}
           />
-          {status === "solved" && <CompletionCelebration />}
+          {status === "solved" && <CompletionCelebration finish={{ kind: "slide", size, src: image.src }} />}
         </div>
       </div>
     </div>

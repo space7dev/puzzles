@@ -163,7 +163,7 @@ export function DotsBoard({ game, paths, stroke, selected, preparing, onSelect, 
               )),
             )}
           </svg>
-          {solved && <CompletionCelebration />}
+          {solved && <CompletionCelebration finish={{ kind: "dots", size: n, paths }} />}
         </div>
       </div>
     </div>

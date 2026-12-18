@@ -3,6 +3,7 @@ import {
   CanvasTexture,
   Color,
   Float32BufferAttribute,
+  type Material,
   Group,
   Mesh,
   MeshBasicMaterial,
@@ -52,68 +53,80 @@ export const squaresOf = (container: HTMLElement) => {
  */
 export async function createTiles(stage: Stage, container: HTMLElement, squares: HTMLElement[]): Promise<Tile[]> {
   const origin = container.getBoundingClientRect();
-  const scale = Math.min(window.devicePixelRatio || 1, 2);
-  const face = await paintBoard(squares, origin, scale);
+  const board = squares[0]?.parentElement;
+  const face = await paintBoard(board ?? null, origin, Math.min(window.devicePixelRatio || 1, 2));
   const texture = new CanvasTexture(face);
   texture.colorSpace = SRGBColorSpace;
   texture.anisotropy = 4;
   const top = new MeshBasicMaterial({ map: texture });
-  const body = new BoxGeometry(1, 1, 1).translate(0, 0, -0.5);
   // Sides take a little of the puzzle's colour, so tall tiles read as solid shapes.
   const hue = cssColor(getComputedStyle(container).getPropertyValue("--hue"), "#8b9cff");
   const sides = new Map<string, MeshLambertMaterial>();
 
   return squares.map((element, cell) => {
-    const rect = element.getBoundingClientRect();
-    const w = rect.width;
-    const h = rect.height;
-    const x = rect.left - origin.left + w / 2 - stage.width / 2;
-    const y = stage.height / 2 - (rect.top - origin.top + h / 2);
     const color = squareColor(element);
-
-    // The top: this square's part of the board's picture.
-    const plane = new PlaneGeometry(w, h);
-    const left = (rect.left - origin.left) / origin.width;
-    const right = (rect.right - origin.left) / origin.width;
-    const upper = 1 - (rect.top - origin.top) / origin.height;
-    const lower = 1 - (rect.bottom - origin.top) / origin.height;
-    // PlaneGeometry's corners: top left, top right, bottom left, bottom right.
-    plane.setAttribute("uv", new Float32BufferAttribute([left, upper, right, upper, left, lower, right, lower], 2));
-    const topMesh = new Mesh(plane, top);
-    topMesh.position.z = 0.3;
-
-    // The body: the square's colour, shaded on its sides.
     const key = color.getHexString();
     let side = sides.get(key);
     if (!side) {
       side = new MeshLambertMaterial({ color: color.clone().lerp(hue, 0.3).multiplyScalar(0.85) });
       sides.set(key, side);
     }
-    const bodyMesh = new Mesh(body, side);
-    bodyMesh.scale.set(w * 0.98, h * 0.98, 0.5);
-
-    const group = new Group();
-    group.position.set(x, y, 0);
-    group.add(bodyMesh, topMesh);
-    stage.board.add(group);
-    return {
-      cell,
-      element,
-      group,
-      x,
-      y,
-      w,
-      h,
-      color,
-      lift(height: number) {
-        const raised = Math.max(height, 0.5);
-        group.position.z = raised;
-        bodyMesh.scale.z = raised;
-      },
-    };
+    return { ...makeTile(stage, origin, element.getBoundingClientRect(), top, side), cell, element, color };
   });
 }
 
+/** A tile without its square: where it is, and how to raise it. */
+export type TileBody = Pick<Tile, "group" | "x" | "y" | "w" | "h" | "lift">;
+
+const BODY = new BoxGeometry(1, 1, 1).translate(0, 0, -0.5);
+
+/**
+ * One tile over `rect` (a box on the page). Its top shows the same part of
+ * `top`'s picture, which covers `origin` (or `uv` gives the part directly:
+ * left, right, top and bottom, from 0 to 1).
+ */
+export function makeTile(
+  stage: Stage,
+  origin: DOMRect,
+  rect: { left: number; top: number; width: number; height: number },
+  top: Material,
+  side: Material,
+  uv?: [number, number, number, number],
+): TileBody {
+  const w = rect.width;
+  const h = rect.height;
+  const x = rect.left - origin.left + w / 2 - stage.width / 2;
+  const y = stage.height / 2 - (rect.top - origin.top + h / 2);
+  const [left, right, upper, lower] = uv ?? [
+    (rect.left - origin.left) / origin.width,
+    (rect.left + w - origin.left) / origin.width,
+    1 - (rect.top - origin.top) / origin.height,
+    1 - (rect.top + h - origin.top) / origin.height,
+  ];
+  const plane = new PlaneGeometry(w, h);
+  // PlaneGeometry's corners: top left, top right, bottom left, bottom right.
+  plane.setAttribute("uv", new Float32BufferAttribute([left, upper, right, upper, left, lower, right, lower], 2));
+  const topMesh = new Mesh(plane, top);
+  topMesh.position.z = 0.3;
+  const bodyMesh = new Mesh(BODY, side);
+  bodyMesh.scale.set(w * 0.98, h * 0.98, 0.5);
+  const group = new Group();
+  group.position.set(x, y, 0);
+  group.add(bodyMesh, topMesh);
+  stage.board.add(group);
+  return {
+    group,
+    x,
+    y,
+    w,
+    h,
+    lift(height: number) {
+      const raised = Math.max(height, 0.5);
+      group.position.z = raised;
+      bodyMesh.scale.z = raised;
+    },
+  };
+}
 /** A square's colour: its background, or the first colour of its gradient. */
 function squareColor(element: HTMLElement) {
   const style = getComputedStyle(element);
@@ -128,30 +141,40 @@ const isClear = (css: string) => !css || css === "transparent" || /rgba\([^)]*,\
 
 // ---------- Painting the board ----------
 
-/** The board's squares painted onto one canvas, as they look on the page. */
-async function paintBoard(squares: HTMLElement[], origin: DOMRect, scale: number) {
+/**
+ * The board painted onto one canvas, as it looks on the page: its squares
+ * and any SVG layers (lines, bands), in the order the page stacks them.
+ */
+async function paintBoard(board: HTMLElement | null, origin: DOMRect, scale: number) {
   const canvas = document.createElement("canvas");
   canvas.width = Math.max(1, Math.round(origin.width * scale));
   canvas.height = Math.max(1, Math.round(origin.height * scale));
   const context = canvas.getContext("2d")!;
   context.scale(scale, scale);
-  const board = squares[0]?.parentElement;
-  if (board) fillBox(context, board, origin, false);
-  for (const square of squares) {
-    fillBox(context, square, origin, true);
-    for (const inner of square.querySelectorAll<HTMLElement>("*")) {
-      if (inner.closest("svg")) continue;
-      fillBox(context, inner, origin, false);
+  if (!board) return canvas;
+  // SVGs draw as images, which load in the background: start them all, then paint in order.
+  const steps: (() => void | Promise<void>)[] = [() => fillBox(context, board, origin, false)];
+  for (const child of board.children) {
+    if (child.matches(".celebration-effect, .celebration")) continue;
+    if (child instanceof SVGSVGElement) {
+      const drawn = svgImage(child, origin, board);
+      steps.push(async () => (await drawn)?.(context));
+      continue;
     }
+    if (!(child instanceof HTMLElement)) continue;
+    steps.push(() => {
+      fillBox(context, child, origin, true);
+      for (const inner of child.querySelectorAll<HTMLElement>("*")) if (!inner.closest("svg")) fillBox(context, inner, origin, false);
+    });
+    for (const svg of child.querySelectorAll("svg")) {
+      const drawn = svgImage(svg, origin, board);
+      steps.push(async () => (await drawn)?.(context));
+    }
+    steps.push(() => drawText(context, child, origin));
   }
-  // Icons (flags, the clue diagonals …) are SVG: draw each as an image.
-  await Promise.all(
-    squares.flatMap((square) => [...square.querySelectorAll("svg")].map((svg) => drawSvg(context, svg, origin))),
-  );
-  for (const square of squares) drawText(context, square, origin);
+  for (const step of steps) await step();
   return canvas;
 }
-
 /** An element's background (colour or gradient) and, for squares, its borders. */
 function fillBox(context: CanvasRenderingContext2D, element: Element, origin: DOMRect, borders: boolean) {
   const style = getComputedStyle(element);
@@ -226,30 +249,67 @@ function drawText(context: CanvasRenderingContext2D, square: HTMLElement, origin
   }
 }
 
-/** An inline SVG icon, with its computed colours written in, drawn where it is. */
-function drawSvg(context: CanvasRenderingContext2D, svg: SVGSVGElement, origin: DOMRect) {
+/**
+ * An inline SVG (icon or layer) as an image, with its computed styles
+ * written in, ready to draw where it is on the page, turned as the page
+ * turns it (to the nearest quarter turn, as icons rest).
+ */
+function svgImage(svg: SVGSVGElement, origin: DOMRect, board: Element): Promise<((context: CanvasRenderingContext2D) => void) | null> {
   const rect = svg.getBoundingClientRect();
-  if (!rect.width || !rect.height) return Promise.resolve();
+  const style = getComputedStyle(svg);
+  const width = parseFloat(style.width) || rect.width;
+  const height = parseFloat(style.height) || rect.height;
+  if (!width || !height || style.display === "none" || style.visibility === "hidden") return Promise.resolve(null);
+  let angle = 0;
+  for (let element: Element | null = svg; element && element !== board; element = element.parentElement) {
+    const matrix = getComputedStyle(element).transform.match(/^matrix\(([^,]+),\s*([^,]+)/);
+    if (matrix) angle += Math.atan2(Number(matrix[2]), Number(matrix[1]));
+  }
+  angle = Math.round(angle / (Math.PI / 2)) * (Math.PI / 2);
+
   const copy = svg.cloneNode(true) as SVGSVGElement;
   copy.setAttribute("xmlns", "http://www.w3.org/2000/svg");
-  copy.setAttribute("width", String(rect.width));
-  copy.setAttribute("height", String(rect.height));
+  copy.setAttribute("width", String(width));
+  copy.setAttribute("height", String(height));
+  copy.style.removeProperty("transform");
   const originals = [svg, ...svg.querySelectorAll("*")];
   const copies = [copy, ...copy.querySelectorAll("*")];
   originals.forEach((original, i) => {
-    const style = getComputedStyle(original);
+    const computed = getComputedStyle(original);
     const target = copies[i] as SVGElement;
-    for (const property of ["fill", "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin", "opacity", "vector-effect"])
-      target.style.setProperty(property, style.getPropertyValue(property).replace("currentcolor", style.color));
-    target.setAttribute("color", style.color);
+    for (const property of [
+      "fill",
+      "fill-opacity",
+      "stroke",
+      "stroke-opacity",
+      "stroke-width",
+      "stroke-linecap",
+      "stroke-linejoin",
+      "opacity",
+      "vector-effect",
+      "font-family",
+      "font-size",
+      "font-weight",
+      "text-anchor",
+      "dominant-baseline",
+    ])
+      target.style.setProperty(property, computed.getPropertyValue(property).replace("currentcolor", computed.color));
+    target.setAttribute("color", computed.color);
   });
-  const markup = new XMLSerializer().serializeToString(copy).replaceAll("currentColor", getComputedStyle(svg).color);
+  copy.style.removeProperty("opacity");
+  const markup = new XMLSerializer().serializeToString(copy).replaceAll("currentColor", style.color);
   const image = new Image();
   image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(markup)}`;
+  const opacity = Number(style.opacity) || 1;
   return image
     .decode()
-    .then(() => context.drawImage(image, rect.left - origin.left, rect.top - origin.top, rect.width, rect.height))
-    .catch(() => {
-      /* An icon that won't draw is left off. */
-    });
+    .then(() => (context: CanvasRenderingContext2D) => {
+      context.save();
+      context.globalAlpha = opacity;
+      context.translate(rect.left - origin.left + rect.width / 2, rect.top - origin.top + rect.height / 2);
+      context.rotate(angle);
+      context.drawImage(image, -width / 2, -height / 2, width, height);
+      context.restore();
+    })
+    .catch(() => null);
 }

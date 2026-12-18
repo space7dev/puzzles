@@ -33,4 +33,27 @@ export type SolveFinish =
       runs: { clue: number; cells: number[] }[];
     }
   | { kind: "light"; size: number; lamps: number[] }
-  | { kind: "mines"; size: number; mines: number[] };
+  | { kind: "mines"; size: number; mines: number[] }
+  /* Picture and line puzzles. */
+  | { kind: "slide"; size: number; src: string }
+  | {
+      kind: "jigsaw";
+      size: number;
+      src: string;
+      /** Each piece's outline (SVG path), in its own units: its square is 0 to 1. */
+      paths: string[];
+    }
+  | {
+      kind: "pipes";
+      size: number;
+      /** Each square's open sides as it lies (UP, RIGHT, DOWN, LEFT bits). */
+      open: number[];
+      source: number;
+    }
+  | { kind: "dots"; size: number; paths: number[][] }
+  | {
+      kind: "words";
+      size: number;
+      /** The squares of each found word, in the order they were found. */
+      words: number[][];
+    };

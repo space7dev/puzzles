@@ -36,15 +36,20 @@ export function pickCelebration(
   return choices[Math.floor(random() * choices.length) % choices.length];
 }
 
+/** Development only: the effect the browser checks asked for, if any (it also replaces a puzzle's own finish). */
+export function forcedCelebration(): Celebration | null {
+  if (!import.meta.env?.DEV) return null;
+  const forced = read(FORCE_KEY);
+  return isCelebration(forced) ? forced : null;
+}
+
 /**
  * The effect for this solve, avoiding the one shown last time (remembered
  * across visits), and without the 3D one when garden effects are off.
  */
 export function nextCelebration(): Celebration {
-  if (import.meta.env?.DEV) {
-    const forced = read(FORCE_KEY);
-    if (isCelebration(forced)) return forced;
-  }
+  const forced = forcedCelebration();
+  if (forced) return forced;
   const allowed = gardenEffectsOn() ? CELEBRATIONS : CELEBRATIONS.filter((effect) => !GARDEN_ONLY.includes(effect));
   return pickCelebration(read(LAST_KEY), Math.random, allowed);
 }

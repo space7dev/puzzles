@@ -139,7 +139,7 @@ export function WordsBoard({ game, cursor, anchor, onCursor, onAnchor, onSubmit 
               {letter}
             </button>
           ))}
-          {solved && <CompletionCelebration />}
+          {solved && <CompletionCelebration finish={{ kind: "words", size, words: found.map((index) => words[index].cells) }} />}
         </div>
       </div>
     </div>

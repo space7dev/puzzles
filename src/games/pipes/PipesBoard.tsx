@@ -128,7 +128,11 @@ export function PipesBoard({ game, reached, selected, onSelect, onTurn, onLock }
               </button>
             );
           })}
-          {solved && <CompletionCelebration />}
+          {solved && (
+            <CompletionCelebration
+              finish={{ kind: "pipes", size, open: pipes.map((mask, cell) => rotateMask(mask, rotations[cell])), source }}
+            />
+          )}
         </div>
       </div>
     </div>

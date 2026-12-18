@@ -8,6 +8,9 @@ const page = await browser.newPage({ viewport: { width: 1280, height: 1000 } });
 const errors = [];
 page.on("pageerror", (error) => errors.push(error.message));
 await page.addInitScript(() => {
+  // This check is about the shared effects taking turns, so garden effects
+  // (and with them Sliding Picture's own 3D finish) are off.
+  localStorage.setItem("piece-by-piece-garden-effects", "off");
   window.audioNotes = 0;
   const create = AudioContext.prototype.createOscillator;
   AudioContext.prototype.createOscillator = function (...args) {
