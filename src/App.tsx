@@ -1,7 +1,8 @@
 import { Suspense, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { BarChart3, BookOpen, CalendarDays, ChevronLeft, Puzzle, Settings2, Shuffle } from "lucide-react";
+import { BarChart3, BookOpen, CalendarDays, ChevronLeft, Puzzle, Settings2, Shuffle, Sprout } from "lucide-react";
 import { GameHub } from "./components/GameHub";
 import { StatsPage } from "./components/StatsPage";
+import { GardenPage } from "./components/GardenPage";
 import { HelpModal } from "./components/HelpModal";
 import { GuideModal } from "./components/GuideModal";
 import { GUIDE_INDEX } from "./lib/guides";
@@ -38,7 +39,9 @@ export default function App() {
       ? `${daily ? "Daily " : ""}${game.name} — Piece by Piece`
       : route.page === "stats"
         ? "Your stats — Piece by Piece"
-        : "Piece by Piece — Calm puzzles";
+        : route.page === "growing"
+          ? "Your garden — Piece by Piece"
+          : "Piece by Piece — Calm puzzles";
     setHelp(false);
     setGuide(null);
     setSettingsOpen(false);
@@ -76,7 +79,7 @@ export default function App() {
     settingsButton.current?.focus();
   }
 
-  const page = game ? "game" : route.page === "stats" ? "stats" : "home";
+  const page = game ? "game" : route.page === "stats" || route.page === "growing" ? route.page : "home";
 
   const Help = game?.Help ?? HubHelp;
   return (
@@ -96,6 +99,9 @@ export default function App() {
           <span>A small pause. A satisfying puzzle.</span>
           <a className="header-link" href="#/stats" aria-label="Stats">
             <BarChart3 size={16} /> <span className="nav-long">Stats</span>
+          </a>
+          <a className="header-link" href="#/your-garden" aria-label="Your garden">
+            <Sprout size={16} /> <span className="nav-long">Garden</span>
           </a>
           <InstallButton />
           <GardenEffectsToggle />
@@ -177,6 +183,8 @@ export default function App() {
           </>
         ) : route.page === "stats" ? (
           <StatsPage />
+        ) : route.page === "growing" ? (
+          <GardenPage />
         ) : (
           <GameHub onGuide={() => setGuide(GUIDE_INDEX)} />
         )}

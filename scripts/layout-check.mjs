@@ -5,7 +5,7 @@ import { chromium } from "playwright";
 import assert from "node:assert/strict";
 const BASE = process.env.APP_URL ?? "http://localhost:5173";
 
-const routes = ["", "stats", "slide", "jigsaw", "sudoku", "cages", "garden", "mines", "nonogram", "pipes", "dots", "bridges", "light", "sums", "words"];
+const routes = ["", "stats", "your-garden", "slide", "jigsaw", "sudoku", "cages", "garden", "mines", "nonogram", "pipes", "dots", "bridges", "light", "sums", "words"];
 const sizes = [
   [1920, 1080],
   [1440, 900],
@@ -28,7 +28,7 @@ for (const [width, height] of sizes) {
   for (const route of routes) {
     await page.goto(`${BASE}/#/${route}`);
     await page.waitForLoadState("networkidle");
-    if (route && route !== "stats") await page.locator(".board-fit .board-frame").waitFor();
+    if (route && route !== "stats" && route !== "your-garden") await page.locator(".board-fit .board-frame").waitFor();
     await page.waitForTimeout(300);
     const where = `${route || "home"} at ${width}×${height}`;
     const result = await page.evaluate(() => {

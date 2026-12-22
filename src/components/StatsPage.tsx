@@ -6,7 +6,7 @@ import { Dropdown } from "./Dropdown";
 import { GameArt, hueStyle } from "./GameArt";
 import { loadStats, resetStats } from "../lib/statsStore";
 import { dailyStreak, emptyStats, totals, variantsOf, type Stats } from "../lib/stats";
-import { addDays, dayIndex, todayKey, type DateKey } from "../lib/daily";
+import { dayIndex, recentWeeks, todayKey, type DateKey } from "../lib/daily";
 import { formatTime } from "../lib/format";
 
 const WEEKS = 5;
@@ -17,13 +17,6 @@ const shortDate = (key: DateKey) =>
     month: "short",
     timeZone: "UTC",
   });
-
-/** The last few weeks, Monday first, ending with the week that holds today. */
-function calendarDays(today: DateKey) {
-  const weekday = (dayIndex(today)! + 3) % 7; // 1970-01-01 was a Thursday; 0 = Monday
-  const end = addDays(today, 6 - weekday);
-  return Array.from({ length: WEEKS * 7 }, (_, i) => addDays(end, i - WEEKS * 7 + 1));
-}
 
 /** Shade steps for 0 to 6 daily puzzles on a day. */
 const level = (count: number) => (count === 0 ? 0 : count === 1 ? 1 : count <= 3 ? 2 : count <= 5 ? 3 : 4);
@@ -51,7 +44,7 @@ export function StatsPage() {
     };
   }, []);
 
-  const days = useMemo(() => calendarDays(today), [today]);
+  const days = useMemo(() => recentWeeks(today, WEEKS), [today]);
   if (!stats)
     return (
       <div className="game-loading" role="status">

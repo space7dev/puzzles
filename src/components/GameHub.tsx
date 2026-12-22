@@ -6,6 +6,7 @@ import { loadStats } from "../lib/statsStore";
 import { dailyStreak, type Stats } from "../lib/stats";
 import { dailyNumber, formatDailyDate, todayKey, type DateKey } from "../lib/daily";
 import { GameArt, GuideArt, StatsArt, hueStyle } from "./GameArt";
+import { GrowingGarden } from "./GrowingGarden";
 import type { GameId, GameProgress } from "../types/game";
 
 type Progress = Partial<Record<GameId, { free: GameProgress; daily: GameProgress }>>;
@@ -125,6 +126,15 @@ export function GameHub({ onGuide }: { onGuide: () => void }) {
             </span>
           </div>
         )}
+        {stats && (
+          // A small view of your garden, where the tile has room for it.
+          <a className="hub-garden" href="#/your-garden" aria-label="Your garden" title="Your garden">
+            <GrowingGarden stats={stats} today={today} weeks={2} compact />
+            <span className="hub-garden-label" aria-hidden="true">
+              <Sprout size={13} /> Your garden
+            </span>
+          </a>
+        )}
         <div className="hub-progress">
           <ProgressRing done={doneToday.length} total={games.length} />
           <div className="hub-progress-text">
@@ -145,11 +155,15 @@ export function GameHub({ onGuide }: { onGuide: () => void }) {
                 <li key={game.id} className={dailyState(game.id) ?? ""} style={hueStyle(game.id)} />
               ))}
             </ol>
-            <span className="today-streak" title="Days in a row with a daily puzzle solved">
+            <a
+              className="today-streak"
+              href="#/your-garden"
+              title="Days in a row with a daily puzzle solved. See your garden."
+            >
               <Sprout size={15} />
               <strong>{streak.current}</strong>
               <span>day streak</span>
-            </span>
+            </a>
           </div>
         </div>
         {next ? (
@@ -158,8 +172,8 @@ export function GameHub({ onGuide }: { onGuide: () => void }) {
             <ArrowRight size={16} />
           </a>
         ) : (
-          <a className="hub-cta" href="#/stats">
-            See your week <ArrowRight size={16} />
+          <a className="hub-cta" href="#/your-garden">
+            See your garden <ArrowRight size={16} />
           </a>
         )}
       </section>

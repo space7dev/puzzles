@@ -35,6 +35,13 @@ export function keyFromIndex(index: number): DateKey {
 
 export const addDays = (key: DateKey, days: number) => keyFromIndex(dayIndex(key)! + days);
 
+/** The last few weeks, Monday first, ending with the week that holds today. */
+export function recentWeeks(today: DateKey, weeks: number): DateKey[] {
+  const weekday = (dayIndex(today)! + 3) % 7; // 1970-01-01 was a Thursday; 0 = Monday
+  const end = addDays(today, 6 - weekday);
+  return Array.from({ length: weeks * 7 }, (_, i) => addDays(end, i - weeks * 7 + 1));
+}
+
 const FIRST_DAILY = dayIndex("2026-01-01")!;
 /** "Daily #331": counts up from the first daily on 1 January 2026. */
 export const dailyNumber = (key: DateKey) => dayIndex(key)! - FIRST_DAILY + 1;

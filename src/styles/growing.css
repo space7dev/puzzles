@@ -1,0 +1,217 @@
+/*
+ * Your garden: the page (a header tile like the stats page, then the bed),
+ * the small preview in the home screen's "Today" tile, and the flat
+ * drawing used when 3D is off.
+ */
+.page-growing main {
+  max-width: 1320px;
+}
+.garden-page {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+.stat-tile strong.stat-word {
+  font-size: 22px;
+  line-height: 1.1;
+}
+.garden-bed {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 22px;
+  background: var(--theme-glass);
+  border: 1px solid var(--theme-glass-border);
+  border-radius: 24px;
+  box-shadow: var(--theme-shadow);
+  backdrop-filter: blur(16px);
+}
+.garden-bed .section-heading {
+  gap: 16px;
+}
+.garden-hint {
+  text-align: right;
+}
+.garden-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--theme-muted);
+}
+.garden-foot .hub-cta {
+  margin: 0;
+}
+.garden-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--theme-mint);
+  font-weight: 600;
+}
+
+/* ---------- The garden itself ---------- */
+.growing-garden {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  touch-action: pan-y;
+}
+.growing-garden-stage {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.growing-garden.ready .growing-garden-stage {
+  opacity: 1;
+}
+.growing-garden-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.growing-garden-tip {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  gap: 6px;
+  max-width: 240px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--theme-glass-border);
+  background: color-mix(in srgb, var(--theme-surface) 92%, transparent);
+  box-shadow: var(--theme-shadow);
+  font-size: 12px;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 14px));
+}
+.growing-garden-tip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+.growing-garden-tip-list span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+}
+.growing-garden-tip-list i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+/* Flat drawing (3D off): soil squares with a dot per flower. */
+.garden-sketch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.garden-sketch-plot rect {
+  fill: color-mix(in srgb, var(--theme-text) 8%, transparent);
+}
+.garden-sketch-plot.future rect {
+  fill: none;
+  stroke: var(--theme-border);
+  stroke-dasharray: 6 6;
+}
+.garden-sketch-plot.today rect {
+  stroke: var(--theme-gold);
+  stroke-width: 3;
+}
+:root[data-theme="dark"] .garden-sketch circle {
+  filter: drop-shadow(0 0 4px currentColor);
+}
+
+/* ---------- Home: the preview in the "Today" tile ---------- */
+.hub-garden {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  margin: 12px -10px 0;
+  border-radius: 16px;
+  color: inherit;
+}
+/* Nothing to show (no room, or 3D off): it takes no clicks and shows nothing. */
+.hub-garden:not(:has(.growing-garden.ready)) {
+  visibility: hidden;
+  pointer-events: none;
+}
+.hub-garden:hover,
+.hub-garden:focus-visible {
+  background: color-mix(in srgb, var(--theme-text) 5%, transparent);
+}
+.hub-garden-label {
+  position: absolute;
+  left: 12px;
+  bottom: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--theme-mint);
+  pointer-events: none;
+}
+a.today-streak:hover {
+  background: color-mix(in srgb, var(--theme-mint) 24%, transparent);
+}
+/* Laptops: the garden takes the place of the intro sentence. */
+@media (min-width: 1024px) and (max-height: 940px) {
+  .hub-hero:has(.growing-garden) .hub-lede {
+    display: none;
+  }
+}
+/* Tablets and phones: the tile is a band with no room for it. */
+@media (max-width: 1023px), (max-width: 1100px) and (orientation: portrait) {
+  .hub-garden {
+    display: none;
+  }
+}
+
+/* ---------- Smaller screens ---------- */
+@media (min-width: 761px) and (max-height: 820px) {
+  .garden-hero .stats-lede {
+    display: none;
+  }
+  .garden-bed {
+    padding: 14px 18px;
+  }
+}
+@media (max-width: 760px) {
+  .garden-page {
+    gap: 10px;
+  }
+  .garden-bed {
+    padding: 14px;
+    border-radius: 20px;
+  }
+  .garden-hint {
+    display: none;
+  }
+  .stat-tile strong.stat-word {
+    font-size: 13px;
+  }
+  .garden-foot {
+    font-size: 12px;
+  }
+  .garden-foot .hub-cta {
+    padding: 9px 14px;
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .growing-garden-stage {
+    transition: none;
+  }
+}

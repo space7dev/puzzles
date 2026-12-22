@@ -38,4 +38,5 @@ export type GameDefinition = {
 export type Route =
   | { page: "home" }
   | { page: "stats" }
+  | { page: "growing" }
   | { page: "game"; id: GameId; daily: boolean };

@@ -249,6 +249,8 @@ export const findGame = (id: GameId) => games.find((game) => game.id === id);
 export function parseRoute(hash: string): Route {
   const [id, mode, ...rest] = hash.replace(/^#\/?/, "").split("/");
   if (id === "stats" && mode === undefined) return { page: "stats" };
+  // "#/garden" is Garden Plots, so your own garden lives at "#/your-garden".
+  if (id === "your-garden" && mode === undefined) return { page: "growing" };
   const daily = mode === "daily";
   if (rest.length || (mode !== undefined && !daily) || !games.some((game) => game.id === id))
     return { page: "home" };
